@@ -1,0 +1,50 @@
+# Prescribing the entire invariant-subspace lattice of a single operator
+
+**Research drafts · 13 December 2026 · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. The manuscripts are in Chinese; this page gives the statements and a reading guide in English. Neither correctness of the full arguments nor priority is established.
+
+Can a single bounded operator on complex $\ell^2$ have exactly five closed invariant subspaces: zero, the whole space, and three mutually incomparable subspaces? This is the diamond $M_3$ in [Tejasvi Singh Tomar, Question 8.4, p. 17](https://hexagonmath.org/2612.01490v1). The proposed construction targets **every finite lattice with at least two elements**, including nondistributive ones. The main challenge is to exclude any further closed invariant subspaces.
+
+## Proposed Hilbert space result
+
+Write $\operatorname{Lat} S$ for the **entire** lattice of closed linear subspaces invariant under $S$, ordered by inclusion. For each finite lattice $L$ with at least two elements, the [finite lattice manuscript](operator-powers/finite-join.md) proposes an operator $S$ on complex $\ell^2$ with
+
+$$
+\|S\|<1,\qquad r(S)=0,\qquad
+\operatorname{Lat} S=\{M_a:a\in L\},\qquad
+M_a\subseteq M_b\ \Longleftrightarrow\ a\le b.
+$$
+
+Every strict inclusion would have infinite-dimensional quotient. In the diamond example, each pair of distinct intermediate spaces would intersect trivially and have dense, nonclosed algebraic sum. The [geometric argument](operator-powers/finite-geometry.md) examines these sums and intersections separately.
+
+The [countable extension](operator-powers/countable-join.md) replaces $L$ by $\operatorname{Id} P$, where $P$ is an at most countable join-semilattice with zero and at least two elements. Ideals contain zero, are downward closed and closed under finite joins, and may equal $P$. The ideal lattice can be uncountable. This formulation includes algebraic lattices with at most countably many compact elements, except the one-element lattice. The proposed map from ideals to orthogonal projections is a homeomorphism from the topology of pointwise membership onto its image in the strong operator topology.
+
+## Analytic functions and Jordan blocks
+
+With a modified choice of parameters, the [analytic manuscript](operator-powers/join-analytic.md) proposes **one operator for each $P$**, chosen before the function and the block size. For every nonconstant complex analytic germ $f$ at zero and every positive integer $m$, the target is
+
+$$
+\operatorname{Lat} J_m(f(S)) =
+\left\{M_{I_1}\oplus\cdots\oplus M_{I_m}:
+I_1\supseteq\cdots\supseteq I_m,\quad I_j\in\operatorname{Id}P\right\}.
+$$
+
+Here $J_m(B)$ has $B$ on the diagonal, the identity on the first superdiagonal, and zero elsewhere. The direct sums use these fixed coordinates. For $m=1$ this says, in particular, that all positive powers have exactly the same invariant subspaces. For $m>1$ the argument must also rule out subspaces that mix the coordinates. The formula concerns $J_m(f(S))$, which need not equal $f(J_m(S))$.
+
+## A separate candidate about powers
+
+The [single-colour powers manuscript](operator-powers/vanishing-powers.md) proposes a transitive, quasi-nilpotent contraction on complex $\ell^2$ whose normalized powers and adjoints converge strongly to zero, while selected two-term polynomials recover nonzero strong-star limits. It also proposes the expected invariant-subspace classification for finite Jordan blocks. This is a separate candidate concerning Question 8.6, not a consequence of the lattice construction. Its full transitivity, limiting argument, and priority have not been independently established.
+
+The [family version](operator-powers/reflexive-finite.md) uses several operators instead of a single one. The [three-slot sequence experiment](operator-powers/sequence-branches.md) only obtains cyclicity for nonzero finitely supported vectors and leaves arbitrary tails unresolved.
+
+## How to check the argument
+
+1. **Encode joins in the completion.** [Finite case, §§1–2](operator-powers/finite-join.md) and [countable case, §§1–2](operator-powers/countable-join.md). Sums of new columns approximate the required old vectors. Extending annihilating functionals is the separate step intended to prevent unintended inclusions.
+2. **Realize the tests by one operator.** [Finite case, §§3–7](operator-powers/finite-join.md). The chain extension and endpoint averaging build on [Anthropic's Hilbert space construction](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex). The draft interpolates different targets on the finite blocks, fixes the actual polynomial representatives, and only then chooses later perturbations. A polynomial pairing against an annihilator is intended to contradict the existence of an extra invariant subspace.
+3. **Handle infinitely many ideals.** [Countable case, §§4–5](operator-powers/countable-join.md). The argument selects finitely many witnesses for a fixed vector before choosing a functional. Uniform control of the projection errors over all ideals is essential.
+4. **Separate the Jordan coordinates.** [Analytic case, §§2–6](operator-powers/join-analytic.md). Confluent interpolation prescribes several derivatives of one polynomial. The chain argument isolates a single nonzero pairing on an allowed superdiagonal.
+
+## Function spaces and limits of the claims
+
+The [weighted interval construction, §7](operator-powers/lp-join.md) and [endpoint argument](operator-powers/interpolation-join.md) study compatible actions on the same nonatomic unit interval. For $L^p(0,1)$ with $1\le p<\infty$, the proposed classification concerns norm-closed subspaces. For $L^\infty(0,1)$ it concerns **weak-star closed** subspaces only. The general function-lattice hypotheses and the topology used there are in §1 of the endpoint argument. This is a different construction from a prescribed operator on the scalar sequence space $\ell^1$.
+
+The [supplementary derivations](notes/) are AI-assisted cross-checks, not external reviews. See [references and scope](references.md) for related work and [verification notes](VERIFICATION.md) for the checks. The Lean files prove selected local lemmas under their stated assumptions. The finite computations test examples and failure cases. Neither verifies the full infinite-dimensional construction, the limiting estimates, or the classification of all invariant subspaces.
