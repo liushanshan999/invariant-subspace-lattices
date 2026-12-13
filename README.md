@@ -1,10 +1,19 @@
 # Prescribing the entire invariant-subspace lattice of a single operator
 
-**Research drafts · 14 December 2026 (UTC+8) · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. Most manuscripts are in Chinese. The new companion argument and this reading guide are in English. Neither correctness of the full arguments nor priority is established.
+**Research drafts · 14 December 2026 (UTC+8) · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. Most earlier manuscripts are in Chinese. The two new manuscripts and this guide are in English. Neither correctness of the full arguments nor priority is established.
 
 Can a single bounded operator on complex $\ell^2$ have exactly five closed invariant subspaces: zero, the whole space, and three mutually incomparable subspaces? This is the diamond $M_3$ in [Tejasvi Singh Tomar, Question 8.4, p. 17](https://hexagonmath.org/2612.01490v1). The proposed construction targets **every finite lattice with at least two elements**, including nondistributive ones. The main challenge is to exclude any further closed invariant subspaces.
 
-## v0.3.0 · Real companion towers
+## v0.4.0 · Nilpotent approximation and lifting
+
+Two independent manuscripts concern questions about quasinilpotents. They do not assume the proposed invariant-subspace constructions.
+
+- [How fast must nilpotent approximants converge?](operator-powers/nilpotent-rates.md) The shift with weights $1,1/2,1/3,\ldots$ has spectral radius zero, yet for every positive integer $m$ and every $N$ with $N^m=0$ the error satisfies $\|W-N\|^{1/m}\ge 1/24$. This gives a negative answer to [Apostol and Salinas, Problem 1](https://msp.org/pjm/1975/61-2/pjm-v61-n2-p03-s.pdf#page=9). The [Lean proof](operator-powers/NilpotentRates.lean) covers this example, including arbitrary sequences of positive orders. The manuscript also proposes a logarithmic criterion for distance bounds to force spectral radius zero, a binary tree model for power norms, and sharp exponential coefficients for spectral-radius bounds.
+- [Nilpotent approximation and norm-preserving quasinilpotent lifts](operator-powers/quasinilpotent-lifts.md) proposes that the distance to nilpotents within any C*-algebra is at most the spectral radius. It then constructs a candidate quasinilpotent lift through any C*-quotient preserving the norms of the first $K$ powers for each prescribed finite $K$. The paper also treats continuous families with boundary data. These are analytic arguments, outside the Lean proof.
+
+See the [reproduction instructions](VERIFICATION.md) and [sources and scope](references.md).
+
+## v0.3.0 · [Real companion towers](https://github.com/liushanshan999/invariant-subspace-lattices/releases/tag/v0.3.0)
 
 The [companion intertwiner](operator-powers/companion-intertwiner.md) addresses the two-half-space question after [BCNR, Proposition 6.4](https://arxiv.org/pdf/2612.15738v1#page=25). It proposes that **every** tower satisfying (T1)–(T4) and eventually using [Badea's explicit real companion step](https://arxiv.org/pdf/2612.11974v1#page=11) with $\kappa_j=\tau_j/2$ satisfies (T5) at all sufficiently late levels. No special ordering of the legal factors, cyclic vectors or extra restriction on the admissible weights is needed.
 
@@ -61,4 +70,4 @@ The [family version](operator-powers/reflexive-finite.md) uses several operators
 
 The [weighted interval construction, §7](operator-powers/lp-join.md) and [endpoint argument](operator-powers/interpolation-join.md) study compatible actions on the same nonatomic unit interval. For $L^p(0,1)$ with $1\le p<\infty$, the proposed classification concerns norm-closed subspaces. For $L^\infty(0,1)$ it concerns **weak-star closed** subspaces only. The general function-lattice hypotheses and the topology used there are in §1 of the endpoint argument. This is a different construction from a prescribed operator on the scalar sequence space $\ell^1$.
 
-The [supplementary derivations](notes/) are AI-assisted cross-checks, not external reviews. See [references and scope](references.md) for related work and [verification notes](VERIFICATION.md) for the checks. The Lean files prove selected local lemmas under their stated assumptions. The finite computations test examples and failure cases. Neither verifies the full infinite-dimensional construction, the limiting estimates, or the classification of all invariant subspaces.
+The [supplementary derivations](notes/) are AI-assisted cross-checks, not external reviews. See [references and scope](references.md) for related work and [verification notes](VERIFICATION.md) for the checks. For the lattice and orbit manuscripts, Lean covers selected local lemmas under their stated assumptions. The finite computations test examples and failure cases. Neither verifies the full infinite-dimensional construction, the limiting estimates, or the classification of all invariant subspaces.

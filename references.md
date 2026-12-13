@@ -2,6 +2,15 @@
 
 This repository contains unpublished research drafts. Public availability here does not establish priority, novelty, or correctness. The manuscripts were developed with substantial AI assistance and have not undergone external peer review.
 
+## Nilpotent approximation and lifting · v0.4.0
+
+- Constantin Apostol and Norberto Salinas, [*Nilpotent approximations and quasinilpotent operators*](https://msp.org/pjm/1975/61-2/pjm-v61-n2-p03-s.pdf#page=9), *Pacific Journal of Mathematics* 61 (1975), 327–337. Proposition 4.1 and Problem 1 concern the roots of approximation errors. Problems 2 and 3 concern distance to nilpotents and pseudonilpotence. The example in Remark 4.5 concerns roots of **power norms**; these are different quantities.
+- L. W. Marcoux, [*Five Hilbert Space Problems in Operator Algebras*](https://doi.org/10.1007/s11785-022-01296-7), *Complex Analysis and Operator Theory* 16 (2022), 116, Problem 1.1, on approximation within a C*-algebra.
+- Terry A. Loring and Tatiana Shulman, [*Noncommutative semialgebraic sets in nilpotent variables*](https://arxiv.org/pdf/1101.2269#page=4), Theorem 2.2. Exact simultaneous preservation of any finite initial list of power norms through a C*-quotient is their theorem. It gives nilpotent lifts when the corresponding power vanishes.
+- [Somerset's lifting question and Loring's response](https://mathoverflow.net/questions/419802/lifting-quasi-nilpotent-elements-in-c-algebras) (2022), on choosing compatible lifts when the nilpotency order varies.
+
+The [rates manuscript](operator-powers/nilpotent-rates.md) studies approximation by all operators killed by a prescribed power. The [lifting manuscript](operator-powers/quasinilpotent-lifts.md) uses an internal cutoff, a path of approximants and a sequence quotient to try to preserve quasinilpotence as well as a finite list of power norms. We have not established priority for either argument.
+
 ## Primary problem and construction
 
 - Tejasvi Singh Tomar, [*Finite attainable lattices after a counterexample to the invariant subspace problem*, version 1](https://hexagonmath.org/2612.01490v1), 13 December 2026, especially Questions 8.4–8.7.

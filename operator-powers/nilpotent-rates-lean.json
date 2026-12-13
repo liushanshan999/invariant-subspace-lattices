@@ -1,0 +1,28 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "/absolute/path/to/operator-powers/NilpotentRates.lean"
+  ],
+  "workingDirectory": "Mathlib checkout at mathlibRevision",
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "sourceSHA256": "118695997c31584e9f95c241c0c56a4b9596feab1002a9a8118ce6ef70fc26a1",
+  "exitCode": 0,
+  "portableCommand": "lake env lean /absolute/path/to/operator-powers/NilpotentRates.lean (from the pinned Mathlib checkout)",
+  "checkedDeclarations": [
+    "cone_step",
+    "find_vector",
+    "gap_bound",
+    "quasi",
+    "explicit_lower",
+    "root_bound",
+    "liminf_bound",
+    "apostol_salinas"
+  ],
+  "stdout": "'NilpotentRates.cone_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NilpotentRates.find_vector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NilpotentRates.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NilpotentRates.quasi' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NilpotentRates.explicit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NilpotentRates.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NilpotentRates.liminf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NilpotentRates.apostol_salinas' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "The reciprocal-weight shift W on complex l2 has spectral radius zero. Every N with N^m=0 and m positive satisfies norm(W-N) >= 1/[4(m+1)(m+2)]. The m-th root and the liminf along arbitrary positive orders are at least 1/24. Does not cover compactness, the stronger hand bounds, the profile criterion, the tree model, approximation in C*-algebras or lifting.",
+  "commandNote": "Portable reproduction command. The recorded run used Lean directly with the built Mathlib and dependency directories on LEAN_PATH."
+}

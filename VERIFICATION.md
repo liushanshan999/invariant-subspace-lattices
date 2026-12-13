@@ -1,8 +1,22 @@
 # What has been checked
 
-The nine Lean files below prove **56 local lemmas**, including six added since v0.2.0. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The infinite-dimensional geometry, the choice of parameters through the whole construction, convergence, separation of arbitrary vectors and the resulting classifications remain mathematical arguments in the manuscripts.
+The ten Lean files have **64 declarations listed in axiom reports**: eight for the reciprocal-weight shift in v0.4.0 and 56 local lemmas from v0.3.0. These counts refer to the selected declarations, not to independent results. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The geometry, choice of parameters, convergence, separation of arbitrary vectors and resulting classifications for those constructions remain mathematical arguments in the manuscripts.
 
-## Lean
+## v0.4.0 · Reciprocal-weight shift (Lean with Mathlib)
+
+[NilpotentRates.lean](operator-powers/NilpotentRates.lean) defines a bounded operator on complex Hilbert space with weights $1/(i+1)$, indexed from $i=0$. The theorem `quasi` gives spectral radius zero. For $N^m=0$ and $m>0$, `explicit_lower` gives $\|W-N\|\ge 1/[4(m+1)(m+2)]$, and `root_bound` gives $\|W-N\|^{1/m}\ge1/24$. The statement `liminf_bound` applies to any sequence of positive orders, without a growth assumption. `apostol_salinas` packages the counterexample as an existence statement.
+
+Use Lean **4.22.0** and a built [Mathlib checkout at 79e94a0](https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca). From the **Mathlib checkout**, substitute the absolute path to the source in this repository:
+
+```sh
+lake env lean /absolute/path/to/operator-powers/NilpotentRates.lean
+```
+
+The [recorded run](operator-powers/nilpotent-rates-lean.json) used the built dependency paths directly, exited with code 0 and reported only `propext`, `Classical.choice` and `Quot.sound` for the eight listed declarations. Check the source SHA-256 and the eight `#print axioms` lines against the record.
+
+The compactness argument, stronger constants, prescribed decay, universal envelope criterion, tree model and sharp exponents in the [rates manuscript](operator-powers/nilpotent-rates.md) are not formalized. No part of the [C*-algebra approximation and lifting manuscript](operator-powers/quasinilpotent-lifts.md) is certified by this file.
+
+## Earlier Lean files (standard library)
 
 Use Lean **4.22.0** from the repository root. These files import only `Std`. Each prints its theorems' axiom dependencies. The recorded runs exited with code 0; the only dependencies reported were subsets of `propext`, `Classical.choice` and `Quot.sound`. No proof placeholders or project axioms occur in these files.
 
