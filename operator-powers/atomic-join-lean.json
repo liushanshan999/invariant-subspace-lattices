@@ -1,0 +1,19 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/AtomicJoin.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "3a6cffefc8bc92bf8965f1465d30aeda1c970e31a866d29345e56346688d8932",
+  "theorems": [
+    "interpolation_coefficient_cancellation",
+    "interpolation_exponent_alignment",
+    "prefix_add",
+    "corrected_product",
+    "nilpotence_threshold"
+  ],
+  "stdout": "'AtomicJoin.interpolation_coefficient_cancellation' depends on axioms: [propext, Quot.sound]\n'AtomicJoin.interpolation_exponent_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'AtomicJoin.prefix_add' depends on axioms: [propext]\n'AtomicJoin.corrected_product' depends on axioms: [propext]\n'AtomicJoin.nilpotence_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Coefficient cancellation and exponent alignment for (15), telescoping additive maps for (7a), and the arithmetic nilpotence threshold in (28). No analytic limits."
+}

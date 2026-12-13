@@ -1,8 +1,16 @@
 # Prescribing the entire invariant-subspace lattice of a single operator
 
-**Research drafts · 13 December 2026 · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. The manuscripts are in Chinese; this page gives the statements and a reading guide in English. Neither correctness of the full arguments nor priority is established.
+**Research drafts · 14 December 2026 (UTC+8) · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. The manuscripts are in Chinese; this page gives the statements and a reading guide in English. Neither correctness of the full arguments nor priority is established.
 
 Can a single bounded operator on complex $\ell^2$ have exactly five closed invariant subspaces: zero, the whole space, and three mutually incomparable subspaces? This is the diamond $M_3$ in [Tejasvi Singh Tomar, Question 8.4, p. 17](https://hexagonmath.org/2612.01490v1). The proposed construction targets **every finite lattice with at least two elements**, including nondistributive ones. The main challenge is to exclude any further closed invariant subspaces.
+
+## Additions since [v0.1.0](https://github.com/liushanshan999/invariant-subspace-lattices/releases/tag/v0.1.0)
+
+The [sequence-space draft](operator-powers/atomic-join.md) proposes one quasinilpotent matrix realizing the prescribed ideal lattice on all complex $\ell^p$ spaces for $1\le p<\infty$ and on $c_0$, including an extension to analytic Jordan blocks. It uses a different construction from the three-slot experiment below.
+
+The [orbit draft](operator-powers/orbit-join.md) uses a **different matrix** to prescribe every orbit closure and classify closed invariant sets. Section 11 allows a countable collection of infinite observation schedules fixed before construction. For the diamond, the proposed classification yields five distinct orbit closures and ten closed invariant sets, including the empty set.
+
+The [open-strip draft](operator-powers/irrational-strip.md) concerns a question of [Badea, Calderaro, Noor and Reis, §6.a](https://arxiv.org/pdf/2612.15738v1#page=25). It proposes real companion towers for which, for each fixed irrational rotation $\lambda$ and nonzero real $w$, an orbit of $\lambda(I+wT)$ avoids a nonempty open strip. This would give examples with $(R_1)$ but without $(R_2)$. It does not decide the question for every real tower. The two constructions use endpoint positivity and exact polynomial compression, respectively.
 
 ## Proposed Hilbert space result
 

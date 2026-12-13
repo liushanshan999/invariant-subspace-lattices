@@ -1,6 +1,6 @@
 # What has been checked
 
-The six Lean files below prove **36 local lemmas**. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The infinite-dimensional geometry, the choice of parameters through the whole construction, convergence, separation of arbitrary vectors and the resulting classifications remain mathematical arguments in the manuscripts.
+The nine Lean files below prove **50 local lemmas**, including 14 added after the first draft. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The infinite-dimensional geometry, the choice of parameters through the whole construction, convergence, separation of arbitrary vectors and the resulting classifications remain mathematical arguments in the manuscripts.
 
 ## Lean
 
@@ -14,6 +14,9 @@ lean operator-powers/HermitePowers.lean
 lean operator-powers/SlopeSeparation.lean
 lean operator-powers/PairedTest.lean
 lean operator-powers/SequenceBranches.lean
+lean operator-powers/AtomicJoin.lean
+lean operator-powers/OrbitJoin.lean
+lean operator-powers/IrrationalStrip.lean
 ```
 
 | Source | Lemmas and run record | Scope |
@@ -24,10 +27,13 @@ lean operator-powers/SequenceBranches.lean
 | [SlopeSeparation](operator-powers/SlopeSeparation.lean) | [5](operator-powers/slope-separation-lean.json) | Isolation of an extremal pair of indices under a support hypothesis. |
 | [PairedTest](operator-powers/PairedTest.lean) | [5](operator-powers/paired-test-lean.json) | Logical and counting steps, iteration of inclusions and recursion along matching paths. `samePath` **assumes** the one-step pairing identity. |
 | [SequenceBranches](operator-powers/SequenceBranches.lean) | [4](operator-powers/sequence-branches-lean.json) | Integer identities for head coordinates and a correction along a distant path. No assertion about cyclicity of infinite sequences. |
+| [AtomicJoin](operator-powers/AtomicJoin.lean) | [5](operator-powers/atomic-join-lean.json) | Interpolation coefficients, telescoping and a nilpotence threshold. |
+| [OrbitJoin](operator-powers/OrbitJoin.lean) | [5](operator-powers/orbit-join-lean.json) | Closed-set correspondences and finite covers under explicit hypotheses. |
+| [IrrationalStrip](operator-powers/IrrationalStrip.lean) | [4](operator-powers/irrational-strip-lean.json) | Compression on chain vectors under entry, exit and read-out assumptions; extension to finite sums. No formalization of the tower or sign selection. |
 
 ## Finite diagnostics
 
-Run the following commands from the repository root with Python 3.10 or later, assertions enabled, and `lean` on `PATH`. The scripts use the Python standard library and local helpers, including [matrix routines](operator-powers/check_distributive.py) and the [Lean runner](operator-powers/check_positive_kernel.py). Run in a writable checkout: these commands regenerate the JSON records next to the scripts. Six also run the corresponding Lean files.
+Run the following commands from the repository root with Python 3.10 or later, assertions enabled, and `lean` on `PATH`. The scripts use the Python standard library and local helpers, including [matrix routines](operator-powers/check_distributive.py) and the [Lean runner](operator-powers/check_positive_kernel.py). Run in a writable checkout: these commands regenerate the JSON records next to the scripts. Nine also run the corresponding Lean files.
 
 ```sh
 python -B -X utf8 operator-powers/check_finite_join.py
@@ -38,6 +44,9 @@ python -B -X utf8 operator-powers/check_slope_separation.py
 python -B -X utf8 operator-powers/check_lp_branches.py
 python -B -X utf8 operator-powers/check_paired_test.py
 python -B -X utf8 operator-powers/check_sequence_branches.py
+python -B -X utf8 operator-powers/check_atomic_join.py
+python -B -X utf8 operator-powers/check_orbit_join.py
+python -B -X utf8 operator-powers/check_irrational_strip.py
 ```
 
 | Script | Selected observations from the recorded run |
@@ -50,5 +59,8 @@ python -B -X utf8 operator-powers/check_sequence_branches.py
 | [Weighted branches](operator-powers/check_lp_branches.py) | [1,746 scalar variance and fixed-slot tests](operator-powers/lp-branches-checks.json), including cases detecting a missing factor of two. |
 | [Paired tests](operator-powers/check_paired_test.py) | [24 models with different endpoint slots](operator-powers/paired-test-checks.json); swapping the outer paths fails in all 20 cases with a nonempty outer path. |
 | [Sequence branches](operator-powers/check_sequence_branches.py) | [54 exact polynomial orbit hits](operator-powers/sequence-branches-checks.json) in dimensions 9, 27 and 81. These tests do not control tails of arbitrary vectors. |
+| [Sequence-space joins](operator-powers/check_atomic_join.py) | [Seven interpolation cases and 196 constant matrix rank comparisons](operator-powers/atomic-join-checks.json). |
+| [Orbit closures](operator-powers/check_orbit_join.py) | [816 affine and 370 polynomial model columns](operator-powers/orbit-join-checks.json), plus dual blocks and weight checks. |
+| [Open strips](operator-powers/check_irrational_strip.py) | [576 power identity columns and 577 compression checks](operator-powers/irrational-strip-checks.json). Swapping factors and changing cyclic vectors expose failures of the respective identities. |
 
 Compare the `counts`, stated hypotheses and `scope` fields, and the Lean theorem names and axiom reports. Executable paths, interpreter versions and platform strings can differ across machines. Source hashes are byte-sensitive, including line endings. A failed negative control means that a deliberately modified formula was detected. The diagnostics do not establish novelty or imply the assertions for all dimensions.

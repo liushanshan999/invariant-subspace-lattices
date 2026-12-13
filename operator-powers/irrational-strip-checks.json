@@ -1,0 +1,17 @@
+{
+  "command": "python -B -X utf8 operator-powers/check_irrational_strip.py",
+  "python": "3.14.5",
+  "counts": {
+    "prefix_filtration_cases": 11416,
+    "zero_slot_compression_cases": 577,
+    "last_slot_formula_cases": 14,
+    "plus_cone_cases": 1702,
+    "minus_cone_cases": 904,
+    "grouped_cancellation_cases": 4,
+    "power_identity_columns": 576,
+    "broken_prefix_detected": 2,
+    "changed_generator_detected": 2
+  },
+  "sourceSHA256": "a08b104bbbfdbacd8c4b4f362d36e9b2e577316e69ed3a6ce75316f7d172e385",
+  "scope": "Exact Fraction checks of companion-step prefix filtering, the end-slot formula, endpoint cone positivity in selected finite blocks, and separated Taylor-factor cancellation. No tower limit, operator norm bound, Bang lemma, or literature priority claim."
+}

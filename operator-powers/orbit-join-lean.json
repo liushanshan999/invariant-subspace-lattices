@@ -1,0 +1,19 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/OrbitJoin.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "0eb10731c1148ac7049206b1b833b73734ee35d9aa6ec577cc97b2f7f753a2ab",
+  "theorems": [
+    "closed_gather",
+    "closed_recover",
+    "recover_gather",
+    "gather_recover",
+    "cover_by_rank"
+  ],
+  "stdout": "'OrbitJoin.closed_gather' depends on axioms: [Classical.choice]\n'OrbitJoin.closed_recover' does not depend on any axioms\n'OrbitJoin.recover_gather' depends on axioms: [propext, Quot.sound]\n'OrbitJoin.gather_recover' depends on axioms: [propext, Quot.sound]\n'OrbitJoin.cover_by_rank' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Closed sets and inverse maps under explicit compactness, approximation, closed graph, generator and orbit hypotheses; finite cover from separation and rank drop on intersections."
+}

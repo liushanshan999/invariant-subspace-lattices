@@ -1,0 +1,41 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_orbit_join.py"
+  ],
+  "python": "3.14.5",
+  "counts": {
+    "cyclic_nilpotent_matrices": 20,
+    "copy_columns": 70,
+    "noncopy_columns": 746,
+    "missing_fan_edge_detected": 20,
+    "missing_last_row_detected": 42,
+    "last_row_bounds": 12,
+    "transpose_return_blocks": 12,
+    "false_zero_return_detected": 8,
+    "separated_targets": 80,
+    "unshifted_exponents_detected": 80,
+    "polynomial_actual_power_models": 7,
+    "polynomial_max_degree": 5,
+    "polynomial_total_columns": 370,
+    "polynomial_old_head_columns": 24,
+    "polynomial_return_blocks": 7,
+    "polynomial_gap_columns": 250,
+    "polynomial_step_edges": 28,
+    "polynomial_transfer_columns": 96,
+    "polynomial_nonzero_returns": 5,
+    "polynomial_overflow_negative_control": 14,
+    "polynomial_wrong_shift_detected": 20,
+    "diamond_downsets": 10,
+    "dual_weight_copies": 4,
+    "wrong_write_weight_detected": 3,
+    "geometric_dual_pairs": 108,
+    "geometric_dual_models": 24,
+    "geometric_dual_wrong_sign_detected": 21
+  },
+  "sourceSHA256": "c43797aab173e97474d9dd4dcd3b796100911372f6ce0c80a96406137080958c",
+  "scope": "Exact rational affine and polynomial row models with short periods, actual powers, ideal interpolation, split weights, geometric dual blocks and counting. No small-coupling or limit proof."
+}

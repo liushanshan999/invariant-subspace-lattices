@@ -1,0 +1,18 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/IrrationalStrip.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "ce736456c032c9068555606671d5c04634c2b9104d7b477a547b545e1475683c",
+  "theorems": [
+    "chainIter",
+    "afterExit",
+    "slotPowers",
+    "readPolynomial"
+  ],
+  "stdout": "'IrrationalStrip.chainIter' does not depend on any axioms\n'IrrationalStrip.afterExit' depends on axioms: [propext]\n'IrrationalStrip.slotPowers' depends on axioms: [propext]\n'IrrationalStrip.readPolynomial' does not depend on any axioms\n",
+  "stderr": "",
+  "scope": "Compression of powers on chain vectors under entry, exit, invariance, and read-out hypotheses; extension to finite sums. No proof of the matrix hypotheses, tower limit, or orbit statement."
+}

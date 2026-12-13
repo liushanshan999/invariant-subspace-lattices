@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_atomic_join.py"
+  ],
+  "python": "3.14.5",
+  "counts": {
+    "bivariate_interpolation_cases": 7,
+    "omitted_term_mutants_detected": 6,
+    "changed_term_mutants_detected": 6,
+    "telescoping_cross_terms": 1,
+    "naive_sum_counterexamples": 1,
+    "distance_descent_scalar": 972,
+    "coordinate_norm_identities": 12,
+    "branch_mass_recurrences": 4,
+    "partitioned_paths": 688,
+    "reversed_endpoint_weights_detected": 4,
+    "constant_quotient_ranks": 196,
+    "floor_mutants_detected": 139,
+    "degenerate_constant_cases": 154,
+    "ambient_size_mutants_detected": 125
+  },
+  "sourceSHA256": "0c5bbe2fbc736c3b718b0ceea47c1f1d52c95a4c0f9376c44b84720b1fd3cd81",
+  "scope": "Exact rational checks of finite truncated-ring interpolation, a noncommuting telescoping example, coordinate/batch identities, and ranks of the two constant matrix algebras in (28). Not a proof of the infinite-dimensional construction."
+}

@@ -27,3 +27,11 @@ Banach 方向已有直接相关的新文献。Mathur–Gupta 于 2026 年 12 月
 第 8.6 问方面，[幂衰减稿](vanishing-powers.md)尝试构造传递拟幂零算子，使所有归一化单幂强星趋零，同时每个有限 Jordan 块仍有标准分类，借此分离“持续幂”与“二阶分类”。这只是候选反例手证，并非对第二个全称问题的回答。另一条较强的普遍路线是排除满足 $\Gamma B-B\Gamma=I$ 的稠密定义闭无界算子 $\Gamma$，且要求其定义域对 $B$ 不变；目前没有完成。有限层分离的新整数引理只消除了斜率唯一化的一项技术，不涉及此闭图障碍。
 
 [序列空间的相关构造和核验范围](../references.md)。
+
+## 序列空间、轨道闭包与无理旋转（2026 年 12 月 14 日，北京时间）
+
+[差坐标稿](atomic-join.md)使用 [Komorebi 的序列空间构造](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/blob/6ca2fd64d19f9ea38201be93db2a2b0adf555c44/manuscript/Komorebi_Invariant_Subspaces_Complete.tex#L902-L1318)和 [CoolRmal 的标量插值](https://github.com/CoolRmal/transitive-operators/blob/370686330be62860af62527c9f4aa1683fb56afe/TransitiveOperators/SeqSpace/Interpolation.lean)。本稿尝试固定一张矩阵，同时处理所有有限指数、$c_0$、指定的理想格及解析 Jordan 块。首版的三槽链仍只处理有限支撑，不能据此推出无限尾部的结论。
+
+[轨道稿](orbit-join.md)另用一张矩阵。[Grivaux–Roginskaya 的定理 1.1、1.3](https://arxiv.org/pdf/1301.6143v2#page=3)已涉及平凡闭不变集合和轨道闭包全序等例子。[Reis 的登记](https://delphi.science/r/palomar/PALOMAR-2026-12-05-000022)和[所读源码](https://github.com/lua-vr/invariant-subsets/tree/54766ebf8904ebf1fa25c4604edca0488a7c9313/lean/Hyp)是两元格情形与行链构造的来源。这里尝试把轨道闭包指定为给定理想格，并允许预先选择可数族观测时刻。上述上游 Lean 项目并不认证本稿的推广。
+
+[实塔稿](irrational-strip.md)使用 [Badea 的实伴随构造](https://arxiv.org/pdf/2612.11974v1#page=10)和 [Bang 符号引理](https://arxiv.org/pdf/math/9201218v1#page=4)。[BCNR 命题 6.4 后的问题](https://arxiv.org/pdf/2612.15738v1#page=25)是无理旋转下的 $(R_2)$。本稿尝试给出一族反例，未判定其余实塔。以上各稿均未核定优先权。
