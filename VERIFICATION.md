@@ -1,6 +1,18 @@
 # What has been checked
 
-The ten Lean files have **64 declarations listed in axiom reports**: eight for the reciprocal-weight shift in v0.4.0 and 56 local lemmas from v0.3.0. These counts refer to the selected declarations, not to independent results. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The geometry, choice of parameters, convergence, separation of arbitrary vectors and resulting classifications for those constructions remain mathematical arguments in the manuscripts.
+The eleven Lean files have **66 declarations listed in axiom reports**: two metric lemmas in v0.5.0, eight for the reciprocal-weight shift in v0.4.0 and 56 local lemmas from v0.3.0. These counts refer to the selected declarations, not to independent results. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The geometry, choice of parameters, convergence, separation of arbitrary vectors and resulting classifications for those constructions remain mathematical arguments in the manuscripts.
+
+## v0.5.0 · A metric obstruction to lifting
+
+[OlsenPairs.lean](operator-powers/OlsenPairs.lean) proves `limit_of_approximate_pairs`: in a complete metric space, a pairwise bound with vanishing errors yields a Lipschitz lift on the embedded limit set under the stated subsequence hypotheses. The contrapositive `unbounded_pairs` **assumes** there is no such lift and produces a violating pair in each tail. The [recorded run](operator-powers/olsen-pairs-lean.json) exited with code 0 and reported only `propext`, `Classical.choice` and `Quot.sound`.
+
+From a built [Mathlib checkout at 79e94a0](https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca) with Lean **4.22.0**, substitute the absolute source path:
+
+```sh
+lake env lean /absolute/path/to/operator-powers/OlsenPairs.lean
+```
+
+The [manuscript](operator-powers/olsen-pairs.md) supplies the graph operator, quotient computations, passage to a linear section and non-liftability input. These arguments, the common similarity, finite blocks and approximation-property claims are outside the formalization.
 
 ## v0.4.0 · Reciprocal-weight shift (Lean with Mathlib)
 

@@ -1,6 +1,16 @@
 # Sources and priority scope
 
-This repository contains unpublished research drafts. Public availability here does not establish priority, novelty, or correctness. The manuscripts were developed with substantial AI assistance and have not undergone external peer review.
+This repository contains research drafts. Public availability here does not establish priority, novelty, or correctness. The manuscripts were developed with substantial AI assistance and have not undergone external peer review.
+
+## Olsen's simultaneous question · v0.5.0
+
+- C. L. Olsen, [*Norms of Compact Perturbations of Operators*](https://msp.org/pjm/1977/68-1/pjm-v68-n1-p22-s.pdf#page=2), *Pacific Journal of Mathematics* 68 (1977), 209–228, p. 209. Olsen asks separately whether a compact perturbation can be chosen for one prescribed polynomial and whether one perturbation works for every polynomial.
+- Terry A. Loring and Tatiana Shulman, [*A Generalized Spectral Radius Formula and Olsen's Question*](https://arxiv.org/abs/1007.4655v2), introduction and Theorems 1, 6 and 10. Their finite-family conclusion applies on a dense open set depending on the prescribed family; it does not assert the conclusion for every operator.
+- Yafei Zhao, Zhe Dong and Jicheng Tao, [*Maximal operator spaces need not be locally reflexive*](https://arxiv.org/pdf/2612.04769v2#page=9), construction (2.8) and Corollaries 2.7–2.8. Corollary 2.8 supplies a separable subalgebra of the Calkin algebra whose inclusion has no bounded linear lift and which fails the bounded approximation property.
+- G. Godefroy and N. J. Kalton, [*Lipschitz-free Banach spaces*](https://doi.org/10.4064/sm159-1-6), *Studia Mathematica* 159 (2003), Corollary 3.2: a Lipschitz right inverse for a quotient onto a separable Banach space implies a bounded linear right inverse.
+- R. R. Smith and J. D. Ward, [*A note on polynomial operator approximation*](https://doi.org/10.1090/S0002-9939-1983-0699420-X), *Proceedings of the American Mathematical Society* (1983), 491–494. Its accessible abstract reports a related finite-family versus infinite-family result for a block-diagonal operator with perturbations in a specified ideal. The original full text has not been independently checked here, so the exact comparison and priority remain unresolved.
+
+The [Olsen manuscript](operator-powers/olsen-pairs.md) addresses only the simultaneous question. Its main construction and operator-algebra arguments are candidate handwritten proofs; the Lean file covers only the metric limit implication. No priority claim is made.
 
 ## Nilpotent approximation and lifting · v0.4.0
 

@@ -1,8 +1,14 @@
 # Prescribing the entire invariant-subspace lattice of a single operator
 
-**Research drafts · 14 December 2026 (UTC+8) · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. Most earlier manuscripts are in Chinese. The two new manuscripts and this guide are in English. Neither correctness of the full arguments nor priority is established.
+**Research drafts · 14 December 2026 (UTC+8) · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. Most earlier manuscripts are in Chinese. The recent manuscripts and this guide are in English. Neither correctness of the full arguments nor priority is established.
 
 Can a single bounded operator on complex $\ell^2$ have exactly five closed invariant subspaces: zero, the whole space, and three mutually incomparable subspaces? This is the diamond $M_3$ in [Tejasvi Singh Tomar, Question 8.4, p. 17](https://hexagonmath.org/2612.01490v1). The proposed construction targets **every finite lattice with at least two elements**, including nondistributive ones. The main challenge is to exclude any further closed invariant subspaces.
+
+## v0.5.0 · [Olsen's simultaneous compact-perturbation question](https://github.com/liushanshan999/invariant-subspace-lattices/tree/v0.5.0)
+
+Can one compact perturbation make **every** polynomial attain its essential norm? [A two-term obstruction](operator-powers/olsen-pairs.md) proposes a quasinilpotent operator for which every compact perturbation gives unbounded norm ratios even on a specified family of binomials of arbitrarily high degrees. In contrast, the original operator attains all essential norms for polynomials with nonnegative coefficients. For each fixed degree bound and matrix size, the draft gives a common similarity by a positive invertible operator differing from the identity by a compact.
+
+The question allowing a different perturbation for each polynomial is separate. The [Lean proof](operator-powers/OlsenPairs.lean) covers a metric implication, not the operator construction. See the [release notes](notes/v0.5.0.md), [verification guide](VERIFICATION.md) and [historical scope](references.md), including the related 1983 paper by Smith and Ward.
 
 ## v0.4.0 · Nilpotent approximation and lifting
 

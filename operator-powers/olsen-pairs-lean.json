@@ -1,0 +1,14 @@
+{
+  "command": ["lake", "env", "lean", "/absolute/path/to/operator-powers/OlsenPairs.lean"],
+  "workingDirectory": "Mathlib checkout at mathlibRevision",
+  "commandNote": "Portable reproduction command. The recorded run invoked Lean directly with Mathlib and its built dependencies on LEAN_PATH.",
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "sourceSHA256": "f8aff8993537e6decbe9aeac1a679c2f445838064e85ad85ff595118869d6962",
+  "exitCode": 0,
+  "portableCommand": "lake env lean /absolute/path/to/operator-powers/OlsenPairs.lean (from the pinned Mathlib checkout)",
+  "checkedDeclarations": ["limit_of_approximate_pairs", "unbounded_pairs"],
+  "stdout": "'OlsenPairs.limit_of_approximate_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OlsenPairs.unbounded_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Metric implication only. In a complete metric space a uniform pair bound up to a vanishing error induces a Lipschitz lift on the embedded limit set. With nonnegative errors and no such lift, every tail violates the bound. The graph, quotient identities, density, non-liftability inputs, radial extension, matrix norm estimates, similarity and approximation properties are not formalized."
+}
