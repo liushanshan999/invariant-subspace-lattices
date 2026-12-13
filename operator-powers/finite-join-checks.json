@@ -1,0 +1,38 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_finite_join.py"
+  ],
+  "python": "3.14.5",
+  "counts": {
+    "ordered_lattices": 50,
+    "principal_closed_sets": 282,
+    "relations": 4239,
+    "large_eta_detected": 4239,
+    "column_case_00": 12208,
+    "column_case_11": 5560,
+    "column_case_10": 3595,
+    "column_case_01": 3595,
+    "missing_correction_detected": 2188,
+    "M3": 1,
+    "dual_relations": 81,
+    "N5": 3,
+    "paired_intertwiners": 5,
+    "join_errors": 20,
+    "chains": 5,
+    "constant_term_detected": 5,
+    "simultaneous_shrinks": 95,
+    "local_nilpotence": 5,
+    "endpoint_coefficients": 288,
+    "collapsed_nodes_detected": 8
+  },
+  "sourceSHA256": "82c6fe6ab25ce3703e37a55c9bc7e89ce47580fc35725c2caa2f024a2bc7f0b5",
+  "dependencies": {
+    "check_distributive.py": "89188776e11387d6713eb8165f7f2ca5e89c10ea9de2901985f72d0de20317ec",
+    "check_positive_kernel.py": "14f452992bc324845e4ea6ee6634ec68513ab28fa29ba1e43bc09d157ac8bfc9"
+  },
+  "scope": "All naturally ordered lattice tables of size 2..6, including repeated isomorphism types; sample rational blocks d=2..6; ideal endpoint coefficients p=1..8. No assertion about the limit."
+}

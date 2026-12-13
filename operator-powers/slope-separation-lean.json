@@ -1,0 +1,19 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/SlopeSeparation.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "5c7ae31581928ea2e291f4980775e0dafd107076566daf5c846e9ee28fc76ade",
+  "theorems": [
+    "least_nat",
+    "pick_exists",
+    "near_end",
+    "no_other_pair",
+    "isolate"
+  ],
+  "stdout": "'SlopeSeparation.least_nat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SlopeSeparation.pick_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SlopeSeparation.near_end' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SlopeSeparation.no_other_pair' depends on axioms: [propext, Quot.sound]\n'SlopeSeparation.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Arbitrary support predicates with a near-end witness: existence, permitted diagonal, exponent and strict uniqueness. No analytic norm, chain construction or infinite-dimensional limit."
+}

@@ -1,0 +1,32 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_lp_branches.py"
+  ],
+  "python": "3.14.5",
+  "counts": {
+    "variance_and_fixed_slot_tests": 1746,
+    "cannot_omit_factor_two": 196,
+    "sharp_cases": 9,
+    "dual_models": 283,
+    "discarded_slot_moments": 16,
+    "diagonal_pairings": 4
+  },
+  "sourceSHA256": "d2952e7e13812e60a75e1bbea9b4227e201a052edd656f824ba08256ec8fa55a",
+  "sharp": {
+    "terminal": [
+      0,
+      0,
+      -1,
+      1
+    ],
+    "k": 1,
+    "l": 2,
+    "unconditionalVariance": "1/2",
+    "conditionalSecondMoment": "1"
+  },
+  "scope": "Exact dyadic scalar checks, fixed-slot bound and coordinate pairings only. No limit statement, operator extension or classification."
+}

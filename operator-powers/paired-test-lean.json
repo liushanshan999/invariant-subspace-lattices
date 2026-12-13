@@ -1,0 +1,19 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/PairedTest.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "3ddd85c8f8b2d421783adcac82a65552ae7daef47db3bb82a735eda52f8cff0d",
+  "theorems": [
+    "escape",
+    "eligible",
+    "enough",
+    "lands",
+    "samePath"
+  ],
+  "stdout": "'PairedTest.escape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PairedTest.eligible' does not depend on any axioms\n'PairedTest.enough' depends on axioms: [propext, Quot.sound]\n'PairedTest.lands' does not depend on any axioms\n'PairedTest.samePath' does not depend on any axioms\n",
+  "stderr": "",
+  "scope": "Logical escape, eligible color, branch counts and iteration of an assumed one-step inclusion; same-path recursion given the one-step pairing identity. No operator estimates."
+}

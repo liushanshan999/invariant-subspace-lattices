@@ -1,0 +1,22 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/FiniteJoin.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "ad59ccb44cfe4f927a3f34c83907ddadec6c513ca0db8d83c77ae53f4c78d8c0",
+  "theorems": [
+    "finite_max",
+    "classify",
+    "matching_color",
+    "corrected_columns",
+    "reach",
+    "lift_exponents",
+    "good_mass",
+    "branch_budget"
+  ],
+  "stdout": "'FiniteJoin.finite_max' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteJoin.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteJoin.matching_color' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteJoin.corrected_columns' depends on axioms: [propext, Quot.sound]\n'FiniteJoin.reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteJoin.lift_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FiniteJoin.good_mass' depends on axioms: [propext, Quot.sound]\n'FiniteJoin.branch_budget' depends on axioms: [propext, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Order classification conditional on separation; finite indices, integer cancellation, good mass and discrete budget. No infinite-dimensional separation, geometry, or operator limit."
+}

@@ -1,0 +1,54 @@
+# What has been checked
+
+The six Lean files below prove **36 local lemmas**. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The infinite-dimensional geometry, the choice of parameters through the whole construction, convergence, separation of arbitrary vectors and the resulting classifications remain mathematical arguments in the manuscripts.
+
+## Lean
+
+Use Lean **4.22.0** from the repository root. These files import only `Std`. Each prints its theorems' axiom dependencies. The recorded runs exited with code 0; the only dependencies reported were subsets of `propext`, `Classical.choice` and `Quot.sound`. No proof placeholders or project axioms occur in these files.
+
+```sh
+lean --version
+lean operator-powers/FiniteJoin.lean
+lean operator-powers/CountableJoin.lean
+lean operator-powers/HermitePowers.lean
+lean operator-powers/SlopeSeparation.lean
+lean operator-powers/PairedTest.lean
+lean operator-powers/SequenceBranches.lean
+```
+
+| Source | Lemmas and run record | Scope |
+|---|---:|---|
+| [FiniteJoin](operator-powers/FiniteJoin.lean) | [8](operator-powers/finite-join-lean.json) | Finite order arguments, corrections, index bounds and an error budget. `classify` **assumes** the separation implication. |
+| [CountableJoin](operator-powers/CountableJoin.lean) | [6](operator-powers/countable-join-lean.json) | The first missing column, recovery, telescoping and finite witness implications. The geometric hypotheses must still be supplied. |
+| [HermitePowers](operator-powers/HermitePowers.lean) | [8](operator-powers/hermite-powers-lean.json) | Congruences, degree and block indices, and counting. No analytic functional calculus. |
+| [SlopeSeparation](operator-powers/SlopeSeparation.lean) | [5](operator-powers/slope-separation-lean.json) | Isolation of an extremal pair of indices under a support hypothesis. |
+| [PairedTest](operator-powers/PairedTest.lean) | [5](operator-powers/paired-test-lean.json) | Logical and counting steps, iteration of inclusions and recursion along matching paths. `samePath` **assumes** the one-step pairing identity. |
+| [SequenceBranches](operator-powers/SequenceBranches.lean) | [4](operator-powers/sequence-branches-lean.json) | Integer identities for head coordinates and a correction along a distant path. No assertion about cyclicity of infinite sequences. |
+
+## Finite diagnostics
+
+Run the following commands from the repository root with Python 3.10 or later, assertions enabled, and `lean` on `PATH`. The scripts use the Python standard library and local helpers, including [matrix routines](operator-powers/check_distributive.py) and the [Lean runner](operator-powers/check_positive_kernel.py). Run in a writable checkout: these commands regenerate the JSON records next to the scripts. Six also run the corresponding Lean files.
+
+```sh
+python -B -X utf8 operator-powers/check_finite_join.py
+python -B -X utf8 operator-powers/check_countable_join.py
+python -B -X utf8 operator-powers/check_join_analytic.py
+python -B -X utf8 operator-powers/check_hermite_powers.py
+python -B -X utf8 operator-powers/check_slope_separation.py
+python -B -X utf8 operator-powers/check_lp_branches.py
+python -B -X utf8 operator-powers/check_paired_test.py
+python -B -X utf8 operator-powers/check_sequence_branches.py
+```
+
+| Script | Selected observations from the recorded run |
+|---|---|
+| [Finite joins](operator-powers/check_finite_join.py) | [50 naturally ordered tables of sizes 2–6 and 4,239 relations](operator-powers/finite-join-checks.json). Isomorphic tables can recur. |
+| [Countable joins](operator-powers/check_countable_join.py) | [504 selection patterns and 48 color subsets across three finite models](operator-powers/countable-join-checks.json). In the Boolean example, adding one ternary relation changes the squared distance from 1 to 165888/97844889601. |
+| [Analytic germs](operator-powers/check_join_analytic.py) | [2,688 endpoint coefficients in 30 cases and 12 two-chain models](operator-powers/join-analytic-checks.json). These are isolated finite layers. |
+| [Hermite powers](operator-powers/check_hermite_powers.py) | [44 confluent systems and 1,752 jet coefficients](operator-powers/hermite-powers-checks.json). |
+| [Slope separation](operator-powers/check_slope_separation.py) | [371,396 pairs of supports meeting the witness condition](operator-powers/slope-separation-checks.json) on the listed grids. |
+| [Weighted branches](operator-powers/check_lp_branches.py) | [1,746 scalar variance and fixed-slot tests](operator-powers/lp-branches-checks.json), including cases detecting a missing factor of two. |
+| [Paired tests](operator-powers/check_paired_test.py) | [24 models with different endpoint slots](operator-powers/paired-test-checks.json); swapping the outer paths fails in all 20 cases with a nonempty outer path. |
+| [Sequence branches](operator-powers/check_sequence_branches.py) | [54 exact polynomial orbit hits](operator-powers/sequence-branches-checks.json) in dimensions 9, 27 and 81. These tests do not control tails of arbitrary vectors. |
+
+Compare the `counts`, stated hypotheses and `scope` fields, and the Lean theorem names and axiom reports. Executable paths, interpreter versions and platform strings can differ across machines. Source hashes are byte-sensitive, including line endings. A failed negative control means that a deliberately modified formula was detected. The diagnostics do not establish novelty or imply the assertions for all dimensions.

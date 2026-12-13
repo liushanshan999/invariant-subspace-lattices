@@ -1,0 +1,22 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/HermitePowers.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "6246995aec00c88f93a0aa46d4ac41578f6fe21b983ed39cd5adc45e408deec5",
+  "theorems": [
+    "slot_bounds",
+    "slot_residue",
+    "integral_degree",
+    "uniform_remainder",
+    "exact_block",
+    "leading_diagonal",
+    "suffix_count",
+    "two_terms"
+  ],
+  "stdout": "'HermitePowers.slot_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HermitePowers.slot_residue' depends on axioms: [propext, Quot.sound]\n'HermitePowers.integral_degree' depends on axioms: [propext, Quot.sound]\n'HermitePowers.uniform_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HermitePowers.exact_block' depends on axioms: [propext, Quot.sound]\n'HermitePowers.leading_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HermitePowers.suffix_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HermitePowers.two_terms' depends on axioms: [propext, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Shifted residue, divisibility, exact block extraction, first possible diagonal, suffix indices and two-term exponents. No confluent matrix inversion, operator estimates or tower limits."
+}

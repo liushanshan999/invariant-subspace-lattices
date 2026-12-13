@@ -1,0 +1,20 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/CountableJoin.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "43fd1308005d926e105e9b0fe39b629b3555346b104bbd141e7526c0e2150588",
+  "theorems": [
+    "first_missing",
+    "corrected_path",
+    "recover_unique",
+    "telescope",
+    "matching_color",
+    "finite_witness"
+  ],
+  "stdout": "'CountableJoin.first_missing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CountableJoin.corrected_path' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CountableJoin.recover_unique' depends on axioms: [propext, Quot.sound]\n'CountableJoin.telescope' depends on axioms: [propext]\n'CountableJoin.matching_color' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CountableJoin.finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Discrete first-missing cut, recovery, telescope, matching and finite witness implications. No Hilbert space estimates, tower limit or invariant-subspace classification."
+}

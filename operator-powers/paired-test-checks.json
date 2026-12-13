@@ -1,0 +1,28 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_paired_test.py"
+  ],
+  "python": "3.14.5",
+  "counts": {
+    "partial_integrals": 11664,
+    "unweighted_transpose_fails": 3692,
+    "tail_bounds": 15552,
+    "weighted_transposes": 3888,
+    "column_images": 6152,
+    "selection_patterns": 1016,
+    "ordinary_retraction_fails": 480,
+    "mismatched_branches_fail": 5,
+    "same_path_pairings": 5,
+    "crossing_leaf_models": 24,
+    "outer_swap_rejected": 20
+  },
+  "sourceSHA256": "dbb39eb691dd11e70d180295ecfd0c38416c3a6b22ccb051262001bb56337980",
+  "dependencies": {
+    "check_positive_kernel.py": "14f452992bc324845e4ea6ee6634ec68513ab28fa29ba1e43bc09d157ac8bfc9"
+  },
+  "scope": "Nonuniform finite masses, rational endpoint contractions, scalar columns and paired paths including first-to-last maps with Jordan shifts. No infinite tower, weak closure or priority claims."
+}

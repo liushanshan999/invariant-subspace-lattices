@@ -1,0 +1,130 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_hermite_powers.py"
+  ],
+  "python": "3.14.5",
+  "counts": {
+    "confluent_systems": 44,
+    "extra_epsilon_factors": 3,
+    "verified_jet_coefficients": 1752,
+    "truncated_jet_wrong_coefficients": 72,
+    "jet_models": 7,
+    "slope_isolations": 56192,
+    "unweighted_tie": 1,
+    "gaussian_path_blocks": 491810,
+    "leading_diagonals": 3528,
+    "highest_power_identities": 4,
+    "exact_nilpotent_products": 4,
+    "derivative_terms": 10892,
+    "two_term_returns": 28
+  },
+  "sourceSHA256": "afc375b886d6c61e913b12c7652428649b801be12f22997fa8b621f83f71e2da",
+  "dependencies": {
+    "check_distributive.py": "89188776e11387d6713eb8165f7f2ca5e89c10ea9de2901985f72d0de20317ec",
+    "check_join_analytic.py": "279d7edf9dc04ef024e473f5be171e1084a247c3d536926028dc46a26c95ac9f",
+    "check_positive_kernel.py": "14f452992bc324845e4ea6ee6634ec68513ab28fa29ba1e43bc09d157ac8bfc9"
+  },
+  "jetExamples": [
+    {
+      "p": 1,
+      "K": 1,
+      "h": 2,
+      "d": 24,
+      "B": 18,
+      "shifted": false,
+      "columns": 6,
+      "lostWhenCutAtD": 6
+    },
+    {
+      "p": 1,
+      "K": 0,
+      "h": 1,
+      "d": 8,
+      "B": 5,
+      "shifted": true,
+      "columns": 3,
+      "lostWhenCutAtD": 0
+    },
+    {
+      "p": 1,
+      "K": 1,
+      "h": 1,
+      "d": 24,
+      "B": 20,
+      "shifted": true,
+      "columns": 6,
+      "lostWhenCutAtD": 3
+    },
+    {
+      "p": 1,
+      "K": 1,
+      "h": 2,
+      "d": 24,
+      "B": 20,
+      "shifted": true,
+      "columns": 6,
+      "lostWhenCutAtD": 6
+    },
+    {
+      "p": 2,
+      "K": 1,
+      "h": 2,
+      "d": 36,
+      "B": 32,
+      "shifted": true,
+      "columns": 12,
+      "lostWhenCutAtD": 12
+    },
+    {
+      "p": 1,
+      "K": 2,
+      "h": 2,
+      "d": 48,
+      "B": 45,
+      "shifted": true,
+      "columns": 9,
+      "lostWhenCutAtD": 18
+    },
+    {
+      "p": 1,
+      "K": 2,
+      "h": 3,
+      "d": 48,
+      "B": 45,
+      "shifted": true,
+      "columns": 9,
+      "lostWhenCutAtD": 27
+    }
+  ],
+  "powerExamples": [
+    {
+      "d": 3,
+      "D": 37,
+      "multiplierScale": 32,
+      "cancelledThrough": 2
+    },
+    {
+      "d": 4,
+      "D": 44,
+      "multiplierScale": 32,
+      "cancelledThrough": 3
+    },
+    {
+      "d": 5,
+      "D": 275,
+      "multiplierScale": 32,
+      "cancelledThrough": 4
+    },
+    {
+      "d": 6,
+      "D": 314,
+      "multiplierScale": 32,
+      "cancelledThrough": 5
+    }
+  ],
+  "scope": "Isolated exact jets, chain indices, Gaussian-integer path identities, and binomial identities. Small d and auxiliary weights do not satisfy all size and smallness constraints. No estimates for the infinite tower or operator classification."
+}

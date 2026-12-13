@@ -1,0 +1,150 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_countable_join.py"
+  ],
+  "python": "3.14.5",
+  "counts": {
+    "inverse_charts": 24,
+    "telescoping_basis_inputs": 84,
+    "intertwined_columns": 84,
+    "inconsistent_Z_detected": 24,
+    "selection_patterns": 504,
+    "annihilated_column_blocks": 1284,
+    "omitted_correction_detected": 228,
+    "tested_color_subsets": 48,
+    "frobenius_certificates": 96,
+    "oblique_windows": 3,
+    "window_relations": 111,
+    "pairwise_window_failure": 1,
+    "one_triple_recovery": 1
+  },
+  "sourceSHA256": "7959c954f40911287dcab807862f080e14217c5988f94085040071abb44b7041",
+  "dependencies": {
+    "check_distributive.py": "89188776e11387d6713eb8165f7f2ca5e89c10ea9de2901985f72d0de20317ec",
+    "check_positive_kernel.py": "14f452992bc324845e4ea6ee6634ec68513ab28fa29ba1e43bc09d157ac8bfc9"
+  },
+  "windows": [
+    {
+      "model": "M3",
+      "old": [
+        1,
+        2,
+        4
+      ],
+      "colors": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "m": 6,
+      "relations": 39,
+      "slotDimension": 93,
+      "squaredTolerance": "1/4096",
+      "Xscale": "1/640",
+      "eta": "1/491520",
+      "lambdaUpperBound": 4,
+      "subsets": 16,
+      "maxForwardSquared": "42506321050329/4775495783825008883",
+      "maxReverseSquared": "14/640007"
+    },
+    {
+      "model": "N5",
+      "old": [
+        1,
+        3,
+        4
+      ],
+      "colors": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "m": 6,
+      "relations": 39,
+      "slotDimension": 92,
+      "squaredTolerance": "1/4096",
+      "Xscale": "1/640",
+      "eta": "1/491520",
+      "lambdaUpperBound": 4,
+      "subsets": 16,
+      "maxForwardSquared": "42506321050329/4775495783825008883",
+      "maxReverseSquared": "4160042/204804160021"
+    },
+    {
+      "model": "Boolean B3, three pair joins outside window",
+      "old": [
+        7,
+        1,
+        2
+      ],
+      "colors": [
+        7,
+        1,
+        2,
+        4
+      ],
+      "m": 6,
+      "relations": 33,
+      "slotDimension": 82,
+      "squaredTolerance": "1/4096",
+      "Xscale": "1/576",
+      "eta": "1/442368",
+      "lambdaUpperBound": 4,
+      "subsets": 16,
+      "maxForwardSquared": "202891163081817600/38294562726841201638961",
+      "maxReverseSquared": "590978/85996930177",
+      "topSquaredDistanceForThreeAtoms": "165888/97844889601"
+    }
+  ],
+  "negativeControl": {
+    "model": "Boolean B3, only unary and binary relations",
+    "old": [
+      7,
+      1,
+      2
+    ],
+    "colors": [
+      7,
+      1,
+      2,
+      4
+    ],
+    "m": 6,
+    "relations": 18,
+    "slotDimension": 34,
+    "squaredTolerance": "1/4096",
+    "Xscale": "1/576",
+    "eta": "1/442368",
+    "lambdaUpperBound": 4,
+    "topSquaredDistanceForThreeAtoms": "1"
+  },
+  "oneTripleRecovery": {
+    "model": "Boolean B3, add only (7, {1,2,4}) to unary and binary relations",
+    "old": [
+      7,
+      1,
+      2
+    ],
+    "colors": [
+      7,
+      1,
+      2,
+      4
+    ],
+    "m": 6,
+    "relations": 19,
+    "slotDimension": 37,
+    "squaredTolerance": "1/4096",
+    "Xscale": "1/576",
+    "eta": "1/442368",
+    "lambdaUpperBound": 4,
+    "topSquaredDistanceForThreeAtoms": "165888/97844889601"
+  },
+  "scope": "Exact rational diagnostics only. Non-scalar X in the local tests (r=1..6, d=2..5); scalar slotwise X in three nonorthogonal windows (one-dimensional old colors). The two squared Frobenius estimates imply (3) and both inequalities of (4) for every vector in each tested window. No assertion about a full tower, infinite-dimensional limits, or the classification of invariant subspaces."
+}

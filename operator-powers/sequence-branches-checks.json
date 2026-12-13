@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_sequence_branches.py"
+  ],
+  "counts": {
+    "flat_spectrum": 340,
+    "inverse_columns": 234,
+    "physical_orbit_hits": 54,
+    "physical_transposes": 3
+  },
+  "sourceSHA256": "1ca66c3345336ca9b99f7a7dca52f8dfb3494da25f99a28e90543e08a2b48164",
+  "scope": "Finite rational orbits through dimension 81, not infinite cyclicity."
+}

@@ -1,0 +1,18 @@
+{
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "command": [
+    "lean",
+    "operator-powers/SequenceBranches.lean"
+  ],
+  "exitCode": 0,
+  "sourceSHA256": "91d46ea367f3e56be4e0708cb7aa4cae94775bbc5e90ba4b1769912ba974ed95",
+  "theorems": [
+    "oldValue",
+    "remoteValue",
+    "scale",
+    "correction"
+  ],
+  "stdout": "'SequenceBranches.oldValue' depends on axioms: [propext]\n'SequenceBranches.remoteValue' depends on axioms: [propext]\n'SequenceBranches.scale' depends on axioms: [propext]\n'SequenceBranches.correction' depends on axioms: [propext, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Finite head corrections, doubling and row recursion only."
+}

@@ -1,0 +1,50 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/check_slope_separation.py"
+  ],
+  "python": "3.14.5",
+  "counts": {
+    "witnessed": 371396,
+    "tied_minimum": 53984,
+    "opposite_ties_collide": 2624
+  },
+  "models": [
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "sourceSHA256": "ff9bd42735a2103dabefb3fac791c3e0da2d9214767ff2528b365c0e06ee15f7",
+  "dependencies": {
+    "check_positive_kernel.py": "14f452992bc324845e4ea6ee6634ec68513ab28fa29ba1e43bc09d157ac8bfc9"
+  },
+  "scope": "All nonempty support pairs in m by (c+1) grids satisfying the near-end witness. Unit shifts with H=(m+1)c+2. Signed cancellation example m=3,c=1."
+}
