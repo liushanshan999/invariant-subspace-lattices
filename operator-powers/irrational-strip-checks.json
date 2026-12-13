@@ -2,16 +2,23 @@
   "command": "python -B -X utf8 operator-powers/check_irrational_strip.py",
   "python": "3.14.5",
   "counts": {
-    "prefix_filtration_cases": 11416,
+    "prefix_filtration_cases": 18136,
     "zero_slot_compression_cases": 577,
-    "last_slot_formula_cases": 14,
-    "plus_cone_cases": 1702,
-    "minus_cone_cases": 904,
+    "last_slot_formula_cases": 22,
+    "plus_cone_cases": 3054,
+    "minus_cone_cases": 2256,
     "grouped_cancellation_cases": 4,
-    "power_identity_columns": 576,
+    "power_identity_columns": 912,
     "broken_prefix_detected": 2,
-    "changed_generator_detected": 2
+    "changed_generator_detected": 2,
+    "intertwiner_PY_columns": 912,
+    "intertwiner_PX_columns": 912,
+    "intertwiner_PR_columns": 912,
+    "intertwiner_PS_columns": 912,
+    "intertwiner_entry_columns": 22,
+    "wrong_gamma_detected": 3,
+    "endpoint_monomial_entries": 21412
   },
-  "sourceSHA256": "a08b104bbbfdbacd8c4b4f362d36e9b2e577316e69ed3a6ce75316f7d172e385",
-  "scope": "Exact Fraction checks of companion-step prefix filtering, the end-slot formula, endpoint cone positivity in selected finite blocks, and separated Taylor-factor cancellation. No tower limit, operator norm bound, Bang lemma, or literature priority claim."
+  "sourceSHA256": "adec16c15663020aa0325cfc84e7768ec276ae2b7c586647572f3bac33825a8e",
+  "scope": "Exact Fraction checks of companion-step prefix filtering, the end-slot formula, endpoint inequalities, the explicit companion intertwiner on every matrix column, and separated Taylor-factor cancellation. Checks are on selected finite blocks only. No tower limit, analytic norm-growth proof, Bang lemma, or literature priority claim."
 }

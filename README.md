@@ -1,10 +1,16 @@
 # Prescribing the entire invariant-subspace lattice of a single operator
 
-**Research drafts · 14 December 2026 (UTC+8) · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. The manuscripts are in Chinese; this page gives the statements and a reading guide in English. Neither correctness of the full arguments nor priority is established.
+**Research drafts · 14 December 2026 (UTC+8) · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. Most manuscripts are in Chinese. The new companion argument and this reading guide are in English. Neither correctness of the full arguments nor priority is established.
 
 Can a single bounded operator on complex $\ell^2$ have exactly five closed invariant subspaces: zero, the whole space, and three mutually incomparable subspaces? This is the diamond $M_3$ in [Tejasvi Singh Tomar, Question 8.4, p. 17](https://hexagonmath.org/2612.01490v1). The proposed construction targets **every finite lattice with at least two elements**, including nondistributive ones. The main challenge is to exclude any further closed invariant subspaces.
 
-## Additions since [v0.1.0](https://github.com/liushanshan999/invariant-subspace-lattices/releases/tag/v0.1.0)
+## v0.3.0 · Real companion towers
+
+The [companion intertwiner](operator-powers/companion-intertwiner.md) addresses the two-half-space question after [BCNR, Proposition 6.4](https://arxiv.org/pdf/2612.15738v1#page=25). It proposes that **every** tower satisfying (T1)–(T4) and eventually using [Badea's explicit real companion step](https://arxiv.org/pdf/2612.11974v1#page=11) with $\kappa_j=\tau_j/2$ satisfies (T5) at all sufficiently late levels. No special ordering of the legal factors, cyclic vectors or extra restriction on the admissible weights is needed.
+
+For each nonconstant analytic germ $f$ with $|f(0)|=1$, the proposed bound is $\|f(T)^n\|/(n+1)^r\to\infty$ for every $r>0$. Two sign selections then give one nonzero orbit missing an open strip, so $(R_2)$ fails. The proof uses specific matrices and does not settle the question for arbitrary abstract towers. The [diagonal selection proof](operator-powers/epsilon-selection.md) gives a separate route for a subclass with specially chosen weights. See the [verification notes](VERIFICATION.md) for what was checked.
+
+## v0.2.0 · [Sequence spaces, orbits and strips](https://github.com/liushanshan999/invariant-subspace-lattices/releases/tag/v0.2.0)
 
 The [sequence-space draft](operator-powers/atomic-join.md) proposes one quasinilpotent matrix realizing the prescribed ideal lattice on all complex $\ell^p$ spaces for $1\le p<\infty$ and on $c_0$, including an extension to analytic Jordan blocks. It uses a different construction from the three-slot experiment below.
 

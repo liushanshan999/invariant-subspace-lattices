@@ -1,6 +1,6 @@
 # What has been checked
 
-The nine Lean files below prove **50 local lemmas**, including 14 added after the first draft. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The infinite-dimensional geometry, the choice of parameters through the whole construction, convergence, separation of arbitrary vectors and the resulting classifications remain mathematical arguments in the manuscripts.
+The nine Lean files below prove **56 local lemmas**, including six added since v0.2.0. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The infinite-dimensional geometry, the choice of parameters through the whole construction, convergence, separation of arbitrary vectors and the resulting classifications remain mathematical arguments in the manuscripts.
 
 ## Lean
 
@@ -29,7 +29,7 @@ lean operator-powers/IrrationalStrip.lean
 | [SequenceBranches](operator-powers/SequenceBranches.lean) | [4](operator-powers/sequence-branches-lean.json) | Integer identities for head coordinates and a correction along a distant path. No assertion about cyclicity of infinite sequences. |
 | [AtomicJoin](operator-powers/AtomicJoin.lean) | [5](operator-powers/atomic-join-lean.json) | Interpolation coefficients, telescoping and a nilpotence threshold. |
 | [OrbitJoin](operator-powers/OrbitJoin.lean) | [5](operator-powers/orbit-join-lean.json) | Closed-set correspondences and finite covers under explicit hypotheses. |
-| [IrrationalStrip](operator-powers/IrrationalStrip.lean) | [4](operator-powers/irrational-strip-lean.json) | Compression on chain vectors under entry, exit and read-out assumptions; extension to finite sums. No formalization of the tower or sign selection. |
+| [IrrationalStrip](operator-powers/IrrationalStrip.lean) | [10](operator-powers/irrational-strip-lean.json) | Chain compression, coefficient extraction, a finite natural-number budget, intertwining of powers and polynomials and a two-step entry identity. The matrix hypotheses, norm bounds, tail decay, tower limit and sign selection are not formalized. |
 
 ## Finite diagnostics
 
@@ -61,6 +61,6 @@ python -B -X utf8 operator-powers/check_irrational_strip.py
 | [Sequence branches](operator-powers/check_sequence_branches.py) | [54 exact polynomial orbit hits](operator-powers/sequence-branches-checks.json) in dimensions 9, 27 and 81. These tests do not control tails of arbitrary vectors. |
 | [Sequence-space joins](operator-powers/check_atomic_join.py) | [Seven interpolation cases and 196 constant matrix rank comparisons](operator-powers/atomic-join-checks.json). |
 | [Orbit closures](operator-powers/check_orbit_join.py) | [816 affine and 370 polynomial model columns](operator-powers/orbit-join-checks.json), plus dual blocks and weight checks. |
-| [Open strips](operator-powers/check_irrational_strip.py) | [576 power identity columns and 577 compression checks](operator-powers/irrational-strip-checks.json). Swapping factors and changing cyclic vectors expose failures of the respective identities. |
+| [Open strips](operator-powers/check_irrational_strip.py) | [Seven models, 912 columns each for the power identity and four intertwining relations, 577 slot compressions and 21,412 endpoint entries](operator-powers/irrational-strip-checks.json). The controls detect swapped factors, changed cyclic vectors and deliberately incorrect intertwining coefficients. |
 
 Compare the `counts`, stated hypotheses and `scope` fields, and the Lean theorem names and axiom reports. Executable paths, interpreter versions and platform strings can differ across machines. Source hashes are byte-sensitive, including line endings. A failed negative control means that a deliberately modified formula was detected. The diagnostics do not establish novelty or imply the assertions for all dimensions.

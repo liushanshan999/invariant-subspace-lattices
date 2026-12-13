@@ -5,14 +5,20 @@
     "operator-powers/IrrationalStrip.lean"
   ],
   "exitCode": 0,
-  "sourceSHA256": "ce736456c032c9068555606671d5c04634c2b9104d7b477a547b545e1475683c",
+  "sourceSHA256": "dc6220ae9a18f29a19f6f4e58b46edf1713184f4a6974e08b92780fb8955e6fd",
   "theorems": [
     "chainIter",
     "afterExit",
     "slotPowers",
-    "readPolynomial"
+    "readPolynomial",
+    "evaluateDelta",
+    "polynomialCoordinateReadout",
+    "refreshOrDrift",
+    "intertwineIter",
+    "intertwinePolynomial",
+    "twoStepEntry"
   ],
-  "stdout": "'IrrationalStrip.chainIter' does not depend on any axioms\n'IrrationalStrip.afterExit' depends on axioms: [propext]\n'IrrationalStrip.slotPowers' depends on axioms: [propext]\n'IrrationalStrip.readPolynomial' does not depend on any axioms\n",
+  "stdout": "'IrrationalStrip.chainIter' does not depend on any axioms\n'IrrationalStrip.afterExit' depends on axioms: [propext]\n'IrrationalStrip.slotPowers' depends on axioms: [propext]\n'IrrationalStrip.readPolynomial' does not depend on any axioms\n'IrrationalStrip.evaluateDelta' depends on axioms: [propext, Classical.choice, Quot.sound]\n'IrrationalStrip.polynomialCoordinateReadout' depends on axioms: [propext, Classical.choice, Quot.sound]\n'IrrationalStrip.refreshOrDrift' depends on axioms: [propext, Quot.sound]\n'IrrationalStrip.intertwineIter' does not depend on any axioms\n'IrrationalStrip.intertwinePolynomial' does not depend on any axioms\n'IrrationalStrip.twoStepEntry' does not depend on any axioms\n",
   "stderr": "",
-  "scope": "Compression of powers on chain vectors under entry, exit, invariance, and read-out hypotheses; extension to finite sums. No proof of the matrix hypotheses, tower limit, or orbit statement."
+  "scope": "Ten local lemmas: chain iteration and exit stability; slot-power compression and finite polynomial read-out under explicit hypotheses; finite natural-number budget lemma; intertwining for powers and polynomials and a two-step entry identity. No proof of the companion matrix hypotheses, real norm estimates, tower limit, analytic growth or orbit statement."
 }

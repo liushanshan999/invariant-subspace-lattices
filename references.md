@@ -17,6 +17,8 @@ This repository contains unpublished research drafts. Public availability here d
 - Catalin Badea, Francisco Calderaro, Waleed Noor and Lua Viana Reis, [*Invariant convex sets for operators without non-trivial invariant subspaces*](https://arxiv.org/abs/2612.15738v1), Definition 5.1, Theorem C and the question following Proposition 6.4.
 - Keith Ball, [*The plank problem for symmetric bodies*](https://arxiv.org/abs/math/9201218v1), Lemma 3 (Bang), for the finite sign-selection argument.
 
+The [v0.3.0 argument](operator-powers/companion-intertwiner.md) uses the explicit step from Badea, §3, and the tower schedule from BCNR, §5. Its proposed contributions are the slot map, its two-step estimate, the deduction of eventual (T5) for these steps and the resulting power growth and strip obstruction. The underlying tower construction and the positive half-space result under (T6) are from the cited papers.
+
 ## Related function-space result
 
 - Mathur and Gupta, [arXiv:2612.12033](https://arxiv.org/abs/2612.12033), submitted 7 December 2026. Their abstract concerns nonatomic complex $L^p$ spaces for $1<p<\infty$; this differs from scalar sequence spaces and from the proposed classification of lattice ideals.

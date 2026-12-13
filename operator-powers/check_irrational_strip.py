@@ -24,6 +24,13 @@ counts = {
     "power_identity_columns": 0,
     "broken_prefix_detected": 0,
     "changed_generator_detected": 0,
+    "intertwiner_PY_columns": 0,
+    "intertwiner_PX_columns": 0,
+    "intertwiner_PR_columns": 0,
+    "intertwiner_PS_columns": 0,
+    "intertwiner_entry_columns": 0,
+    "wrong_gamma_detected": 0,
+    "endpoint_monomial_entries": 0,
 }
 
 
@@ -85,6 +92,26 @@ def slot_vector(slot, coeffs):
 
 def slot_component(v, slot):
     return clean({(0, i): c for (j, i), c in v.items() if j == slot})
+
+
+def apply_t_polynomial(v, d, tscale):
+    out = {}
+    for i, c in v.items():
+        if i + 1 < d:
+            add_into(out, i + 1, c * tscale)
+    return clean(out)
+
+
+def apply_intertwiner(v, d, tscale, kappa, gammas):
+    out = {}
+    for (slot, i), c in v.items():
+        if slot == 0:
+            add_into(out, i, c * kappa)
+        elif slot % 2 == 1:
+            ell = (slot - 1) // 2
+            if ell < len(gammas) and i + 2 * ell + 1 < d:
+                add_into(out, i + slot, c * gammas[ell] * tscale**slot)
+    return clean(out)
 
 
 def apply_x(v, d, tscale):
@@ -198,6 +225,41 @@ def check_case(d, factors, tscale, kappa, *, gap_pair=None, broken=False):
     # Sum of absolute matrix entries bounds the Hilbert operator norm.
     budget = sum(abs(c) for col in R.values() for c in col.values())
     epsilon = 2*kappa / (1 + budget)
+    gammas = [F(1)]
+    for _, beta in factors:
+        gammas.append(gammas[-1] * beta / kappa**2)
+    if d >= 4:
+        # A wrong weight in slot 3 must break even-slot cancellation.
+        bad = gammas.copy()
+        bad[1] += F(1, 7)
+        assert apply_intertwiner(Y({(2, 0): F(1)}), d, tscale, kappa, bad)
+        counts["wrong_gamma_detected"] += 1
+
+    # Exact column checks for P Y = 0, P X = t P, P R = 0, P S = t P,
+    # and P applied to the distinguished slot-1 inclusion equals t.
+    for key in physical:
+        basis = {key: F(1)}
+        p_basis = apply_intertwiner(basis, d, tscale, kappa, gammas)
+        py = apply_intertwiner(Y(basis), d, tscale, kappa, gammas)
+        assert not py, (d, key, "P Y")
+        counts["intertwiner_PY_columns"] += 1
+        px = apply_intertwiner(X(basis), d, tscale, kappa, gammas)
+        assert px == apply_t_polynomial(p_basis, d, tscale), (d, key, "P X")
+        counts["intertwiner_PX_columns"] += 1
+        pr = apply_intertwiner(R[key], d, tscale, kappa, gammas)
+        assert not pr, (d, key, "P R")
+        counts["intertwiner_PR_columns"] += 1
+        ps = apply_intertwiner(
+            add(X(basis), scale(R[key], epsilon)), d, tscale, kappa, gammas
+        )
+        assert ps == apply_t_polynomial(p_basis, d, tscale), (d, key, "P S")
+        counts["intertwiner_PS_columns"] += 1
+        if key[0] == 1:
+            assert p_basis == apply_t_polynomial(
+                {key[1]: F(1)}, d, tscale
+            ), (d, key, "P E1")
+            counts["intertwiner_entry_columns"] += 1
+
     columns = {key: add(X({key: F(1)}), scale(R[key], epsilon)) for key in physical}
 
     def S(v):
@@ -212,6 +274,17 @@ def check_case(d, factors, tscale, kappa, *, gap_pair=None, broken=False):
         assert power(S, v, d) == scale(Y(v), epsilon)
         counts['power_identity_columns'] += 1
     for sign, slot in [(1, D-1), (-1, 0)]:
+        # Read S^k in the unsigned t-chain coordinates at either endpoint.
+        for i in range(d):
+            v = {(slot, i): tscale**i}
+            for k in range(d*D + 1):
+                for h in range(d):
+                    stop = d-1-i if sign > 0 else h
+                    expected = sum((sign*epsilon)**q for q in range(stop+1)
+                                   if h-i+(d-1)*q == k)
+                    assert v.get((slot, h), 0) / tscale**h == expected, (sign, i, h, k)
+                    counts["endpoint_monomial_entries"] += 1
+                v = S(v)
         if sign < 0 and d % 2:
             continue
         for i in range(d):
@@ -260,7 +333,8 @@ def check_case(d, factors, tscale, kappa, *, gap_pair=None, broken=False):
 
 
 def main():
-    assert __debug__
+    if not __debug__:
+        raise RuntimeError("Run without -O: assertions are required.")
     for d in (2, 3):
         m = 10
         beta = F(m + 1, 2*m*m)
@@ -270,6 +344,11 @@ def main():
         check_case(d, factors, F(1,3), F(1,4), gap_pair=m, broken=True)
     # (1-z^2)(1+z^2/16)^16 is 1 mod z^4. There is no blank slot here.
     check_case(4, [(F(0), F(1,16))]*16, F(1,3), F(1,4))
+    # Each +/- pair has an even product; the quadratic coefficients sum to 1.
+    # The slot-3 coefficient now depends on the order of the factors.
+    varied = [(sign*F(1,10), b) for b in [F(3,50), F(1,20)]*5 for sign in (-1,1)]
+    for order in (varied, varied[::-1]):
+        check_case(4, order, F(1,3), F(1,4))
 
     info = {
         "command": "python -B -X utf8 operator-powers/check_irrational_strip.py",
@@ -278,8 +357,9 @@ def main():
         "sourceSHA256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "scope": (
             "Exact Fraction checks of companion-step prefix filtering, the end-slot "
-            "formula, endpoint cone positivity in selected finite blocks, and separated "
-            "Taylor-factor cancellation. No tower limit, operator norm bound, Bang lemma, "
+            "formula, endpoint inequalities, the explicit companion intertwiner on every "
+            "matrix column, and separated Taylor-factor cancellation. Checks are on selected "
+            "finite blocks only. No tower limit, analytic norm-growth proof, Bang lemma, "
             "or literature priority claim."
         ),
     }
@@ -288,9 +368,11 @@ def main():
     )
     lean = lean_record(
         "IrrationalStrip",
-        "Compression of powers on chain vectors under entry, exit, invariance, "
-        "and read-out hypotheses; extension to finite sums. No proof of the "
-        "matrix hypotheses, tower limit, or orbit statement."
+        "Ten local lemmas: chain iteration and exit stability; slot-power compression "
+        "and finite polynomial read-out under explicit hypotheses; finite natural-number "
+        "budget lemma; intertwining for powers and polynomials and a two-step entry "
+        "identity. No proof of the companion matrix hypotheses, real norm estimates, "
+        "tower limit, analytic growth or orbit statement."
     )
     (HERE / "irrational-strip-lean.json").write_text(
         json.dumps(lean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
