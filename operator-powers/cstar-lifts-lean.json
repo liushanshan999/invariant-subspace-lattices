@@ -1,0 +1,849 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/verify_cstar_lift.py",
+    "<mathlib>"
+  ],
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "exitCode": 0,
+  "cleanMathlib": true,
+  "freshProjectObjects": true,
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "publicTheorems": 105,
+  "targets": [
+    "CStarRamp.distance_nilpotents",
+    "CStarRamp.quasinilpotent_closure",
+    "CStarRamp.ideal_path",
+    "CStarRamp.bridge",
+    "Recut.norm_lift",
+    "Recut.recut_stage",
+    "Recut.advance_of_finite",
+    "Recut.quotient_of_finite",
+    "Recut.stable",
+    "Recut.compress",
+    "Recut.test_works",
+    "Recut.ordinary",
+    "Recut.quasinilpotent_lift"
+  ],
+  "liftingImportClosure": [
+    "CStarAdvance",
+    "CStarAnchor",
+    "CStarBridge",
+    "CStarCompress",
+    "CStarContinuous",
+    "CStarCut",
+    "CStarHighPower",
+    "CStarIdealPath",
+    "CStarInterpolate",
+    "CStarLift",
+    "CStarMargins",
+    "CStarNormalize",
+    "CStarPath",
+    "CStarQuotient",
+    "CStarRamp",
+    "CStarReach",
+    "CStarRecut",
+    "CStarRecutLimit",
+    "CStarRecutMap",
+    "CStarRecutStage",
+    "CStarRecutStart",
+    "CStarRepair",
+    "CStarRow",
+    "CStarSeries",
+    "CStarSimilarity",
+    "CStarStable",
+    "CStarStrict",
+    "CStarTest",
+    "CStarTestStrict",
+    "CStarUniform",
+    "CStarUnit",
+    "CStarWalk",
+    "CStarWeight"
+  ],
+  "modules": {
+    "CStarAdvance": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarAdvance.olean",
+        "operator-powers/CStarAdvance.lean"
+      ],
+      "imports": [
+        "CStarMargins",
+        "CStarRecutStage",
+        "CStarSimilarity"
+      ],
+      "sourceSHA256": "a0e5d8eec0032d900ea0166eabd5d7b76b898aa42808fe454b10cc5bec9162b8",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.tiny",
+        "Recut.advance_of_finite",
+        "Recut.quotient_of_finite"
+      ],
+      "stdout": "'Recut.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.advance_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.quotient_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n@quotient_of_finite : ∀ {D : Type u_5} {E : Type u_6} [inst : NonUnitalCStarAlgebra D]\n  [inst_1 : NonUnitalCStarAlgebra E] (π : D →⋆ₙₐ[ℂ] E) (b : E),\n  spectralRadius ℂ ↑b = 0 → FiniteLift ⇑(Unitization.starMap π) ↑b → ∃ a, π a = b ∧ spectralRadius ℂ ↑a = 0 ∧ ‖a‖ = ‖b‖\n",
+      "stderr": ""
+    },
+    "CStarAnchor": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarAnchor.olean",
+        "operator-powers/CStarAnchor.lean"
+      ],
+      "imports": [
+        "CStarRecutMap"
+      ],
+      "sourceSHA256": "b43b8dff9b50bfe67fea22b8146b7f0e88b7b1dae09a1127a58e50743a33bc15",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.anchored"
+      ],
+      "stdout": "'CStarRamp.anchored' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarApprox": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarApprox.olean",
+        "operator-powers/CStarApprox.lean"
+      ],
+      "imports": [
+        "CStarCut",
+        "CStarWeight",
+        "CStarUnit",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance"
+      ],
+      "sourceSHA256": "292b9edcdca218025366f909650ebb60a10666daf7513f092c7d9eacf711135f",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.unital_approx",
+        "CStarRamp.approximation",
+        "CStarRamp.distance_nilpotents",
+        "CStarRamp.quasinilpotent_closure"
+      ],
+      "stdout": "'CStarRamp.unital_approx' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.distance_nilpotents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.quasinilpotent_closure' depends on axioms: [propext, Classical.choice, Quot.sound]\n@distance_nilpotents : ∀ {A : Type u_2} [inst : NonUnitalCStarAlgebra A] (a : A),\n  Metric.infDist a {b | ∃ n, positivePower b n = 0} ≤ (spectralRadius ℂ ↑a).toReal\n@quasinilpotent_closure : ∀ {A : Type u_2} [inst : NonUnitalCStarAlgebra A] (a : A),\n  spectralRadius ℂ ↑a = 0 → a ∈ closure {b | ∃ n, positivePower b n = 0}\n",
+      "stderr": ""
+    },
+    "CStarBridge": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarBridge.olean",
+        "operator-powers/CStarBridge.lean"
+      ],
+      "imports": [
+        "CStarAnchor"
+      ],
+      "sourceSHA256": "5eeffbd0e33b58f3c3135611a79b1e37a49dbfc30035b8df51e3cb262f5c43b2",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.ramp_bounds",
+        "CStarRamp.bridge"
+      ],
+      "stdout": "'CStarRamp.ramp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarCompress": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarCompress.olean",
+        "operator-powers/CStarCompress.lean"
+      ],
+      "imports": [
+        "CStarStrict",
+        "Mathlib.Analysis.CStarAlgebra.ApproximateUnit"
+      ],
+      "sourceSHA256": "d2015d77d0894adb42e7d7a35e50f6a9465c1a014c2dc97391df55121b49e5d6",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.compress"
+      ],
+      "stdout": "'Recut.compress' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarContinuous": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarContinuous.olean",
+        "operator-powers/CStarContinuous.lean"
+      ],
+      "imports": [
+        "CStarCut",
+        "CStarInterpolate",
+        "CStarPath",
+        "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity"
+      ],
+      "sourceSHA256": "668f20dde59e38ee0a7bd9248b186fa2cd3346dad00fbf7715428b57a44f115e",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.triangular_extend",
+        "CStarRamp.rampMap_eq",
+        "CStarRamp.triangular_continuous",
+        "CStarRamp.rampMap_continuous",
+        "CStarRamp.raw_path"
+      ],
+      "stdout": "'CStarRamp.triangular_extend' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.rampMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.triangular_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.rampMap_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.raw_path' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarCut": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarCut.olean",
+        "operator-powers/CStarCut.lean"
+      ],
+      "imports": [
+        "CStarRow"
+      ],
+      "sourceSHA256": "5a824fcb71c8904eca7dcb9d23d372812328d77342b940a12b374077375ee299",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.similar_bound",
+        "CStarRamp.spectrum_row",
+        "CStarRamp.error_bound",
+        "CStarRamp.prev_continuous",
+        "CStarRamp.factor_bounds",
+        "CStarRamp.finite_cut"
+      ],
+      "stdout": "'CStarRamp.similar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.spectrum_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.prev_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.finite_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarHighPower": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarHighPower.olean",
+        "operator-powers/CStarHighPower.lean"
+      ],
+      "imports": [
+        "CStarAdvance"
+      ],
+      "sourceSHA256": "4b96c75bb8dece8ac6a822b82120ddbb342f76dc9a553155c2cae41c2659d002",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.open_bound",
+        "Recut.square_powers",
+        "Recut.compare_powers"
+      ],
+      "stdout": "'Recut.open_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.square_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.compare_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarIdealPath": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarIdealPath.olean",
+        "operator-powers/CStarIdealPath.lean"
+      ],
+      "imports": [
+        "CStarNormalize"
+      ],
+      "sourceSHA256": "6df7acd089629f2fef849700f981252f9422b3f839f5b93a7d526e8ae45c3da5",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.power_norm",
+        "CStarRamp.ideal_path"
+      ],
+      "stdout": "'CStarRamp.power_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.ideal_path' depends on axioms: [propext, Classical.choice, Quot.sound]\n@ideal_path : ∀ {A : Type u_2} [inst : NonUnitalCStarAlgebra A] (a : A),\n  spectralRadius ℂ ↑a = 0 →\n    ∀ (K : ℕ),\n      ∃ p,\n        p 0 = a ∧\n          ContinuousOn p (Icc 0 1) ∧\n            IdealOrders p ∧ ∀ n < K, ∀ t ∈ Icc 0 1, ‖positivePower (p t) n‖ ≤ ‖positivePower a n‖\n",
+      "stderr": ""
+    },
+    "CStarInterpolate": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarInterpolate.olean",
+        "operator-powers/CStarInterpolate.lean"
+      ],
+      "imports": [
+        "CStarWeight",
+        "Mathlib.Analysis.Convex.PartitionOfUnity",
+        "Mathlib.Topology.EMetricSpace.Paracompact"
+      ],
+      "sourceSHA256": "f46692d3b5bebc5aa0e634c0d283b3e7d72fd86b2088de24b80e5e1310094e5f",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.continuous_weight"
+      ],
+      "stdout": "'CStarRamp.continuous_weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarLift": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarLift.olean",
+        "operator-powers/CStarLift.lean"
+      ],
+      "imports": [
+        "CStarWalk"
+      ],
+      "sourceSHA256": "841756282ddfa2cb5ee2ef2f1ae2071665c7fa178b8d5770fd2f80260c573c06",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.quasinilpotent_lift"
+      ],
+      "stdout": "'Recut.quasinilpotent_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n@quasinilpotent_lift : ∀ {D : Type u_3} {E : Type u_4} [inst : NonUnitalCStarAlgebra D]\n  [inst_1 : NonUnitalCStarAlgebra E] (π : D →⋆ₙₐ[ℂ] E),\n  Function.Surjective ⇑π → ∀ (b : E), spectralRadius ℂ ↑b = 0 → ∃ a, π a = b ∧ spectralRadius ℂ ↑a = 0 ∧ ‖a‖ = ‖b‖\n",
+      "stderr": ""
+    },
+    "CStarMargins": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarMargins.olean",
+        "operator-powers/CStarMargins.lean"
+      ],
+      "imports": [
+        "CStarRecut"
+      ],
+      "sourceSHA256": "fcc989225d62016528274434561a4c5782fe8fc8efc44148be9c612ca4b2c585",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.power_gap",
+        "Recut.margin",
+        "Recut.buffer"
+      ],
+      "stdout": "'Recut.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.margin' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.buffer' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarNormalize": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarNormalize.olean",
+        "operator-powers/CStarNormalize.lean"
+      ],
+      "imports": [
+        "CStarContinuous",
+        "CStarUnit"
+      ],
+      "sourceSHA256": "962f51509f8c884d27719f1c09d04ed04e347bfd2350a972a34644d17316851b",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.power_path",
+        "CStarRamp.lift_from_endpoints"
+      ],
+      "stdout": "'CStarRamp.power_path' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.lift_from_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarPath": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarPath.olean",
+        "operator-powers/CStarPath.lean"
+      ],
+      "imports": [
+        "Mathlib.Analysis.Normed.Algebra.Spectrum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "sourceSHA256": "6246c2ff18c107f8aedfb92c5b99747f88c1503945d93d21ce1ee57b33537bbb",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarPath.controlled_limit",
+        "CStarPath.small_power",
+        "CStarPath.uniform_power",
+        "CStarPath.controlled_quasinilpotent",
+        "CStarPath.segment_order",
+        "CStarPath.adaptive_mesh",
+        "CStarPath.geometric_selection",
+        "CStarPath.path_limit",
+        "CStarPath.path_radius",
+        "CStarPath.path_lift",
+        "CStarPath.exact_powers"
+      ],
+      "stdout": "'CStarPath.controlled_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.small_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.uniform_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.controlled_quasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.segment_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.adaptive_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.geometric_selection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.path_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.path_radius' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.path_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.exact_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarQuotient": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarQuotient.olean",
+        "operator-powers/CStarQuotient.lean"
+      ],
+      "imports": [
+        "CStarIdealPath"
+      ],
+      "sourceSHA256": "55373ce0a58221aeb2b9b82380970e1bbe2a25312a51261136e92b490e055da5",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.lift_inr",
+        "CStarRamp.quotient_reduction"
+      ],
+      "stdout": "'CStarRamp.lift_inr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.quotient_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n@quotient_reduction : ∀ {A : Type u_3} {B : Type u_4} [inst : NonUnitalCStarAlgebra A]\n  [inst_1 : NonUnitalCStarAlgebra B],\n  (∀ (φ : Unitization ℂ A →⋆ₐ[ℂ] Unitization ℂ B), Function.Surjective ⇑φ → CStarPath.FixedLift ⇑φ) →\n    (∀ (φ : Unitization ℂ A →⋆ₐ[ℂ] Unitization ℂ B),\n        Function.Surjective ⇑φ →\n          ∀ (p : ℝ → Unitization ℂ B), ContinuousOn p (Icc 0 1) → CStarPath.LocalOrders p → CStarPath.Endpoint (⇑φ) p) →\n      ∀ (π : A →⋆ₙₐ[ℂ] B),\n        Function.Surjective ⇑π →\n          ∀ (b : B),\n            spectralRadius ℂ ↑b = 0 →\n              ∀ (K : ℕ),\n                ∃ a, π a = b ∧ spectralRadius ℂ ↑a = 0 ∧ ‖a‖ = ‖b‖ ∧ ∀ n < K, ‖positivePower a n‖ = ‖positivePower b n‖\n",
+      "stderr": ""
+    },
+    "CStarRamp": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRamp.olean",
+        "operator-powers/CStarRamp.lean"
+      ],
+      "imports": [
+        "Mathlib.Analysis.Normed.Algebra.Spectrum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "sourceSHA256": "64ab6955da1f09180fd8bb38452bd920684e196353107c4c7f7b3e66bedd1dd0",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.staircase",
+        "CStarRamp.ramp_nil",
+        "CStarRamp.cut_continuous",
+        "CStarRamp.cut_bounds",
+        "CStarRamp.cut_gap",
+        "CStarRamp.cut_sum",
+        "CStarRamp.cut_squares",
+        "CStarRamp.prev_squares",
+        "CStarRamp.normalized"
+      ],
+      "stdout": "'CStarRamp.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.ramp_nil' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_squares' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.prev_squares' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarReach": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarReach.olean",
+        "operator-powers/CStarReach.lean"
+      ],
+      "imports": [
+        "CStarUniform"
+      ],
+      "sourceSHA256": "d201e15687093f45ba319950e129f6ae4f9299b70c217da1b6a898aced421def",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.reach",
+        "Recut.works_list"
+      ],
+      "stdout": "'Recut.reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.works_list' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarRecut": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRecut.olean",
+        "operator-powers/CStarRecut.lean"
+      ],
+      "imports": [
+        "CStarPath",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "sourceSHA256": "2c4effcc77175b32d486abc359919e21c89f417a53e3020c62b188ca36bf6d61",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.witness",
+        "Recut.step"
+      ],
+      "stdout": "'Recut.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarRecutLimit": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRecutLimit.olean",
+        "operator-powers/CStarRecutLimit.lean"
+      ],
+      "imports": [
+        "CStarRecut"
+      ],
+      "sourceSHA256": "3861aae815446be4c2e015e1a4c8b5153193077eaaf058daa58745f3df8c5b98",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.scale_pos",
+        "Recut.shrink",
+        "Recut.limit"
+      ],
+      "stdout": "'Recut.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarRecutMap": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRecutMap.olean",
+        "operator-powers/CStarRecutMap.lean"
+      ],
+      "imports": [
+        "CStarContinuous"
+      ],
+      "sourceSHA256": "5ea65a10c6ef2bd46de50a99c1bc17e453b9409d559155099e7ba2a485afcf60",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.weight_map",
+        "CStarRamp.rampMap_map"
+      ],
+      "stdout": "'CStarRamp.weight_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.rampMap_map' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarRecutStage": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRecutStage.olean",
+        "operator-powers/CStarRecutStage.lean"
+      ],
+      "imports": [
+        "CStarBridge",
+        "CStarRecutStart"
+      ],
+      "sourceSHA256": "5eab1ae3a7c74d8dd25b959a720dda289cf9afaeeeee2acce6f91f9ad0f43324",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.gram_of_small",
+        "Recut.recut_stage"
+      ],
+      "stdout": "'Recut.gram_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.recut_stage' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarRecutStart": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRecutStart.olean",
+        "operator-powers/CStarRecutStart.lean"
+      ],
+      "imports": [
+        "CStarRecutLimit",
+        "CStarQuotient"
+      ],
+      "sourceSHA256": "c719caab0eb135046d4fb67ae2b02e49572b0c599e452e8fbfbdc8366d965987",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.radial_bound",
+        "Recut.radial_radius",
+        "Recut.from_advance",
+        "Recut.quotient_of_advance"
+      ],
+      "stdout": "'Recut.radial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.radial_radius' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.from_advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.quotient_of_advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n@quotient_of_advance : ∀ {D : Type u_5} {E : Type u_6} [inst : NonUnitalCStarAlgebra D]\n  [inst_1 : NonUnitalCStarAlgebra E] (π : D →⋆ₙₐ[ℂ] E) (b : E),\n  spectralRadius ℂ ↑b = 0 → Advance ⇑(Unitization.starMap π) ↑b → ∃ a, π a = b ∧ spectralRadius ℂ ↑a = 0\n",
+      "stderr": ""
+    },
+    "CStarRepair": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRepair.olean",
+        "operator-powers/CStarRepair.lean"
+      ],
+      "imports": [
+        "CStarSeries"
+      ],
+      "sourceSHA256": "f7377cd1d48b70e710453b49510e73db49310e74791254bc956c49a90d8365af",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.defect_kernel",
+        "Recut.repair"
+      ],
+      "stdout": "'Recut.defect_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.repair' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarRow": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRow.olean",
+        "operator-powers/CStarRow.lean"
+      ],
+      "imports": [
+        "CStarRamp",
+        "Mathlib.Analysis.CStarAlgebra.Module.Constructions"
+      ],
+      "sourceSHA256": "559cbfb14d2756a3665d565196691742e27a1675481874786fd0d26190447908",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.row_bound"
+      ],
+      "stdout": "'CStarRamp.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarSeries": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarSeries.olean",
+        "operator-powers/CStarSeries.lean"
+      ],
+      "imports": [
+        "CStarRecutStart"
+      ],
+      "sourceSHA256": "bd34b658dd68b04b3d9ce3e92f9f9317ecd4b4fe6f51858824292f5fc35f107d",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.series",
+        "Recut.series_shift",
+        "Recut.series_kernel"
+      ],
+      "stdout": "'Recut.series' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.series_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.series_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarSimilarity": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarSimilarity.olean",
+        "operator-powers/CStarSimilarity.lean"
+      ],
+      "imports": [
+        "CStarRepair"
+      ],
+      "sourceSHA256": "0d10c1f3a07b0683f617dc861ff34a22b4117fa513ddb2161c01d8ffe015c474",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.square_unit",
+        "Recut.normalize",
+        "Recut.norm_lift",
+        "Recut.norm_of_advance"
+      ],
+      "stdout": "'Recut.square_unit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.norm_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.norm_of_advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n@norm_lift : ∀ {D : Type u_5} {E : Type u_6} [inst : NonUnitalCStarAlgebra D] [inst_1 : NonUnitalCStarAlgebra E]\n  (π : D →⋆ₙₐ[ℂ] E) (b : E),\n  (∃ a, π a = b ∧ spectralRadius ℂ ↑a = 0) → ∃ a, π a = b ∧ spectralRadius ℂ ↑a = 0 ∧ ‖a‖ = ‖b‖\n",
+      "stderr": ""
+    },
+    "CStarStable": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarStable.olean",
+        "operator-powers/CStarStable.lean"
+      ],
+      "imports": [
+        "CStarHighPower"
+      ],
+      "sourceSHA256": "c1b8c2e171f9449318c3ad881b9962753cea992ceec6cfabadfa95c439622513",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.stable"
+      ],
+      "stdout": "'Recut.stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarStrict": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarStrict.olean",
+        "operator-powers/CStarStrict.lean"
+      ],
+      "imports": [
+        "CStarStable"
+      ],
+      "sourceSHA256": "b9f367ea2e202bef9d749ef4fb2424ad6a332574c8e948384bc873ccea91f7d8",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.StrictLeft.mul",
+        "Recut.StrictLeft.pow",
+        "Recut.StrictLeft.sub_const",
+        "Recut.StrictLeft.smul",
+        "Recut.StrictLeft.add_zero"
+      ],
+      "stdout": "'Recut.StrictLeft.mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.StrictLeft.pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.StrictLeft.sub_const' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.StrictLeft.smul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.StrictLeft.add_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarTest": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarTest.olean",
+        "operator-powers/CStarTest.lean"
+      ],
+      "imports": [
+        "CStarStrict"
+      ],
+      "sourceSHA256": "0888febde633e8ffe71a9bcdac9d1ab5220e597d9bc2375274e96dd16c519512",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.square_norm",
+        "Recut.test_lt",
+        "Recut.map_test",
+        "Recut.square_gap",
+        "Recut.test_gap"
+      ],
+      "stdout": "'Recut.square_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.test_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.map_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.test_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarTestStrict": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarTestStrict.olean",
+        "operator-powers/CStarTestStrict.lean"
+      ],
+      "imports": [
+        "CStarTest"
+      ],
+      "sourceSHA256": "2eaa26e9ef1ee1d6876b192ebe7abc5187f6ab7d83d393d0def4e330c6f92c57",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.strict_test",
+        "Recut.test_tolerance"
+      ],
+      "stdout": "'Recut.strict_test' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.test_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarUniform": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarUniform.olean",
+        "operator-powers/CStarUniform.lean"
+      ],
+      "imports": [
+        "CStarTestStrict"
+      ],
+      "sourceSHA256": "e21d8e471ea6fc983562fc07d22fca004f3b6c8944d63616fcbe81aafa7f967b",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.Works.and",
+        "Recut.test_works"
+      ],
+      "stdout": "'Recut.Works.and' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.test_works' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarUnit": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarUnit.olean",
+        "operator-powers/CStarUnit.lean"
+      ],
+      "imports": [
+        "CStarRow"
+      ],
+      "sourceSHA256": "419b9030f6e31720fbd38e2dcb7f98a2caa4fe24f12d69b53e43c63a77fdd5b5",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.positivePower_inr",
+        "CStarRamp.nilpotent_inr_iff",
+        "CStarRamp.nilpotent_pullback",
+        "CStarRamp.from_unitization"
+      ],
+      "stdout": "'CStarRamp.positivePower_inr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.nilpotent_inr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.nilpotent_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.from_unitization' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarWalk": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarWalk.olean",
+        "operator-powers/CStarWalk.lean"
+      ],
+      "imports": [
+        "CStarCompress",
+        "CStarReach"
+      ],
+      "sourceSHA256": "7a624b5c00c1e970f9369e66ad7da1d401ee2c20b0ac42beb2b5c2139f2bab1f",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.walk",
+        "Recut.ordinary"
+      ],
+      "stdout": "'Recut.walk' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Recut.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]\n@ordinary : ∀ {A : Type u_3} {B : Type u_4} [inst : CStarAlgebra A] [inst_1 : CStarAlgebra B] [Nontrivial A]\n  [Nontrivial B] (π : A →⋆ₐ[ℂ] B), Function.Surjective ⇑π → ∀ (b : B), FiniteLift (⇑π) b\n",
+      "stderr": ""
+    },
+    "CStarWeight": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarWeight.olean",
+        "operator-powers/CStarWeight.lean"
+      ],
+      "imports": [
+        "CStarRow"
+      ],
+      "sourceSHA256": "97f85bd52ecd0cdb96ebb9e5b573750d1437d11d1069e7fc50fade125fd9bfff",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.contractive_power",
+        "CStarRamp.gram_bounds",
+        "CStarRamp.weight"
+      ],
+      "stdout": "'CStarRamp.contractive_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.gram_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  },
+  "unconditionalApproximation": true,
+  "unconditionalIdealPath": true,
+  "unconditionalLifting": true,
+  "scope": "Distance, continuous paths and norm-preserving quasinilpotent lifts for arbitrary complex C*-algebras. Exact simultaneous preservation of higher power norms by a lift is not asserted."
+}

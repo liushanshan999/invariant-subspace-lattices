@@ -1,6 +1,6 @@
 # What has been checked
 
-## Finite lattices, the reciprocal-weight shift and distance to nilpotents
+## Finite lattices, the reciprocal-weight shift and the two C*-algebra theorems
 
 Use Git, Python 3.10 or later, and Lean **4.22.0** with `lake` on `PATH`. Prepare a separate, clean [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca). If you do not already have one, run the following **outside** this repository:
 
@@ -12,12 +12,13 @@ lake exe cache get
 lake env lean --version
 ```
 
-From this repository's root, replace `/path/to/mathlib` with that checkout. The three checks are independent. Each writes its reports beside the sources.
+From this repository's root, replace `/path/to/mathlib` with that checkout. Each command writes its report beside the sources. The last command also covers the distance result.
 
 ```sh
 python -B -X utf8 operator-powers/verify_join_limit.py --cycle /path/to/mathlib
 python -B -X utf8 operator-powers/verify_nilpotent_rates.py /path/to/mathlib
 python -B -X utf8 operator-powers/verify_cstar_approx.py /path/to/mathlib
+python -B -X utf8 operator-powers/verify_cstar_lift.py /path/to/mathlib
 ```
 
 The [finite-lattice runner](operator-powers/verify_join_limit.py) checks the Mathlib revision and cleanliness, creates a fresh directory for project objects, compiles in dependency order with warnings as errors and checks the axiom reports against the source declarations. Without `--cycle` it checks only a **conditional reduction**; `--interpolation` checks only the interpolation module. Neither suffices for the existence theorem.
@@ -35,6 +36,16 @@ The current runs report exit code zero and only subsets of `propext`, `Classical
 The [runner](operator-powers/verify_cstar_approx.py) rebuilds only the six project modules needed by [CStarApprox](operator-powers/CStarApprox.lean) in a fresh directory. The [record](operator-powers/cstar-approx-lean.json) covers 27 theorem declarations. Inspect `modules.CStarApprox.stdout` for the exact types of `distance_nilpotents` and `quasinilpotent_closure`. Their only algebra assumption is `NonUnitalCStarAlgebra A`. The spectral radius uses the forced unitization, whereas `Metric.infDist` and `closure` are in the original algebra.
 
 [CStarUnit](operator-powers/CStarUnit.lean) identifies `positivePower b n` with the product of `n+1` copies of `b` and pulls nilpotents back from the unitization. [CStarWeight](operator-powers/CStarWeight.lean) constructs the finite weight. [CStarCut](operator-powers/CStarCut.lean) proves the order and error bound for the explicit triangular sum, using [CStarRamp](operator-powers/CStarRamp.lean) and [CStarRow](operator-powers/CStarRow.lean). The [paper](output/pdf/cstar-approximation.pdf) discusses sharpness and continuity separately. The build does not assume or prove a quotient lifting theorem.
+
+## Norm-preserving quasinilpotent lifts
+
+The [combined runner](operator-powers/verify_cstar_lift.py) follows the imports of [CStarLift](operator-powers/CStarLift.lean) and [CStarApprox](operator-powers/CStarApprox.lean) recursively. It compiles with warnings treated as errors and no previous project objects on `LEAN_PATH`. The [record](operator-powers/cstar-lifts-lean.json) covers 34 modules and 105 public declarations, including the 27 in the independent distance check. The lifting import closure alone contains 33 modules including its entry point. See `modules.CStarLift.stdout` for the full type and axiom report of `Recut.quasinilpotent_lift`.
+
+- The map is an arbitrary surjective complex nonunital star algebra homomorphism. The spectral radii are in the forced unitizations. The preimage, quotient equality and norm equality are in the original algebras.
+- [CStarStable](operator-powers/CStarStable.lean) and [CStarCompress](operator-powers/CStarCompress.lean) use high powers and an ordinary approximate unit of the kernel. [CStarWalk](operator-powers/CStarWalk.lean) proves `FiniteLift`; it is **not** an assumption of the final theorem.
+- [CStarRecutStage](operator-powers/CStarRecutStage.lean) constructs a nilpotent and a short path starting at its image. [CStarAdvance](operator-powers/CStarAdvance.lean) preserves a growing list of strict tests, [CStarRecutLimit](operator-powers/CStarRecutLimit.lean) controls a single limit, and [CStarSimilarity](operator-powers/CStarSimilarity.lean) attains the exact norm.
+
+The [paper](output/pdf/cstar-lifting.pdf) does not rely on the conditional fixed-order path argument present in some supporting modules. The formal theorem does not assert simultaneous preservation of prescribed higher power norms, or an extension theorem for continuous families.
 
 ## v0.6.0 · Matrix size and compact perturbations
 

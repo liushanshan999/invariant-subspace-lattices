@@ -31,6 +31,8 @@ The [Olsen manuscript](operator-powers/olsen-pairs.md) addresses only the simult
 
 ## Nilpotent approximation and lifting · v0.4.0
 
+The [lifting paper](output/pdf/cstar-lifting.pdf) uses an ordinary approximate unit and repeated finite cutoffs. Norm attainment once a quasinilpotent lift exists is an instance of Terry A. Loring and Tatiana Shulman, [*A generalized spectral radius formula and Olsen's question*](https://arxiv.org/pdf/1007.4655v2#page=2), Theorem 1, for a nonzero quotient element. The paper and [Lean proof](operator-powers/CStarSimilarity.lean) give the special case needed here directly. This last similarity is not claimed as a new result.
+
 - Constantin Apostol and Norberto Salinas, [*Nilpotent approximations and quasinilpotent operators*](https://msp.org/pjm/1975/61-2/pjm-v61-n2-p03-s.pdf#page=9), *Pacific Journal of Mathematics* 61 (1975), 327–337. Proposition 4.1 and Problem 1 concern the roots of approximation errors. Problems 2 and 3 concern distance to nilpotents and pseudonilpotence. The example in Remark 4.5 concerns roots of **power norms**; these are different quantities.
 - L. W. Marcoux, [*Five Hilbert Space Problems in Operator Algebras*](https://doi.org/10.1007/s11785-022-01296-7), *Complex Analysis and Operator Theory* 16 (2022), 116, Problem 1.1, on approximation within a C*-algebra.
 - Terry A. Loring and Tatiana Shulman, [*Noncommutative semialgebraic sets in nilpotent variables*](https://arxiv.org/pdf/1101.2269#page=4), Theorem 2.2. Exact simultaneous preservation of any finite initial list of power norms through a C*-quotient is their theorem. It gives nilpotent lifts when the corresponding power vanishes.
