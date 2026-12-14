@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,65,75}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Distance to nilpotents in a C*-algebra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\color{ink}Distance to nilpotents in a $C^*$-algebra}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Distance to nilpotents in a $C^*$-algebra\par}
+\vspace{9pt}
+{\small Research preprint \quad$\cdot$\quad 14 December 2026}
+\end{center}
+\begin{abstract}
+In every complex $C^*$-algebra the distance of an element to the nilpotent
+ elements is at most its spectral radius. In particular, each quasinilpotent
+ element is a norm limit of nilpotents in the same algebra. We use a finite
+ sum of squares to produce a positive weight. Continuous functions of this
+ weight give a triangular approximation, whose error is estimated by a
+ row and a column. The argument needs no projections in the algebra.
+\end{abstract}
+
+\section{The distance problem}
+Let $A$ be a complex $C^*$-algebra, possibly without identity. Write
+$\Nil(A)=\{b\in A:b^m=0\text{ for some }m\ge1\}$ and denote by $r(a)$
+the spectral radius in the unitization. Adjoining a new identity to an
+already unital algebra may add zero to the spectrum and leaves the radius
+unchanged.
+
+\begin{theorem}\label{main}
+For every $a\in A$,
+\[
+              \dist(a,\Nil(A))\le r(a).
+\]
+The constant one is optimal, even for $A=\C$.
+\end{theorem}
+
+\begin{corollary}\label{closure}
+If $r(a)=0$, then for every $\varepsilon>0$ there is a nilpotent $b\in A$
+with $\norm{a-b}<\varepsilon$.
+\end{corollary}
+
+Theorem~\ref{main} answers the distance question in Apostol and Salinas
+\cite[Problem 2, p.~334]{AS} for all $C^*$-algebras.
+Corollary~\ref{closure} gives an affirmative answer to Marcoux
+\cite[Problem 1.1]{M}. These statements do not characterize the entire
+closure of the nilpotents or specify a rate of approximation in terms of
+the nilpotency order.
+
+\section{A finite positive weight}
+First work in a unital $C^*$-algebra. We use the following elementary form
+of the similarity estimate. The finite sum will allow the rest of the
+proof to take place in the continuous functional calculus of one element.
+
+\begin{lemma}\label{weight}
+For $s>r(a)$ there is $y\ge 1$ such that $a^*ya\le s^2y$.
+\end{lemma}
+\begin{proof}
+Set $b=a/s$. By the spectral radius formula there is $k\ge1$ with
+$\norm{b^k}\le1$. Put $y=\sum_{j=0}^{k-1}(b^j)^*b^j$. The first term is
+$1$, and $b^*yb=y-1+(b^k)^*b^k\le y$.
+\end{proof}
+
+\newpage
+\section{A triangular sum of continuous functions}
+\begin{lemma}\label{cut}
+Suppose $y\ge 1$, $s\ge0$ and $a^*ya\le s^2y$. For $d>0$ and an integer
+$n\ge1$ with $nd\ge\norm y$, there is $N$ in the two-sided ideal generated
+by $a$ such that
+\[
+                  N^{n+1}=0,\qquad \norm{a-N}\le\sqrt{1+d}\,s.
+\]
+\end{lemma}
+\begin{proof}
+For $t\in[1,nd]$ put $r_{-1}(t)=d$ and, for $j\ge0$, set
+\[
+ r_j(t)=\min\{d,\max\{0,t-jd\}\},\qquad
+ f_j(t)=r_{j-1}(t)/d,\qquad g_j(t)=r_j(t)/t.
+\]
+The number $r_j(t)$ is the length of $[0,t]\cap[jd,(j+1)d]$.
+Thus $\sum_{j=0}^{n-1}g_j=1$. Also, for $j\le i$,
+\[
+                g_i(1-f_j)=0:
+\]
+indeed $r_i(t)>0$ implies $t>id\ge jd$, hence $r_{j-1}(t)=d$.
+This includes the constant $r_{-1}$ when $j=0$.
+
+Since $\sigma(y)\subseteq[1,nd]$, we may evaluate all these functions
+at $y$ and suppress the argument. Define
+\[
+           N=\sum_{j=0}^{n-1}(1-f_j)\,a\,g_j . \tag{1}
+\]
+In the expansion of a power, a nonzero word must have strictly increasing
+indices from left to right: adjacent indices $i,j$ with $i\ge j$ give the
+zero middle factor $g_i(1-f_j)$. This proves $N^{n+1}=0$.
+
+To estimate the error, set $H=(y/d)^{1/2}$, $K=H^{-1}$, $S=HaK$.
+Then $S^*S=K a^*ya K/d\le s^2 1$. With $L_j=f_j K$ and $R_j=H g_j$,
+\[
+               a-N=\sum_j f_j a g_j=\sum_j L_j S R_j. \tag{2}
+\]
+All functions of $y$ here are self-adjoint. Pointwise on $\sigma(y)$,
+\begin{align*}
+ \sum_{j=0}^{n-1} R_j(t)^2
+    &=\frac{\sum_{j=0}^{n-1}r_j(t)^2}{dt}\le 1,\\
+ \sum_{j=0}^{n-1} L_j(t)^2
+    &=\frac{d^2+\sum_{j=0}^{n-2}r_j(t)^2}{dt}\le 1+d/t\le 1+d,
+\end{align*}
+since $0\le r_j\le d$ and $\sum_jr_j=t$. By continuous functional calculus,
+$\norm{\sum_j L_jL_j^*}\le1+d$ and $\norm{\sum_j R_j^*R_j}\le1$.
+The row, diagonal and column in (2) therefore give
+\[
+ \norm{a-N}\le\norm{\sum_j L_jL_j^*}^{1/2}\norm S
+                 \norm{\sum_j R_j^*R_j}^{1/2}\le \sqrt{1+d}\,s.
+\]
+Here the first inequality is just submultiplicativity in the matrix algebra
+and the $C^*$-identity for the row and column, padded with zeros.
+\end{proof}
+\newpage
+\section{Conclusion and scope}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Work in the forced unitization $A^+$, where $A$ is an isometrically
+embedded ideal. Given $R>r(a)$, choose $r(a)<s<R$. Take the weight $y$
+from Lemma~\ref{weight}, put $d=R/s-1$ and choose $n$ so that $nd\ge\norm y$.
+Lemma~\ref{cut} gives a nilpotent $N$ with
+\[
+                \norm{a-N}\le\sqrt{1+d}\,s=\sqrt{Rs}<R.
+\]
+Formula (1) shows directly that $N\in A$. Equivalently, every nilpotent
+of $A^+$ belongs to $A$, since its image under the scalar quotient
+$A^+\to\C$ is nilpotent and hence zero. Taking the infimum and letting
+$R$ decrease to $r(a)$ proves the assertion. For a scalar $a$, the only
+nilpotent is zero, giving equality.
+\end{proof}
+
+\paragraph{Order and dependence on the weight.}
+One may take $n=\lceil\norm y/d\rceil$. The size of the weight can be large:
+the proof makes no uniform claim about the order for a fixed approximation
+error across elements of a norm ball. For fixed $d$, increasing an admissible
+$n$ does not change (1), since the added terms have $g_j=0$ on the spectrum.
+On a norm-bounded family of weights $y\ge1$ one can therefore fix a common
+$n$. The formula then depends continuously on $a$ and $y$ by continuity
+of the functional calculus on a common compact interval.
+
+\paragraph{Formal statements.}
+In \texttt{CStarApprox.lean}, the two theorems
+\texttt{distance\_nilpotents} and
+\texttt{quasinilpotent\_closure} quantify over an arbitrary
+\texttt{NonUnitalCStarAlgebra}. The function \texttt{positivePower b n}
+is the product of $n+1$ copies of $b$; the proof checks its compatibility
+with powers in the unitization. The spectral radius is computed there,
+and distance is Mathlib's \texttt{Metric.infDist} in $A$.
+The supporting modules are \texttt{CStarWeight}, \texttt{CStarRamp},
+\texttt{CStarRow}, \texttt{CStarCut} and \texttt{CStarUnit}.
+The remarks on continuity and sharpness are separate from the two formal
+statements. No assertion about lifting through a quotient is needed.
+
+\paragraph{Reproducibility.}
+The proof uses Lean 4.22.0 and Mathlib at
+\href{https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca}{revision \texttt{79e94a093aff}}.
+See the accompanying verification record for the imports, source hashes
+and axiom reports. This preprint and its formalization were prepared with
+AI assistance. No priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{AS} C. Apostol and N. Salinas,
+Nilpotent approximations and quasinilpotent operators,
+\emph{Pacific J. Math.} \textbf{61} (1975), 327--337.
+\href{https://doi.org/10.2140/pjm.1975.61.327}{doi:10.2140/pjm.1975.61.327}.
+\bibitem{M} L. W. Marcoux,
+Five Hilbert space problems in operator algebras,
+\emph{Complex Anal. Oper. Theory} \textbf{16} (2022), article 116.
+\href{https://doi.org/10.1007/s11785-022-01296-7}{doi:10.1007/s11785-022-01296-7}.
+\end{thebibliography}
+\end{document}

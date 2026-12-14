@@ -1,6 +1,6 @@
 # What has been checked
 
-## Finite lattices and the reciprocal-weight shift
+## Finite lattices, the reciprocal-weight shift and distance to nilpotents
 
 Use Git, Python 3.10 or later, and Lean **4.22.0** with `lake` on `PATH`. Prepare a separate, clean [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca). If you do not already have one, run the following **outside** this repository:
 
@@ -12,11 +12,12 @@ lake exe cache get
 lake env lean --version
 ```
 
-From this repository's root, replace `/path/to/mathlib` with that checkout. The two checks are independent. Each writes its reports beside the sources.
+From this repository's root, replace `/path/to/mathlib` with that checkout. The three checks are independent. Each writes its reports beside the sources.
 
 ```sh
 python -B -X utf8 operator-powers/verify_join_limit.py --cycle /path/to/mathlib
 python -B -X utf8 operator-powers/verify_nilpotent_rates.py /path/to/mathlib
+python -B -X utf8 operator-powers/verify_cstar_approx.py /path/to/mathlib
 ```
 
 The [finite-lattice runner](operator-powers/verify_join_limit.py) checks the Mathlib revision and cleanliness, creates a fresh directory for project objects, compiles in dependency order with warnings as errors and checks the axiom reports against the source declarations. Without `--cycle` it checks only a **conditional reduction**; `--interpolation` checks only the interpolation module. Neither suffices for the existence theorem.
@@ -27,7 +28,13 @@ The [complete record](operator-powers/join-cycle-lean.json) contains **50 module
 - [JoinAdvance.path](operator-powers/JoinAdvance.lean) supplies the infinite recursion; [JoinRealize.assemble](operator-powers/JoinRealize.lean) constructs the geometry, operators and tests on ℓ². `data` feeds these to [JoinLimit.local_reduction](operator-powers/JoinLimit.lean). No sequence of layers or exclusion criterion is assumed in the final theorem.
 - `five` enumerates the diamond and `exact_scope` handles the one-element exception. See the [paper](output/pdf/finite-lattice-realization.pdf) and [statement audit](operator-powers/join-limit-audit.md).
 
-Both current runs report exit code zero and only subsets of `propext`, `Classical.choice`, `Quot.sound`. The deposited records replace machine-specific path prefixes with `$REPO`, `$MATHLIB` and `$LEAN_HOME`; source SHA-256 values, Lean output and exit codes are preserved. Hash the LF source bytes, not the objects. Fresh directory names and path separators may differ on reruns. These checks concern the statements in Lean, not priority, the prose, or the separate countable and orbit constructions.
+The current runs report exit code zero and only subsets of `propext`, `Classical.choice`, `Quot.sound`. The deposited records use placeholders for machine-specific paths; source SHA-256 values, Lean output and exit codes are preserved. Hash the LF source bytes, not the objects. Fresh directory names and path separators may differ on reruns. These checks concern the statements in Lean, not priority, the prose, or the separate countable and orbit constructions.
+
+## Distance to nilpotents in a C*-algebra
+
+The [runner](operator-powers/verify_cstar_approx.py) rebuilds only the six project modules needed by [CStarApprox](operator-powers/CStarApprox.lean) in a fresh directory. The [record](operator-powers/cstar-approx-lean.json) covers 27 theorem declarations. Inspect `modules.CStarApprox.stdout` for the exact types of `distance_nilpotents` and `quasinilpotent_closure`. Their only algebra assumption is `NonUnitalCStarAlgebra A`. The spectral radius uses the forced unitization, whereas `Metric.infDist` and `closure` are in the original algebra.
+
+[CStarUnit](operator-powers/CStarUnit.lean) identifies `positivePower b n` with the product of `n+1` copies of `b` and pulls nilpotents back from the unitization. [CStarWeight](operator-powers/CStarWeight.lean) constructs the finite weight. [CStarCut](operator-powers/CStarCut.lean) proves the order and error bound for the explicit triangular sum, using [CStarRamp](operator-powers/CStarRamp.lean) and [CStarRow](operator-powers/CStarRow.lean). The [paper](output/pdf/cstar-approximation.pdf) discusses sharpness and continuity separately. The build does not assume or prove a quotient lifting theorem.
 
 ## v0.6.0 · Matrix size and compact perturbations
 

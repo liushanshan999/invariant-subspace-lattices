@@ -1,0 +1,176 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/verify_cstar_approx.py",
+    "<mathlib>"
+  ],
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "exitCode": 0,
+  "cleanMathlib": true,
+  "freshProjectObjects": true,
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "publicTheorems": 27,
+  "targets": [
+    "CStarRamp.distance_nilpotents",
+    "CStarRamp.quasinilpotent_closure"
+  ],
+  "modules": {
+    "CStarRamp": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRamp.olean",
+        "operator-powers/CStarRamp.lean"
+      ],
+      "imports": [
+        "Mathlib.Analysis.Normed.Algebra.Spectrum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "sourceSHA256": "64ab6955da1f09180fd8bb38452bd920684e196353107c4c7f7b3e66bedd1dd0",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.staircase",
+        "CStarRamp.ramp_nil",
+        "CStarRamp.cut_continuous",
+        "CStarRamp.cut_bounds",
+        "CStarRamp.cut_gap",
+        "CStarRamp.cut_sum",
+        "CStarRamp.cut_squares",
+        "CStarRamp.prev_squares",
+        "CStarRamp.normalized"
+      ],
+      "stdout": "'CStarRamp.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.ramp_nil' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.cut_squares' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.prev_squares' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarRow": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarRow.olean",
+        "operator-powers/CStarRow.lean"
+      ],
+      "imports": [
+        "CStarRamp",
+        "Mathlib.Analysis.CStarAlgebra.Module.Constructions"
+      ],
+      "sourceSHA256": "559cbfb14d2756a3665d565196691742e27a1675481874786fd0d26190447908",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.row_bound"
+      ],
+      "stdout": "'CStarRamp.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarWeight": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarWeight.olean",
+        "operator-powers/CStarWeight.lean"
+      ],
+      "imports": [
+        "CStarRow"
+      ],
+      "sourceSHA256": "97f85bd52ecd0cdb96ebb9e5b573750d1437d11d1069e7fc50fade125fd9bfff",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.contractive_power",
+        "CStarRamp.gram_bounds",
+        "CStarRamp.weight"
+      ],
+      "stdout": "'CStarRamp.contractive_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.gram_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarCut": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarCut.olean",
+        "operator-powers/CStarCut.lean"
+      ],
+      "imports": [
+        "CStarRow"
+      ],
+      "sourceSHA256": "5a824fcb71c8904eca7dcb9d23d372812328d77342b940a12b374077375ee299",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.similar_bound",
+        "CStarRamp.spectrum_row",
+        "CStarRamp.error_bound",
+        "CStarRamp.prev_continuous",
+        "CStarRamp.factor_bounds",
+        "CStarRamp.finite_cut"
+      ],
+      "stdout": "'CStarRamp.similar_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.spectrum_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.prev_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.finite_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarUnit": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarUnit.olean",
+        "operator-powers/CStarUnit.lean"
+      ],
+      "imports": [
+        "CStarRow"
+      ],
+      "sourceSHA256": "419b9030f6e31720fbd38e2dcb7f98a2caa4fe24f12d69b53e43c63a77fdd5b5",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.positivePower_inr",
+        "CStarRamp.nilpotent_inr_iff",
+        "CStarRamp.nilpotent_pullback",
+        "CStarRamp.from_unitization"
+      ],
+      "stdout": "'CStarRamp.positivePower_inr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.nilpotent_inr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.nilpotent_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.from_unitization' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarApprox": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarApprox.olean",
+        "operator-powers/CStarApprox.lean"
+      ],
+      "imports": [
+        "CStarCut",
+        "CStarWeight",
+        "CStarUnit",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance"
+      ],
+      "sourceSHA256": "292b9edcdca218025366f909650ebb60a10666daf7513f092c7d9eacf711135f",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "CStarRamp.unital_approx",
+        "CStarRamp.approximation",
+        "CStarRamp.distance_nilpotents",
+        "CStarRamp.quasinilpotent_closure"
+      ],
+      "stdout": "'CStarRamp.unital_approx' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.distance_nilpotents' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarRamp.quasinilpotent_closure' depends on axioms: [propext, Classical.choice, Quot.sound]\n@distance_nilpotents : ∀ {A : Type u_2} [inst : NonUnitalCStarAlgebra A] (a : A),\n  Metric.infDist a {b | ∃ n, positivePower b n = 0} ≤ (spectralRadius ℂ ↑a).toReal\n@quasinilpotent_closure : ∀ {A : Type u_2} [inst : NonUnitalCStarAlgebra A] (a : A),\n  spectralRadius ℂ ↑a = 0 → a ∈ closure {b | ∃ n, positivePower b n = 0}\n",
+      "stderr": ""
+    }
+  },
+  "unconditionalApproximation": true,
+  "scope": "Distance and quasinilpotent approximation in any complex C*-algebra. No lifting statement is part of this build."
+}
