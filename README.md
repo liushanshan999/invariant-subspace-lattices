@@ -1,8 +1,24 @@
 # Prescribing the entire invariant-subspace lattice of a single operator
 
-**Research drafts · 14 December 2026 (UTC+8) · Candidate proofs, not peer reviewed.** These notes were developed with substantial AI assistance in mathematical reasoning, writing, and verification. Most earlier manuscripts are in Chinese. The recent manuscripts and this guide are in English. Neither correctness of the full arguments nor priority is established.
+**14 December 2026 · Finite lattices · Lean 4.22.0**
 
-Can a single bounded operator on complex $\ell^2$ have exactly five closed invariant subspaces: zero, the whole space, and three mutually incomparable subspaces? This is the diamond $M_3$ in [Tejasvi Singh Tomar, Question 8.4, p. 17](https://hexagonmath.org/2612.01490v1). The proposed construction targets **every finite lattice with at least two elements**, including nondistributive ones. The main challenge is to exclude any further closed invariant subspaces.
+[Paper (PDF)](output/pdf/finite-lattice-realization.pdf) · [TeX](operator-powers/finite-lattice-realization.tex) · [中文证明](operator-powers/finite-join.md) · [Lean theorem](operator-powers/JoinTheorem.lean) · [Reproduce the proof](VERIFICATION.md) · [假设审计](operator-powers/join-limit-audit.md)
+
+Can a single bounded operator on complex $\ell^2$ have exactly five closed invariant subspaces: zero, the whole space, and three mutually incomparable subspaces? **Yes.** The diamond $M_3$ in [Tejasvi Singh Tomar, Question 8.4, p. 17](https://aixiv.online/pdf/2612.04107#page=17) is a special case of the following theorem.
+
+For every finite lattice $L$ with at least two elements there is a **single** operator $T$ on complex $\ell^2$ such that
+
+$$
+\|T\|<1,\qquad r(T)=0,\qquad L\cong\operatorname{Lat}(T).
+$$
+
+Here $\operatorname{Lat}(T)$ includes **all** closed invariant linear subspaces, ordered by inclusion. Every strict inclusion has infinite-dimensional quotient. The one-element lattice is impossible because zero and the whole space are distinct. The proof constructs the infinite sequence of extensions, realizes its limit on the fixed Hilbert space, then excludes every extra subspace.
+
+In [JoinTheorem.lean](operator-powers/JoinTheorem.lean), `explicit` spells out the operator, order isomorphism and quotients, `five` lists the five spaces and `exact_scope` proves the equivalence. The [full build record](operator-powers/join-cycle-lean.json) covers 50 project modules and 285 theorem declarations, including a separate example. The construction adapts [Anthropic's finite extension method](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex); no transitivity theorem is assumed.
+
+An independent [paper on nilpotent approximation](output/pdf/nilpotent-shift.pdf) and its [Lean proof](operator-powers/NilpotentRates.lean) give a counterexample to Apostol and Salinas, Problem 1. The other drafts below have separate verification scopes. In particular, the classification of **nonlinear closed invariant sets** remains a candidate.
+
+The manuscripts and proofs were developed with substantial AI assistance. Formal checking covers the Lean statements. The papers have not been externally peer reviewed and priority is unresolved. See [sources and scope](references.md).
 
 ## v0.6.0 · Compact perturbations and the size of matrix coefficients
 
@@ -43,17 +59,9 @@ The [orbit draft](operator-powers/orbit-join.md) uses a **different matrix** to 
 
 The [open-strip draft](operator-powers/irrational-strip.md) concerns a question of [Badea, Calderaro, Noor and Reis, §6.a](https://arxiv.org/pdf/2612.15738v1#page=25). It proposes real companion towers for which, for each fixed irrational rotation $\lambda$ and nonzero real $w$, an orbit of $\lambda(I+wT)$ avoids a nonempty open strip. This would give examples with $(R_1)$ but without $(R_2)$. It does not decide the question for every real tower. The two constructions use endpoint positivity and exact polynomial compression, respectively.
 
-## Proposed Hilbert space result
+## Related geometry and a proposed countable extension
 
-Write $\operatorname{Lat} S$ for the **entire** lattice of closed linear subspaces invariant under $S$, ordered by inclusion. For each finite lattice $L$ with at least two elements, the [finite lattice manuscript](operator-powers/finite-join.md) proposes an operator $S$ on complex $\ell^2$ with
-
-$$
-\|S\|<1,\qquad r(S)=0,\qquad
-\operatorname{Lat} S=\{M_a:a\in L\},\qquad
-M_a\subseteq M_b\ \Longleftrightarrow\ a\le b.
-$$
-
-Every strict inclusion would have infinite-dimensional quotient. In the diamond example, each pair of distinct intermediate spaces would intersect trivially and have dense, nonclosed algebraic sum. The [geometric argument](operator-powers/finite-geometry.md) examines these sums and intersections separately.
+For the diamond, `five` gives zero intersection and dense sum for each pair of distinct middle spaces. The [geometric argument](operator-powers/finite-geometry.md) discusses nonclosed sums separately.
 
 The [countable extension](operator-powers/countable-join.md) replaces $L$ by $\operatorname{Id} P$, where $P$ is an at most countable join-semilattice with zero and at least two elements. Ideals contain zero, are downward closed and closed under finite joins, and may equal $P$. The ideal lattice can be uncountable. This formulation includes algebraic lattices with at most countably many compact elements, except the one-element lattice. The proposed map from ideals to orthogonal projections is a homeomorphism from the topology of pointwise membership onto its image in the strong operator topology.
 
@@ -75,10 +83,10 @@ The [single-colour powers manuscript](operator-powers/vanishing-powers.md) propo
 
 The [family version](operator-powers/reflexive-finite.md) uses several operators instead of a single one. The [three-slot sequence experiment](operator-powers/sequence-branches.md) only obtains cyclicity for nonzero finitely supported vectors and leaves arbitrary tails unresolved.
 
-## How to check the argument
+## Reading the related arguments
 
-1. **Encode joins in the completion.** [Finite case, §§1–2](operator-powers/finite-join.md) and [countable case, §§1–2](operator-powers/countable-join.md). Sums of new columns approximate the required old vectors. Extending annihilating functionals is the separate step intended to prevent unintended inclusions.
-2. **Realize the tests by one operator.** [Finite case, §§3–7](operator-powers/finite-join.md). The chain extension and endpoint averaging build on [Anthropic's Hilbert space construction](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex). The draft interpolates different targets on the finite blocks, fixes the actual polynomial representatives, and only then chooses later perturbations. A polynomial pairing against an annihilator is intended to contradict the existence of an extra invariant subspace.
+1. **Encode joins in the completion.** [Finite case](operator-powers/finite-join.md). Differences of new columns approximate old vectors. A bounded retraction for each cut prevents unintended inclusions.
+2. **Realize the tests by one operator.** [Construction and audit](operator-powers/join-limit-audit.md). Interpolate the desired endpoint operators and fix the polynomial coefficients before choosing later perturbations. The limit preserves a positive pairing against an annihilator, ruling out extra invariant subspaces.
 3. **Handle infinitely many ideals.** [Countable case, §§4–5](operator-powers/countable-join.md). The argument selects finitely many witnesses for a fixed vector before choosing a functional. Uniform control of the projection errors over all ideals is essential.
 4. **Separate the Jordan coordinates.** [Analytic case, §§2–6](operator-powers/join-analytic.md). Confluent interpolation prescribes several derivatives of one polynomial. The chain argument isolates a single nonzero pairing on an allowed superdiagonal.
 
@@ -86,4 +94,4 @@ The [family version](operator-powers/reflexive-finite.md) uses several operators
 
 The [weighted interval construction, §7](operator-powers/lp-join.md) and [endpoint argument](operator-powers/interpolation-join.md) study compatible actions on the same nonatomic unit interval. For $L^p(0,1)$ with $1\le p<\infty$, the proposed classification concerns norm-closed subspaces. For $L^\infty(0,1)$ it concerns **weak-star closed** subspaces only. The general function-lattice hypotheses and the topology used there are in §1 of the endpoint argument. This is a different construction from a prescribed operator on the scalar sequence space $\ell^1$.
 
-The [supplementary derivations](notes/) are AI-assisted cross-checks, not external reviews. See [references and scope](references.md) for related work and [verification notes](VERIFICATION.md) for the checks. For the lattice and orbit manuscripts, Lean covers selected local lemmas under their stated assumptions. The finite computations test examples and failure cases. Neither verifies the full infinite-dimensional construction, the limiting estimates, or the classification of all invariant subspaces.
+The [supplementary derivations](notes/) are AI-assisted cross-checks, not external reviews. See [references and scope](references.md) for related work and [verification notes](VERIFICATION.md) for the checks. The finite-lattice proof does not establish the countable, analytic, function-space or orbit extensions. Their finite computations and local Lean lemmas test only the steps indicated.

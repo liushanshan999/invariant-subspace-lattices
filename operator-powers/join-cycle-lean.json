@@ -1,0 +1,1801 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/verify_join_limit.py",
+    "--cycle",
+    "$MATHLIB"
+  ],
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "cleanMathlib": true,
+  "freshProjectObjects": true,
+  "leanPath": [
+    "$MATHLIB/.lake/join-audit-ng2hh9pc",
+    "$MATHLIB/.lake/build/lib/lean",
+    "$MATHLIB/.lake/packages/aesop/.lake/build/lib/lean",
+    "$MATHLIB/.lake/packages/batteries/.lake/build/lib/lean",
+    "$MATHLIB/.lake/packages/Cli/.lake/build/lib/lean",
+    "$MATHLIB/.lake/packages/importGraph/.lake/build/lib/lean",
+    "$MATHLIB/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "$MATHLIB/.lake/packages/plausible/.lake/build/lib/lean",
+    "$MATHLIB/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "$MATHLIB/.lake/packages/Qq/.lake/build/lib/lean"
+  ],
+  "exitCode": 0,
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "publicTheorems": 285,
+  "modules": {
+    "JoinLimit": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinLimit.olean",
+        "$REPO/operator-powers/JoinLimit.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "cc8a02fd91fb08c1424251cc3df077120f8f9ce5b43f22e87f00cfb6678fec7c",
+      "imports": [],
+      "namespace": "JoinLimit",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "diamond_five",
+        "diamond_pair",
+        "poly_invariant",
+        "common_detector",
+        "Tower.score_le",
+        "Tower.propagate",
+        "Tower.exclude",
+        "classify",
+        "exact_lattice",
+        "positive_minimum",
+        "Layers.detects",
+        "realization_of_layers",
+        "diamond_of_layers",
+        "Stages.power_error",
+        "Stages.tails",
+        "Stages.bound",
+        "Stages.converges",
+        "Stages.limit_properties",
+        "Stages.exists_limit",
+        "Colours.inside",
+        "Colours.zero_space",
+        "Colours.closed_join",
+        "Colours.reflects",
+        "Colours.limit_stable",
+        "priced_certified",
+        "from_stages",
+        "diamond_from_stages",
+        "infinite_gap",
+        "reduce",
+        "reduce_diamond",
+        "Cut.pull",
+        "Cut.apart",
+        "columns_join",
+        "repaired_pair",
+        "LocalGeometry.distance",
+        "LocalGeometry.add",
+        "LocalGeometry.large",
+        "local_reduction",
+        "Chain.terminal",
+        "Chain.reach",
+        "hit",
+        "trial_hit",
+        "test_compact",
+        "local_threshold",
+        "checks_of_schedule",
+        "splits_of_norm",
+        "recipe_suffices",
+        "diamond_recipe"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinLimit.diamond_five' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.diamond_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.poly_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.common_detector' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Tower.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Tower.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Tower.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.exact_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.positive_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Layers.detects' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.realization_of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.diamond_of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Stages.power_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Stages.tails' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Stages.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Stages.converges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Stages.limit_properties' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Stages.exists_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Colours.inside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Colours.zero_space' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Colours.closed_join' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Colours.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Colours.limit_stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.priced_certified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.from_stages' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.diamond_from_stages' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.infinite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.reduce_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]\ndef JoinLimit.Lat : Op → Set Space :=\nfun T => {N | IsClosed ↑N ∧ Invariant T N}\n@[reducible] def JoinLimit.Gap : Space → Space → Type :=\nfun A B => ↥B ⧸ Submodule.comap (Submodule.subtype B) A\ndef JoinLimit.Goal : (L : Type) → [PartialOrder L] → Prop :=\nfun L [PartialOrder L] =>\n  ∃ T, ‖T‖ < 1 ∧ spectralRadius ℂ T = 0 ∧ ∃ e, ∀ (a b : L), a < b → ¬FiniteDimensional ℂ (Gap ↑(e a) ↑(e b))\n@reduce : ∀ {L : Type} [inst : SemilatticeSup L] [inst_1 : OrderBot L] [Finite L], Nonempty (Construction L) → Goal L\nreduce_diamond : Nonempty (Construction Diamond) → Goal Diamond\n'JoinLimit.Cut.pull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Cut.apart' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.columns_join' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.repaired_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.LocalGeometry.distance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.LocalGeometry.add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.LocalGeometry.large' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.local_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]\n@local_reduction : ∀ {L : Type} [inst : SemilatticeSup L] [inst_1 : OrderBot L] [Finite L] (q : LocalData L), Goal L\n'JoinLimit.Chain.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.Chain.reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.hit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.trial_hit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.test_compact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.local_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.checks_of_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.splits_of_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.recipe_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLimit.diamond_recipe' depends on axioms: [propext, Classical.choice, Quot.sound]\n@recipe_suffices : ∀ {L : Type} [inst : SemilatticeSup L] [inst_1 : OrderBot L] [inst_2 : Finite L] (q : Recipe L),\n  Goal L\ndiamond_recipe : ∀ (q : Recipe Diamond), Goal Diamond\n",
+      "stderr": "",
+      "unconditionalRealization": false,
+      "scope": "Conditional reduction for complex l2, including geometric separation, convergence, spectral radius, and classification. This module alone is conditional."
+    },
+    "JoinInterpolation": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinInterpolation.olean",
+        "$REPO/operator-powers/JoinInterpolation.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "c0f4df2493daa3597e19256bd5eb5aa3af8bce83b49c967166bf63f408778cd6",
+      "imports": [],
+      "namespace": "JoinInterpolation",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "degree_bound",
+        "cardinal",
+        "slot_bounds",
+        "basis_sum",
+        "interpolate",
+        "weight_bound",
+        "remove_pole",
+        "lift_eq",
+        "ideal_slot",
+        "zero_slot",
+        "eight",
+        "lift_error"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinInterpolation.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.slot_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.basis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.remove_pole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.ideal_slot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.zero_slot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.lift_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false,
+      "scope": "Scalar weights, the eight endpoints, ideal slots, and the operator lifting estimate for one exponent."
+    },
+    "JoinSlots": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinSlots.olean",
+        "$REPO/operator-powers/JoinSlots.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "6271f8e3aeb9983eb9a01e0d853e544121cf3c03767d63f297bbc50df2b2d548",
+      "imports": [],
+      "namespace": "JoinSlots",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "diag_apply",
+        "x_apply",
+        "shift_zero",
+        "shift_succ",
+        "y_zero",
+        "y_succ",
+        "x_pow",
+        "x_nil",
+        "commute",
+        "first_pow",
+        "y_first",
+        "y_last_step",
+        "last_pow",
+        "y_last",
+        "triangular",
+        "leading",
+        "corner",
+        "norm_diag",
+        "norm_x",
+        "norm_shift",
+        "norm_y",
+        "norm_y_sub"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinSlots.diag_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.x_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.shift_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.y_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.y_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.x_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.x_nil' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.commute' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.first_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.y_first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.y_last_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.last_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.y_last' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.leading' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.corner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.norm_diag' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.norm_x' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.norm_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.norm_y' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlots.norm_y_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinExtension": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinExtension.olean",
+        "$REPO/operator-powers/JoinExtension.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "696ff76f8606a0296d053ce53a2f988a3ae44b2a9dfd938ccf0ef74cc88e70de",
+      "imports": [],
+      "namespace": "JoinExtension",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Rect.translate",
+        "Rect.outside",
+        "Rect.independent",
+        "Rect.step",
+        "Rect.along",
+        "Rect.wrap",
+        "Rect.cycle",
+        "Rect.rounds",
+        "Rect.nil",
+        "Rect.orbit",
+        "Rect.long",
+        "Rect.close",
+        "Rect.generated",
+        "Rect.line"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinExtension.Rect.translate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.outside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.along' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.wrap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.nil' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.long' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.close' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.generated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinExtension.Rect.line' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinMultipliers": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinMultipliers.olean",
+        "$REPO/operator-powers/JoinMultipliers.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "0a530e4f06d93da67ca7da49a17047b790877c44d727714daecb536853594006",
+      "imports": [],
+      "namespace": "JoinMultipliers",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "block",
+        "pivot",
+        "correct",
+        "cancel_below",
+        "exists_multipliers"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinMultipliers.block' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinMultipliers.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinMultipliers.correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinMultipliers.cancel_below' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinMultipliers.exists_multipliers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinHomogeneous": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinHomogeneous.olean",
+        "$REPO/operator-powers/JoinHomogeneous.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "86956903512bbb93951e53480b354f4911509bf50be2083892ced5547b222cea",
+      "imports": [],
+      "namespace": "JoinHomogeneous",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "retain",
+        "shift",
+        "step",
+        "expansion",
+        "nilpotent"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinHomogeneous.retain' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinHomogeneous.shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinHomogeneous.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinHomogeneous.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinHomogeneous.nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinOldBound": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinOldBound.olean",
+        "$REPO/operator-powers/JoinOldBound.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "a4dd654c66b39d74d0d3d885f88330a28dc7b740e561649c2918dd8001e63dce",
+      "imports": [],
+      "namespace": "JoinOldBound",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "orbit_independent",
+        "uniform"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinOldBound.orbit_independent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinOldBound.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinPrice": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinPrice.olean",
+        "$REPO/operator-powers/JoinPrice.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "a937f541d0316d5472320d180a2e060a3eadc1b890f2071ae25666f2f372c118",
+      "imports": [
+        "JoinInterpolation"
+      ],
+      "namespace": "JoinPrice",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "degree_lower",
+        "evaluate",
+        "price_bound"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinPrice.degree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinPrice.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinPrice.price_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinCycle": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinCycle.olean",
+        "$REPO/operator-powers/JoinCycle.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "0ce0eeaabb16a51d408f0c29a97f1278b65c4351255f0ec6a1a8c08dc0020c4b",
+      "imports": [
+        "JoinExtension",
+        "JoinSlots",
+        "JoinMultipliers",
+        "JoinHomogeneous",
+        "JoinLimit",
+        "JoinInterpolation"
+      ],
+      "namespace": "JoinCycle",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "prefix_zero",
+        "clear_slots",
+        "y_nil",
+        "slots_dim",
+        "reach_last",
+        "endpoints",
+        "exists_block",
+        "simultaneous"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinCycle.prefix_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCycle.clear_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCycle.y_nil' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCycle.slots_dim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCycle.reach_last' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCycle.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCycle.exists_block' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCycle.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinSlotLift": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinSlotLift.olean",
+        "$REPO/operator-powers/JoinSlotLift.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "d0b714f124b90cd321880522059a9b59a0adb42f7c3dcf8781ba424c7dc78563",
+      "imports": [
+        "JoinSlots",
+        "JoinInterpolation"
+      ],
+      "namespace": "JoinSlotLift",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "diag_pow",
+        "ideal",
+        "multi"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinSlotLift.diag_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotLift.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotLift.multi' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinGlue": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinGlue.olean",
+        "$REPO/operator-powers/JoinGlue.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "23a485ece6143672d02b6924fbe987257ad64b2fb8241e65a49cefea2c555445",
+      "imports": [
+        "JoinSlots"
+      ],
+      "namespace": "JoinGlue",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "rep_apply",
+        "norm_rep",
+        "factor_nonneg",
+        "glue_dist",
+        "glue_apply",
+        "rep_sum",
+        "glue_eq",
+        "glue_X",
+        "glue_inc",
+        "glue_pow_inc",
+        "glue_pow",
+        "glue_poly"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinGlue.rep_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.norm_rep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.factor_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.glue_dist' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.glue_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.rep_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.glue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.glue_X' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.glue_inc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.glue_pow_inc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.glue_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlue.glue_poly' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinEnds": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinEnds.olean",
+        "$REPO/operator-powers/JoinEnds.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "e4929889b5c89cac4f276ed85682eb11d97067ffe23f291533806363110238cb",
+      "imports": [
+        "JoinSlots"
+      ],
+      "namespace": "JoinEnds",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "delta_apply",
+        "delta_ball",
+        "delta_sum"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinEnds.delta_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinEnds.delta_ball' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinEnds.delta_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinNormalize": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinNormalize.olean",
+        "$REPO/operator-powers/JoinNormalize.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "3a99de2ee91e93538552cb18d21b4bfb5b04f006bb06af83b68cbb57a276ef61",
+      "imports": [
+        "JoinSlots"
+      ],
+      "namespace": "JoinNormalize",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "normalize"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinNormalize.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinSmallCopy": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinSmallCopy.olean",
+        "$REPO/operator-powers/JoinSmallCopy.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "da38d1c4b8c5faaa4d4ad0720a49ed81d73cb6f5a7d9b3b33428e97983148057",
+      "imports": [
+        "JoinOldBound"
+      ],
+      "namespace": "JoinSmallCopy",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "weighted",
+        "small_copy"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinSmallCopy.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSmallCopy.small_copy' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinColourLift": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinColourLift.olean",
+        "$REPO/operator-powers/JoinColourLift.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "edd8da36997abc820c34c2c9243698ee5893c5c56f0eb70f8f94d7f93ad89268",
+      "imports": [
+        "JoinCycle",
+        "JoinSlotLift",
+        "JoinPrice"
+      ],
+      "namespace": "JoinColourLift",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "node_facts",
+        "common"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinColourLift.node_facts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinColourLift.common' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinLayer": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinLayer.olean",
+        "$REPO/operator-powers/JoinLayer.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "8ebbcae52f072f0d745fbfc54002ab9e115c134a00f76e517532cef2c05dcf51",
+      "imports": [
+        "JoinColourLift",
+        "JoinGlue",
+        "JoinOldBound",
+        "JoinEnds"
+      ],
+      "namespace": "JoinLayer",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Layer.restrict_le",
+        "Layer.family_bound",
+        "Layer.glue_ends"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinLayer.Layer.restrict_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLayer.Layer.family_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLayer.Layer.glue_ends' depends on axioms: [propext, Classical.choice, Quot.sound]\nstructure JoinLayer.Layer {ι : Type} [Fintype ι] (F : ι → Type) [(i : ι) → NormedAddCommGroup (F i)]\n  [(i : ι) → NormedSpace ℂ (F i)] (K : Type) [NormedAddCommGroup K] [NormedSpace ℂ K] (d : ℕ) : Type\nnumber of parameters: 9\nfields:\n  JoinLayer.Layer.inc : (i : ι) → F i →L[ℂ] K\n  JoinLayer.Layer.proj : (i : ι) → K →L[ℂ] F i\n  JoinLayer.Layer.iso : ∀ (i : ι) (x : F i), ‖(self.inc i) x‖ = ‖x‖\n  JoinLayer.Layer.total : ∀ (x : K), ∑ i, (self.inc i) ((self.proj i) x) = x\n  JoinLayer.Layer.same : ∀ (i : ι) (x : F i), (self.proj i) ((self.inc i) x) = x\n  JoinLayer.Layer.diff : ∀ (i j : ι), i ≠ j → ∀ (x : F j), (self.proj i) ((self.inc j) x) = 0\n  JoinLayer.Layer.T : (i : ι) → F i →L[ℂ] F i\n  JoinLayer.Layer.S : K →L[ℂ] K\n  JoinLayer.Layer.act : ∀ (i : ι) (x : F i), (self.inc i) ((self.T i) x) = self.S ((self.inc i) x)\n  JoinLayer.Layer.strict : ‖self.S‖ < 1\n  JoinLayer.Layer.dim : ∀ (i : ι), finrank ℂ (F i) = d\n  JoinLayer.Layer.large : B ι < d\n  JoinLayer.Layer.nil : ∀ (i : ι), self.T i ^ d = 0\n  JoinLayer.Layer.b : (i : ι) → F i\n  JoinLayer.Layer.long : ∀ (i : ι), (self.T i ^ (d - 1)) (self.b i) ≠ 0\nconstructor:\n  JoinLayer.Layer.mk {ι : Type} [Fintype ι] {F : ι → Type} [(i : ι) → NormedAddCommGroup (F i)]\n    [(i : ι) → NormedSpace ℂ (F i)] {K : Type} [NormedAddCommGroup K] [NormedSpace ℂ K] {d : ℕ}\n    (inc : (i : ι) → F i →L[ℂ] K) (proj : (i : ι) → K →L[ℂ] F i) (iso : ∀ (i : ι) (x : F i), ‖(inc i) x‖ = ‖x‖)\n    (total : ∀ (x : K), ∑ i, (inc i) ((proj i) x) = x) (same : ∀ (i : ι) (x : F i), (proj i) ((inc i) x) = x)\n    (diff : ∀ (i j : ι), i ≠ j → ∀ (x : F j), (proj i) ((inc j) x) = 0) (T : (i : ι) → F i →L[ℂ] F i) (S : K →L[ℂ] K)\n    (act : ∀ (i : ι) (x : F i), (inc i) ((T i) x) = S ((inc i) x)) (strict : ‖S‖ < 1)\n    (dim : ∀ (i : ι), finrank ℂ (F i) = d) (large : B ι < d) (nil : ∀ (i : ι), T i ^ d = 0) (b : (i : ι) → F i)\n    (long : ∀ (i : ι), (T i ^ (d - 1)) (b i) ≠ 0) : Layer F K d\ndef JoinLayer.Layer.Allowed : {ι : Type} →\n  [inst : Fintype ι] →\n    {F : ι → Type} →\n      [inst_1 : (i : ι) → NormedAddCommGroup (F i)] →\n        [inst_2 : (i : ι) → NormedSpace ℂ (F i)] →\n          {K : Type} →\n            [inst_3 : NormedAddCommGroup K] → [inst_4 : NormedSpace ℂ K] → {d : ℕ} → Layer F K d → (K →L[ℂ] K) → Prop :=\nfun {ι} [Fintype ι] {F} [(i : ι) → NormedAddCommGroup (F i)] [(i : ι) → NormedSpace ℂ (F i)] {K} [NormedAddCommGroup K]\n    [NormedSpace ℂ K] {d} p U =>\n  ‖U‖ ≤ 1 ∧ ∃ c, p.Acts U c\ndef JoinLayer.Layer.Acts : {ι : Type} →\n  [inst : Fintype ι] →\n    {F : ι → Type} →\n      [inst_1 : (i : ι) → NormedAddCommGroup (F i)] →\n        [inst_2 : (i : ι) → NormedSpace ℂ (F i)] →\n          {K : Type} →\n            [inst_3 : NormedAddCommGroup K] →\n              [inst_4 : NormedSpace ℂ K] → {d : ℕ} → Layer F K d → (K →L[ℂ] K) → (ι → ℕ → ℂ) → Prop :=\nfun {ι} [Fintype ι] {F} [(i : ι) → NormedAddCommGroup (F i)] [(i : ι) → NormedSpace ℂ (F i)] {K} [NormedAddCommGroup K]\n    [NormedSpace ℂ K] {d} p U c =>\n  ∀ (i : ι) (x : F i), (p.inc i) ((∑ e ∈ Layer.powers ι d, c i e • p.T i ^ e) x) = U ((p.inc i) x)\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinStep": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinStep.olean",
+        "$REPO/operator-powers/JoinStep.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "0e5e934ee023958a51714b47f16cba117c568fd6888a87f43e985ff74569b271",
+      "imports": [
+        "JoinLayer",
+        "JoinNormalize"
+      ],
+      "namespace": "JoinLayer",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "small_parameters",
+        "Layer.extend"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinLayer.small_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLayer.Layer.extend' depends on axioms: [propext, Classical.choice, Quot.sound]\nstructure JoinLayer.Layer.Lifted {ι : Type} [Fintype ι] {F : ι → Type} [(i : ι) → NormedAddCommGroup (F i)]\n  [(i : ι) → NormedSpace ℂ (F i)] {K : Type} [NormedAddCommGroup K] [NormedSpace ℂ K] {d n : ℕ} (p : Layer F K d)\n  (W : (i : ι) → Slots (F i) n →L[ℂ] Slots (F i) n) (γ δ : ℝ) : Prop\nnumber of parameters: 14\nfields:\n  JoinLayer.Layer.Lifted.many : 0 < n\n  JoinLayer.Layer.Lifted.len : 2 * (d * d) + B ι ≤ d * (n + 1)\n  JoinLayer.Layer.Lifted.chain : ∃ τ ε,\n      0 < τ ∧\n        0 < ε ∧ ∃ Y₀, ∀ (i : ι), Block (p.T i) (p.b i) d n (nodes (i, false)) (nodes (i, true)) τ (Y₀ i) (↑ε) (W i)\n  JoinLayer.Layer.Lifted.strict : ‖p.assembled W‖ < 1\n  JoinLayer.Layer.Lifted.close : ‖p.assembled W - X n p.S‖ < γ\n  JoinLayer.Layer.Lifted.fit : ∃ J,\n      (∀ j ∈ J, B ι ≤ j) ∧\n        ∃ C,\n          0 ≤ C ∧\n            ∀ (U : K →L[ℂ] K),\n              p.Allowed U →\n                ∀ (V : K →L[ℂ] K),\n                  p.Allowed V →\n                    ∃ c,\n                      ∑ j ∈ J, ‖c j‖ * ↑j ≤ C ∧\n                        ‖∑ j ∈ J, c j • p.assembled W ^ j‖ ≤ 1 ∧ ‖∑ j ∈ J, c j • p.assembled W ^ j - delta n U V‖ < δ\nconstructor:\n  JoinLayer.Layer.Lifted.mk {ι : Type} [Fintype ι] {F : ι → Type} [(i : ι) → NormedAddCommGroup (F i)]\n    [(i : ι) → NormedSpace ℂ (F i)] {K : Type} [NormedAddCommGroup K] [NormedSpace ℂ K] {d n : ℕ} {p : Layer F K d}\n    {W : (i : ι) → Slots (F i) n →L[ℂ] Slots (F i) n} {γ δ : ℝ} (many : 0 < n) (len : 2 * (d * d) + B ι ≤ d * (n + 1))\n    (chain :\n      ∃ τ ε,\n        0 < τ ∧\n          0 < ε ∧ ∃ Y₀, ∀ (i : ι), Block (p.T i) (p.b i) d n (nodes (i, false)) (nodes (i, true)) τ (Y₀ i) (↑ε) (W i))\n    (strict : ‖p.assembled W‖ < 1) (close : ‖p.assembled W - X n p.S‖ < γ)\n    (fit :\n      ∃ J,\n        (∀ j ∈ J, B ι ≤ j) ∧\n          ∃ C,\n            0 ≤ C ∧\n              ∀ (U : K →L[ℂ] K),\n                p.Allowed U →\n                  ∀ (V : K →L[ℂ] K),\n                    p.Allowed V →\n                      ∃ c,\n                        ∑ j ∈ J, ‖c j‖ * ↑j ≤ C ∧\n                          ‖∑ j ∈ J, c j • p.assembled W ^ j‖ ≤ 1 ∧\n                            ‖∑ j ∈ J, c j • p.assembled W ^ j - delta n U V‖ < δ) :\n    p.Lifted W γ δ\n@Layer.extend : ∀ {ι : Type} [inst : Fintype ι] {F : ι → Type} [inst_1 : (i : ι) → NormedAddCommGroup (F i)]\n  [inst_2 : (i : ι) → NormedSpace ℂ (F i)] {K : Type} [inst_3 : NormedAddCommGroup K] [inst_4 : NormedSpace ℂ K] {d : ℕ}\n  (p : Layer F K d) [Nonempty ι] [∀ (i : ι), FiniteDimensional ℂ (F i)] {γ δ : ℝ}, 0 < γ → 0 < δ → ∃ n W, p.Lifted W γ δ\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinRepeat": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinRepeat.olean",
+        "$REPO/operator-powers/JoinRepeat.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "8700d7201c1b4317ac63c4be47a2a0ca46eb39fbaa70ad3d3f4942c26f05a46a",
+      "imports": [
+        "JoinStep"
+      ],
+      "namespace": "JoinLayer",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Layer.powers_inc",
+        "Layer.nilpotent",
+        "Layer.polynomial",
+        "Layer.Lifted.reuse"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinLayer.Layer.powers_inc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLayer.Layer.nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLayer.Layer.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinLayer.Layer.Lifted.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinInitial": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinInitial.olean",
+        "$REPO/operator-powers/JoinInitial.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "8dca67d1deb00d3511213272682132d43bfbb41c8575eff7e5b2e9d6eecb2b36",
+      "imports": [
+        "JoinLayer"
+      ],
+      "namespace": "JoinInitial",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "start_nil",
+        "start_long",
+        "start_bound",
+        "whole_bound",
+        "initial",
+        "diamond"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinInitial.start_nil' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInitial.start_long' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInitial.start_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInitial.whole_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInitial.initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInitial.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinDiamondStep": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinDiamondStep.olean",
+        "$REPO/operator-powers/JoinDiamondStep.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "15a9d8dbcef5571d5e646a8b3a006fd4697ccef95a5d39f8664dc0e220158fc4",
+      "imports": [
+        "JoinInitial",
+        "JoinRepeat"
+      ],
+      "namespace": "JoinDiamondStep",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "sizes",
+        "first_step"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinDiamondStep.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinDiamondStep.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n@first_step : ∀ {γ δ : ℝ},\n  0 < γ →\n    0 < δ →\n      ∃ p,\n        ‖p.S‖ ≤ 1 / 8 ∧\n          ∃ n W,\n            ∃ (h : p.Lifted W γ δ),\n              208 ≤ 10 * (n + 1) ∧\n                h.next.S ^ (10 * (n + 1)) = 0 ∧\n                  ∃ J,\n                    (∀ j ∈ J, 8 ≤ j) ∧\n                      ∃ C,\n                        0 ≤ C ∧\n                          ∀ (U : Ambient Colour 9 →L[ℂ] Ambient Colour 9),\n                            p.Allowed U →\n                              ∀ (V : Ambient Colour 9 →L[ℂ] Ambient Colour 9),\n                                p.Allowed V →\n                                  ∃ c,\n                                    ∑ j ∈ J, ‖c j‖ * ↑j ≤ C ∧\n                                      h.next.Allowed (∑ j ∈ J, c j • h.next.S ^ j) ∧\n                                        ‖∑ j ∈ J, c j • h.next.S ^ j - delta n U V‖ < δ\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinSlotFrame": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinSlotFrame.olean",
+        "$REPO/operator-powers/JoinSlotFrame.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "dff2c2121fcabfb4d8da76edb3586cb0acba289c87edee7902c75c6c0fab3696",
+      "imports": [
+        "JoinEnds"
+      ],
+      "namespace": "JoinSlotFrame",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "embed_norm",
+        "left_embed",
+        "right_embed",
+        "energy",
+        "pairing"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinSlotFrame.embed_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotFrame.left_embed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotFrame.right_embed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotFrame.energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotFrame.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinDetect": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinDetect.olean",
+        "$REPO/operator-powers/JoinDetect.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "fa7df61bddffb49e26b99c6fa98599fd221f6011cf35afd5790d0c6e39edea42",
+      "imports": [
+        "JoinRepeat"
+      ],
+      "namespace": "JoinDetect",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "expand",
+        "isolate",
+        "reach"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinDetect.expand' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinDetect.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinDetect.reach' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinPairTest": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinPairTest.olean",
+        "$REPO/operator-powers/JoinPairTest.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "5f668c7e0f95e026cd0ff3edc7d2d85ab93b4b96882da5234408ba53a45dbe71",
+      "imports": [
+        "JoinDetect"
+      ],
+      "namespace": "JoinPairTest",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "last_pair",
+        "missing",
+        "positive"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinPairTest.last_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinPairTest.missing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinPairTest.positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinWindow": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinWindow.olean",
+        "$REPO/operator-powers/JoinWindow.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "90208e778354899aa0580bb74d04ffc28eada9845f156333b7326da421482afa",
+      "imports": [
+        "JoinPairTest",
+        "JoinSlotFrame"
+      ],
+      "namespace": "JoinWindow",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "compact",
+        "hit",
+        "threshold",
+        "reserve",
+        "scheduled"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinWindow.compact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinWindow.hit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinWindow.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinWindow.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinWindow.scheduled' depends on axioms: [propext, Classical.choice, Quot.sound]\ndef JoinWindow.test : {ι : Type} →\n  [inst : Fintype ι] →\n    {F : ι → Type} →\n      [inst_1 : (i : ι) → NormedAddCommGroup (F i)] →\n        [inst_2 : (i : ι) → NormedSpace ℂ (F i)] →\n          {K : Type} →\n            [inst_3 : NormedAddCommGroup K] →\n              [inst_4 : InnerProductSpace ℂ K] →\n                {d : ℕ} → {L : Type} → Layer F K d → (ι → L → Prop) → L → K × K → Prop :=\nfun {ι} [Fintype ι] {F} [(i : ι) → NormedAddCommGroup (F i)] [(i : ι) → NormedSpace ℂ (F i)] {K} [NormedAddCommGroup K]\n    [InnerProductSpace ℂ K] {d} {L} p below a z =>\n  z.1 ∉ cut p below a ∧ ∀ (i : ι), ¬below i a → z.2 ∉ (colour p i)ᗮ\ndef JoinWindow.safe : {ι : Type} →\n  [inst : Fintype ι] →\n    {F : ι → Type} →\n      [inst_1 : (i : ι) → NormedAddCommGroup (F i)] →\n        [inst_2 : (i : ι) → NormedSpace ℂ (F i)] →\n          {K : Type} →\n            [inst_3 : NormedAddCommGroup K] →\n              [inst_4 : InnerProductSpace ℂ K] →\n                {d : ℕ} → {L : Type} → Layer F K d → (ι → L → Prop) → (n : ℕ) → ℕ → Set (Slots K n × Slots K n) :=\nfun {ι} [Fintype ι] {F} [(i : ι) → NormedAddCommGroup (F i)] [(i : ι) → NormedSpace ℂ (F i)] {K} [NormedAddCommGroup K]\n    [InnerProductSpace ℂ K] {d} {L} p below n k =>\n  {z | ‖z‖ ≤ ↑k + 1 ∧ ∃ a, ∀ (b : K × K), ¬test p below a b → 1 / (↑k + 1) ≤ dist ((left n) z.1, (right n) z.2) b}\n@threshold : ∀ {ι : Type} [inst : Fintype ι] {F : ι → Type} [inst_1 : (i : ι) → NormedAddCommGroup (F i)]\n  [inst_2 : (i : ι) → NormedSpace ℂ (F i)] {K : Type} [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K]\n  {d n : ℕ} {L : Type} (p : Layer F K d) (below : ι → L → Prop) [inst_5 : ∀ (i : ι), FiniteDimensional ℂ (F i)]\n  {γ δ : ℝ} {W : (i : ι) → Slots (F i) n →L[ℂ] Slots (F i) n} [Finite L] [FiniteDimensional ℂ K] (h : p.Lifted W γ δ)\n  (k : ℕ), ∃ μ, 0 < μ ∧ ∀ z ∈ safe p below n k, ∃ A, h.next.Allowed A ∧ μ ≤ score A z.1 z.2\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinStable": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinStable.olean",
+        "$REPO/operator-powers/JoinStable.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "279e7b4c5d9f546b5c0d09fd7bb06bdcdd34e960f1b132e8d17d7cc1f32fbf9e",
+      "imports": [
+        "JoinRepeat"
+      ],
+      "namespace": "JoinStable",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "transport",
+        "drift",
+        "stable",
+        "reuse"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinStable.transport' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinStable.drift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinStable.stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinStable.reuse' depends on axioms: [propext, Classical.choice, Quot.sound]\n@reuse : ∀ {ι : Type} [inst : Fintype ι] [Nonempty ι] {F : ι → Type} [inst_2 : (i : ι) → NormedAddCommGroup (F i)]\n  [inst_3 : (i : ι) → NormedSpace ℂ (F i)] {K : Type} [inst_4 : NormedAddCommGroup K] [inst_5 : NormedSpace ℂ K]\n  {d n : ℕ} {p : Layer F K d} {W : (i : ι) → Slots (F i) n →L[ℂ] Slots (F i) n} {γ δ : ℝ},\n  p.Lifted W γ (δ / 4) →\n    0 < δ →\n      ∃ η,\n        0 < η ∧\n          ∃ J,\n            (∀ j ∈ J, B ι ≤ j) ∧\n              ∃ C,\n                0 ≤ C ∧\n                  ∀ {H : Type} [inst_6 : NormedAddCommGroup H] [inst_7 : NormedSpace ℂ H]\n                    (R : (Slots K n →L[ℂ] Slots K n) →ₗᵢ[ℂ] H →L[ℂ] H),\n                    (∀ (A B : Slots K n →L[ℂ] Slots K n), R (A * B) = R A * R B) →\n                      ∀ {G : ι → Type} [inst_8 : (i : ι) → NormedAddCommGroup (G i)]\n                        [inst_9 : (i : ι) → NormedSpace ℂ (G i)] {m : ℕ} (q : Layer G H m),\n                        ‖q.S - R (p.assembled W)‖ < η →\n                          ∀ (U : K →L[ℂ] K),\n                            p.Allowed U →\n                              ∀ (V : K →L[ℂ] K),\n                                p.Allowed V →\n                                  ∃ c,\n                                    ∑ j ∈ J, ‖c j‖ * ↑j ≤ C ∧\n                                      q.Allowed (∑ j ∈ J, c j • q.S ^ j) ∧\n                                        ‖∑ j ∈ J, c j • q.S ^ j - R (delta n U V)‖ < δ\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinSplice": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinSplice.olean",
+        "$REPO/operator-powers/JoinSplice.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "5480d5de5131aacedb6ea42b29dea540855fcc02eabe66a0a30eb58dd00b1d10",
+      "imports": [
+        "JoinOldBound"
+      ],
+      "namespace": "JoinSplice",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "spare",
+        "lengthen",
+        "splice"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinSplice.spare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSplice.lengthen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSplice.splice' depends on axioms: [propext, Classical.choice, Quot.sound]\n@splice : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [FiniteDimensional ℂ E] {d : ℕ}\n  (T : E →L[ℂ] E),\n  finrank ℂ E = d → 0 < d → IsNilpotent T → ∀ {ε : ℝ}, 0 < ε → ∃ S, ‖S - T‖ < ε ∧ S ^ d = 0 ∧ ∃ b, (S ^ (d - 1)) b ≠ 0\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinObserve": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinObserve.olean",
+        "$REPO/operator-powers/JoinObserve.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "7c7e7297db8d09d58cee4939ee5e5b32b6d794c2bc87626320a36b513231f411",
+      "imports": [
+        "JoinWindow"
+      ],
+      "namespace": "JoinObserve",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "checks",
+        "pull",
+        "transfer"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinObserve.checks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinObserve.pull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinObserve.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n@transfer : ∀ {ι : Type} [inst : Fintype ι] {F : ι → Type} [inst_1 : (i : ι) → NormedAddCommGroup (F i)]\n  [inst_2 : (i : ι) → NormedSpace ℂ (F i)] {K : Type} [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K]\n  {d n k : ℕ} {L : Type} [inst_5 : SemilatticeSup L] [inst_6 : OrderBot L] {s : Stages} {g : Colours L s} {f : Frame}\n  (p : Layer F K d) (label : ι → L) (e : K →ₗᵢ[ℂ] ↥H) (j : Slots K n →ₗᵢ[ℂ] ↥H)\n  [inst_7 : ∀ (i : ι), FiniteDimensional ℂ (F i)] {γ δ : ℝ} {W : (i : ι) → Slots (F i) n →L[ℂ] Slots (F i) n}\n  (h : p.Lifted W γ δ),\n  (∀ (i : ι), g.A k (label i) = Submodule.map e.toLinearMap (colour p i)) →\n    (∀ x ∈ f.K (k + 1), ∃ u, j u = x) →\n      (∀ (u : Slots K n), (f.left k) (j u) = e ((JoinSlotFrame.left n) u)) →\n        (∀ (u : Slots K n), (f.right k) (j u) = e ((JoinSlotFrame.right n) u)) →\n          (∀ (A : Slots K n →L[ℂ] Slots K n),\n              h.next.Allowed A → ∃ U ∈ f.W (k + 1), ∀ (u : Slots K n), U (j u) = j (A u)) →\n            ∀ {μ : ℝ},\n              0 < μ →\n                4 * f.rem (k + 1) * (↑k + 1) ≤ μ →\n                  (∀ z ∈ safe p (fun i a => label i ≤ a) n k, ∃ A, h.next.Allowed A ∧ μ ≤ score A z.1 z.2) →\n                    Observed g f k\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinGraph": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinGraph.olean",
+        "$REPO/operator-powers/JoinGraph.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "2acd25ec14f9601939029e98c661113e68ec92a95c1d4eebb2b88800447c0dcb",
+      "imports": [],
+      "namespace": "JoinGraph",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "recover_build",
+        "build_recover",
+        "finite",
+        "G_apply",
+        "G_symm",
+        "fixed",
+        "first_column",
+        "second_column",
+        "residual",
+        "residual_norm",
+        "approximate",
+        "copies_apply",
+        "copies_bound",
+        "block_apply",
+        "block_bound",
+        "commute",
+        "block_zero",
+        "norm_block_zero",
+        "zeroExtend_mul",
+        "block_close"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinGraph.recover_build' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.build_recover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.G_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.G_symm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.first_column' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.second_column' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.residual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.residual_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.copies_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.copies_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.block_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.commute' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.block_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.norm_block_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.zeroExtend_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraph.block_close' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinRechain": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinRechain.olean",
+        "$REPO/operator-powers/JoinRechain.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "e65f41f7a8e4668a73438a788229294bc1b8828723a23ea3355fb0906dba8850",
+      "imports": [
+        "JoinLayer",
+        "JoinSplice"
+      ],
+      "namespace": "JoinRechain",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Decomp.on_colour",
+        "Decomp.bound",
+        "Decomp.perturb",
+        "Decomp.rechain"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinRechain.Decomp.on_colour' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinRechain.Decomp.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinRechain.Decomp.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinRechain.Decomp.rechain' depends on axioms: [propext, Classical.choice, Quot.sound]\n@Decomp.rechain : ∀ {ι : Type} [inst : Fintype ι] {F : ι → Type} [inst_1 : (i : ι) → NormedAddCommGroup (F i)]\n  [inst_2 : (i : ι) → NormedSpace ℂ (F i)] {K : Type} [inst_3 : NormedAddCommGroup K] [inst_4 : NormedSpace ℂ K] {d : ℕ}\n  (p : Decomp F K d) [∀ (i : ι), FiniteDimensional ℂ (F i)] (T : K →L[ℂ] K),\n  ‖T‖ < 1 →\n    IsNilpotent T →\n      (∀ (i : ι), JoinLimit.Invariant T (LinearMap.range ↑(p.inc i))) →\n        ∀ {ε : ℝ}, 0 < ε → ∃ q, q.inc = p.inc ∧ q.proj = p.proj ∧ ‖q.S - T‖ < ε\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinZero": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinZero.olean",
+        "$REPO/operator-powers/JoinZero.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "6c5ab64d53bab63f767e1058a91d3e2c12d6d9feb4eed6bd94b83946dfec3f18",
+      "imports": [],
+      "namespace": "JoinZero",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "block_apply",
+        "norm_block",
+        "extend_apply",
+        "extend_mul",
+        "perturbation",
+        "strict",
+        "block_pow",
+        "nil"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinZero.block_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinZero.norm_block' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinZero.extend_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinZero.extend_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinZero.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinZero.strict' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinZero.block_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinZero.nil' depends on axioms: [propext, Classical.choice, Quot.sound]\n@extend : {K R : Type} →\n  [inst : NormedAddCommGroup K] →\n    [inst_1 : NormedSpace ℂ K] →\n      [inst_2 : NormedAddCommGroup R] → [inst_3 : NormedSpace ℂ R] → (K →L[ℂ] K) →ₗᵢ[ℂ] Sum₂ K R →L[ℂ] Sum₂ K R\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinGraphCut": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinGraphCut.olean",
+        "$REPO/operator-powers/JoinGraphCut.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "3804f72e85a5805bdd038c36ecd019505eb5af63fb5b34ab4a767df6a60d39f0",
+      "imports": [
+        "JoinGraph"
+      ],
+      "namespace": "JoinGraphCut",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "apply_D",
+        "fixed",
+        "back",
+        "bound"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinGraphCut.apply_D' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraphCut.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraphCut.back' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGraphCut.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n@back : ∀ {K E σ : Type} [inst : Fintype σ] [inst_1 : NormedAddCommGroup K] [inst_2 : NormedSpace ℂ K]\n  [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace ℂ E] (X : σ → E →L[ℂ] K) (b c : σ → Prop)\n  [inst_5 : FiniteDimensional ℂ K] [inst_6 : FiniteDimensional ℂ E] (η : σ → ℝ) (hη : ∀ (t : σ), 0 < η t)\n  (M : Submodule ℂ K),\n  (∀ (t : σ), b t → c t → ∀ (x : E), (X t) x ∈ M) →\n    ∀ (z : H K E σ),\n      z.1 ∈ M → (∀ (t : σ), ¬b t → z.2.1 t = 0) → (∀ (t : σ), ¬c t → z.2.2 t = 0) → (D X b c) ((G X η hη) z) ∈ M\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinGrouping": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinGrouping.olean",
+        "$REPO/operator-powers/JoinGrouping.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "70bbc219db6e8c0d7898924b155a20e3972d842f557dc7d3fe347447cd1d082c",
+      "imports": [
+        "JoinGraph",
+        "JoinRechain",
+        "JoinWindow"
+      ],
+      "namespace": "JoinGrouping",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "dim",
+        "stable",
+        "range_inc",
+        "old_mem",
+        "u_mem",
+        "v_mem"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinGrouping.dim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGrouping.stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGrouping.range_inc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGrouping.old_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGrouping.u_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGrouping.v_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n@decomp : {ι : Type} →\n  [inst : Fintype ι] →\n    {F : ι → Type} →\n      [inst_1 : (i : ι) → NormedAddCommGroup (F i)] →\n        [inst_2 : (i : ι) → NormedSpace ℂ (F i)] →\n          {K E : Type} →\n            [inst_3 : NormedAddCommGroup K] →\n              [inst_4 : InnerProductSpace ℂ K] →\n                [inst_5 : NormedAddCommGroup E] →\n                  [inst_6 : NormedSpace ℂ E] →\n                    {d : ℕ} →\n                      (p : Layer F K d) →\n                        [inst_7 : FiniteDimensional ℂ K] →\n                          [inst_8 : FiniteDimensional ℂ E] →\n                            (X : Trip ι → E →L[ℂ] K) →\n                              (η : Trip ι → ℝ) →\n                                (hη : ∀ (i : Trip ι), 0 < η i) →\n                                  [DecidableEq ι] →\n                                    [∀ (i : ι), FiniteDimensional ℂ (F i)] →\n                                      Decomp (fun a => ↥(space p X η hη a)) (H K E (Trip ι))\n                                        (d + 2 * Fintype.card ι ^ 2 * finrank ℂ E)\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinCopies": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinCopies.olean",
+        "$REPO/operator-powers/JoinCopies.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "1a6eb99a13dc0dcf0e7ec5bb86f42558811c89f4d19dfa79ad7187b12950eeae",
+      "imports": [
+        "JoinSmallCopy",
+        "JoinWindow",
+        "JoinGraph",
+        "JoinZero"
+      ],
+      "namespace": "JoinCopies",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "make",
+        "covered",
+        "pair",
+        "block_nil"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinCopies.make' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCopies.covered' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCopies.pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinCopies.block_nil' depends on axioms: [propext, Classical.choice, Quot.sound]\nstructure JoinCopies.Copies {ι : Type} [Fintype ι] {F : ι → Type} [(i : ι) → NormedAddCommGroup (F i)]\n  [(i : ι) → NormedSpace ℂ (F i)] {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] {d : ℕ} {L : Type}\n  [SemilatticeSup L] (p : Layer F K d) (label : ι → L) (α β γ : ℝ) : Type\nnumber of parameters: 16\nfields:\n  JoinCopies.Copies.X : Row ι → Model d →L[ℂ] K\n  JoinCopies.Copies.Z : Row ι → Model d →L[ℂ] Model d\n  JoinCopies.Copies.η : Row ι → ℝ\n  JoinCopies.Copies.pos : ∀ (t : Row ι), 0 < self.η t\n  JoinCopies.Copies.matchOp : ∀ (t : Row ι) (x : Model d), p.S ((self.X t) x) = (self.X t) ((self.Z t) x)\n  JoinCopies.Copies.nil : ∀ (t : Row ι), self.Z t ^ d = 0\n  JoinCopies.Copies.small : ∀ (t : Row ι), ‖self.Z t‖ ≤ α\n  JoinCopies.Copies.total : ∑ t, ‖self.X t‖ ≤ β\n  JoinCopies.Copies.off : ∀ (t : Row ι), ¬active label t → self.X t = 0\n  JoinCopies.Copies.on : ∀ (t : Row ι),\n      active label t → ∃ A, (∀ (x : Model d), (self.X t) x = (p.inc t.1) (A x)) ∧ self.η t * ‖↑A.symm‖ ≤ γ\nconstructor:\n  JoinCopies.Copies.mk {ι : Type} [Fintype ι] {F : ι → Type} [(i : ι) → NormedAddCommGroup (F i)]\n    [(i : ι) → NormedSpace ℂ (F i)] {K : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] {d : ℕ} {L : Type}\n    [SemilatticeSup L] {p : Layer F K d} {label : ι → L} {α β γ : ℝ} (X : Row ι → Model d →L[ℂ] K)\n    (Z : Row ι → Model d →L[ℂ] Model d) (η : Row ι → ℝ) (pos : ∀ (t : Row ι), 0 < η t)\n    (matchOp : ∀ (t : Row ι) (x : Model d), p.S ((X t) x) = (X t) ((Z t) x)) (nil : ∀ (t : Row ι), Z t ^ d = 0)\n    (small : ∀ (t : Row ι), ‖Z t‖ ≤ α) (total : ∑ t, ‖X t‖ ≤ β) (off : ∀ (t : Row ι), ¬active label t → X t = 0)\n    (on : ∀ (t : Row ι), active label t → ∃ A, (∀ (x : Model d), (X t) x = (p.inc t.1) (A x)) ∧ η t * ‖↑A.symm‖ ≤ γ) :\n    Copies p label α β γ\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinGeometry": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinGeometry.olean",
+        "$REPO/operator-powers/JoinGeometry.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "8cb224efcb4189d4915e0bde2c6b8ac3c909dd86571c8687b615718ef6ed1953",
+      "imports": [
+        "JoinCopies",
+        "JoinGrouping",
+        "JoinGraphCut"
+      ],
+      "namespace": "JoinGeometry",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "corrected",
+        "columns",
+        "chain"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinGeometry.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGeometry.columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGeometry.chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n@chain : ∀ {ι : Type} [inst : Fintype ι] {F : ι → Type} [inst_1 : (i : ι) → NormedAddCommGroup (F i)]\n  [inst_2 : (i : ι) → NormedSpace ℂ (F i)] {K : Type} [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K]\n  {d : ℕ} {L : Type} [inst_5 : SemilatticeSup L] {p : Layer F K d} {label : ι → L} {α β γ : ℝ}\n  [inst_6 : FiniteDimensional ℂ K] (r : Copies p label α β γ) [∀ (i : ι), FiniteDimensional ℂ (F i)],\n  0 < α → α < 1 → ∃ q, (∀ (i : ι), colour q i = space p r.X r.η ⋯ i) ∧ ‖q.S - zeroExtend p.S‖ < 2 * α\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinSlotBack": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinSlotBack.olean",
+        "$REPO/operator-powers/JoinSlotBack.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "6b5e2d2ecc169a51a6d4957b028e32eeed0deaafb32508f80ac9505a97ebf9dd",
+      "imports": [
+        "JoinWindow"
+      ],
+      "namespace": "JoinSlotBack",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "bound",
+        "fixed",
+        "grow",
+        "back_colour",
+        "back_cut"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinSlotBack.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotBack.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotBack.grow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotBack.back_colour' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSlotBack.back_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\n@back_cut : ∀ {K : Type} [inst : NormedAddCommGroup K] [inst_1 : InnerProductSpace ℂ K] {d n : ℕ} {ι : Type}\n  [inst_2 : Fintype ι] {F : ι → Type} [inst_3 : (i : ι) → NormedAddCommGroup (F i)]\n  [inst_4 : (i : ι) → NormedSpace ℂ (F i)] [inst_5 : ∀ (i : ι), FiniteDimensional ℂ (F i)] {p : Layer F K d}\n  {W : (i : ι) → Slots (F i) n →L[ℂ] Slots (F i) n} {γ δ : ℝ} (h : p.Lifted W γ δ) {L : Type} (below : ι → L → Prop)\n  (a : L) {x : Slots K n}, x ∈ cut h.next below a → (back n) x ∈ cut p below a\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinBudget": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinBudget.olean",
+        "$REPO/operator-powers/JoinBudget.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "789f02118dc8bf631a72e51963f34064936a0d3f29e177d25f5202144ae0c785",
+      "imports": [
+        "JoinLimit"
+      ],
+      "namespace": "JoinBudget",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "tol_pos",
+        "tol_anti",
+        "tol_zero",
+        "w_pos",
+        "w_cap",
+        "beta_pos",
+        "step",
+        "shrink"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinBudget.tol_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinBudget.tol_anti' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinBudget.tol_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinBudget.w_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinBudget.w_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinBudget.beta_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinBudget.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinBudget.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinEmbed": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinEmbed.olean",
+        "$REPO/operator-powers/JoinEmbed.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "c3a5e6ddcc536c62a70d2b91459ec09230440380ea34d569457e65a9fbc24c39",
+      "imports": [
+        "JoinLimit"
+      ],
+      "namespace": "JoinEmbed",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "realize"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinEmbed.realize' depends on axioms: [propext, Classical.choice, Quot.sound]\nrealize : ∀ (K : ℕ → Type) [inst : (n : ℕ) → NormedAddCommGroup (K n)] [inst_1 : (n : ℕ) → InnerProductSpace ℂ (K n)]\n  [∀ (n : ℕ), FiniteDimensional ℂ (K n)] (J : (n : ℕ) → K n →ₗᵢ[ℂ] K (n + 1)),\n  (∀ (n : ℕ), finrank ℂ (K n) < finrank ℂ (K (n + 1))) →\n    ∃ e,\n      (∀ (n : ℕ) (x : K n), (e (n + 1)) ((J n) x) = (e n) x) ∧\n        ∀ (x : ↥H), ∃ u, (∀ (n : ℕ), u n ∈ LinearMap.range (e n).toLinearMap) ∧ Tendsto u atTop (𝓝 x)\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinGlobal": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinGlobal.olean",
+        "$REPO/operator-powers/JoinGlobal.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "ecc44aa9f7f91e913c2a3af3d8f776cb33e458540a3dcbd59d5b716100c53046",
+      "imports": [
+        "JoinLimit"
+      ],
+      "namespace": "JoinGlobal",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "ext_of_late",
+        "extend"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinGlobal.ext_of_late' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinGlobal.extend' depends on axioms: [propext, Classical.choice, Quot.sound]\nstructure JoinGlobal.Family (K : ℕ → Type) [(n : ℕ) → NormedAddCommGroup (K n)] [(n : ℕ) → InnerProductSpace ℂ (K n)]\n  (e : (n : ℕ) → K n →ₗᵢ[ℂ] ↥H) (R : (n : ℕ) → (K n →L[ℂ] K n) →ₗᵢ[ℂ] K (n + 1) →L[ℂ] K (n + 1)) : Type\nnumber of parameters: 5\nfields:\n  JoinGlobal.Family.ext : (n : ℕ) → (K n →L[ℂ] K n) →ₗᵢ[ℂ] Op\n  JoinGlobal.Family.mul : ∀ (n : ℕ) (U V : K n →L[ℂ] K n), (self.ext n) (U * V) = (self.ext n) U * (self.ext n) V\n  JoinGlobal.Family.act : ∀ (n : ℕ) (U : K n →L[ℂ] K n) (x : K n), ((self.ext n) U) ((e n) x) = (e n) (U x)\n  JoinGlobal.Family.step : ∀ (n : ℕ) (U : K n →L[ℂ] K n), (self.ext (n + 1)) ((R n) U) = (self.ext n) U\nconstructor:\n  JoinGlobal.Family.mk {K : ℕ → Type} [(n : ℕ) → NormedAddCommGroup (K n)] [(n : ℕ) → InnerProductSpace ℂ (K n)]\n    {e : (n : ℕ) → K n →ₗᵢ[ℂ] ↥H} {R : (n : ℕ) → (K n →L[ℂ] K n) →ₗᵢ[ℂ] K (n + 1) →L[ℂ] K (n + 1)}\n    (ext : (n : ℕ) → (K n →L[ℂ] K n) →ₗᵢ[ℂ] Op)\n    (mul : ∀ (n : ℕ) (U V : K n →L[ℂ] K n), (ext n) (U * V) = (ext n) U * (ext n) V)\n    (act : ∀ (n : ℕ) (U : K n →L[ℂ] K n) (x : K n), ((ext n) U) ((e n) x) = (e n) (U x))\n    (step : ∀ (n : ℕ) (U : K n →L[ℂ] K n), (ext (n + 1)) ((R n) U) = (ext n) U) : Family K e R\nextend : ∀ (K : ℕ → Type) [inst : (n : ℕ) → NormedAddCommGroup (K n)] [inst_1 : (n : ℕ) → InnerProductSpace ℂ (K n)]\n  (e : (n : ℕ) → K n →ₗᵢ[ℂ] ↥H) (R : (n : ℕ) → (K n →L[ℂ] K n) →ₗᵢ[ℂ] K (n + 1) →L[ℂ] K (n + 1))\n  (J : (n : ℕ) → K n →ₗᵢ[ℂ] K (n + 1)),\n  (∀ (n : ℕ) (x : K n), (e (n + 1)) ((J n) x) = (e n) x) →\n    (∀ (n : ℕ) (U : K n →L[ℂ] K n) (x : K n), ((R n) U) ((J n) x) = (J n) (U x)) →\n      (∀ (n : ℕ) (U V : K n →L[ℂ] K n), (R n) (U * V) = (R n) U * (R n) V) →\n        (∀ (x : ↥H), ∃ u, (∀ (n : ℕ), u n ∈ LinearMap.range (e n).toLinearMap) ∧ Tendsto u atTop (𝓝 x)) →\n          Nonempty (Family K e R)\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinRead": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinRead.olean",
+        "$REPO/operator-powers/JoinRead.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "4bb0361a901388d6d240b3ebcd5a3b44cb607b81d3adda0e3f30acc89572fb95",
+      "imports": [
+        "JoinLimit"
+      ],
+      "namespace": "JoinRead",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "fixed",
+        "bound",
+        "send_act",
+        "send_bound"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinRead.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinRead.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinRead.send_act' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinRead.send_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinNode": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinNode.olean",
+        "$REPO/operator-powers/JoinNode.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "7d5e6bb2d86f9336e916f1d18b9f1e185548d9fc9c3fec8e6f841f22c3469687",
+      "imports": [
+        "JoinSlotBack",
+        "JoinStable"
+      ],
+      "namespace": "JoinNode",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "replicate_mul",
+        "replicate_act"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinNode.replicate_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinNode.replicate_act' depends on axioms: [propext, Classical.choice, Quot.sound]\nstructure JoinNode.Node (ι : Type) [Fintype ι] : Type 1\nnumber of parameters: 2\nfields:\n  JoinNode.Node.K : Type\n  JoinNode.Node.normK : NormedAddCommGroup self.K\n  JoinNode.Node.innerK : InnerProductSpace ℂ self.K\n  JoinNode.Node.finK : FiniteDimensional ℂ self.K\n  JoinNode.Node.F : ι → Type\n  JoinNode.Node.normF : (i : ι) → NormedAddCommGroup (self.F i)\n  JoinNode.Node.spaceF : (i : ι) → NormedSpace ℂ (self.F i)\n  JoinNode.Node.finF : ∀ (i : ι), FiniteDimensional ℂ (self.F i)\n  JoinNode.Node.d : ℕ\n  JoinNode.Node.p : Layer self.F self.K self.d\nconstructor:\n  JoinNode.Node.mk {ι : Type} [Fintype ι] (K : Type) [normK : NormedAddCommGroup K] [innerK : InnerProductSpace ℂ K]\n    [finK : FiniteDimensional ℂ K] (F : ι → Type) [normF : (i : ι) → NormedAddCommGroup (F i)]\n    [spaceF : (i : ι) → NormedSpace ℂ (F i)] [finF : ∀ (i : ι), FiniteDimensional ℂ (F i)] (d : ℕ) (p : Layer F K d) :\n    Node ι\nstructure JoinNode.Pad (K H : Type) [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup H]\n  [InnerProductSpace ℂ H] : Type\nnumber of parameters: 6\nfields:\n  JoinNode.Pad.j : K →ₗᵢ[ℂ] H\n  JoinNode.Pad.out : H →L[ℂ] K\n  JoinNode.Pad.small : ∀ (y : H), ‖self.out y‖ ≤ ‖y‖\n  JoinNode.Pad.fixed : ∀ (x : K), self.out (self.j x) = x\n  JoinNode.Pad.lift : (K →L[ℂ] K) →ₗᵢ[ℂ] H →L[ℂ] H\n  JoinNode.Pad.mul : ∀ (A B : K →L[ℂ] K), self.lift (A * B) = self.lift A * self.lift B\n  JoinNode.Pad.act : ∀ (A : K →L[ℂ] K) (x : K), (self.lift A) (self.j x) = self.j (A x)\n  JoinNode.Pad.inner : ∀ (A : K →L[ℂ] K) (x y : H), ⟪(self.lift A) x, y⟫_ℂ = ⟪A (self.out x), self.out y⟫_ℂ\nconstructor:\n  JoinNode.Pad.mk {K H : Type} [NormedAddCommGroup K] [InnerProductSpace ℂ K] [NormedAddCommGroup H]\n    [InnerProductSpace ℂ H] (j : K →ₗᵢ[ℂ] H) (out : H →L[ℂ] K) (small : ∀ (y : H), ‖out y‖ ≤ ‖y‖)\n    (fixed : ∀ (x : K), out (j x) = x) (lift : (K →L[ℂ] K) →ₗᵢ[ℂ] H →L[ℂ] H)\n    (mul : ∀ (A B : K →L[ℂ] K), lift (A * B) = lift A * lift B)\n    (act : ∀ (A : K →L[ℂ] K) (x : K), (lift A) (j x) = j (A x))\n    (inner : ∀ (A : K →L[ℂ] K) (x y : H), ⟪(lift A) x, y⟫_ℂ = ⟪A (out x), out y⟫_ℂ) : Pad K H\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinPad": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinPad.olean",
+        "$REPO/operator-powers/JoinPad.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "5f18bc8cd13aa624a0017d51ce0978a70a61037221c75cadaa117d1031b4a80c",
+      "imports": [
+        "JoinGeometry",
+        "JoinNode"
+      ],
+      "namespace": "JoinPad",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "extend"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinPad.extend' depends on axioms: [propext, Classical.choice, Quot.sound]\n@extend : ∀ {ι : Type} [inst : Fintype ι] {L : Type} [inst_1 : SemilatticeSup L] (p : Node ι) (label : ι → L)\n  {β ε η : ℝ},\n  0 < η →\n    0 < β → 0 < ε → ∃ q, p.d ≤ q.d ∧ ∃ a, Preserves p q label a.j β ∧ Pairs p q label a.j ε ∧ ‖q.p.S - a.lift p.p.S‖ < η\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinLink": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinLink.olean",
+        "$REPO/operator-powers/JoinLink.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "7647ab6e1de41d09cb531ee5c6ddcfb7c8aa17e19382245bfd1e644947405e1c",
+      "imports": [
+        "JoinNode",
+        "JoinBudget",
+        "JoinObserve"
+      ],
+      "namespace": "JoinLink",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "iterate"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinLink.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]\nstructure JoinLink.State (ι : Type) [Fintype ι] (k : ℕ) : Type 1\nnumber of parameters: 3\nfields:\n  JoinLink.State.v : Node ι\n  JoinLink.State.r : ℝ\n  JoinLink.State.width : ℝ\n  JoinLink.State.hr : 0 < self.r\n  JoinLink.State.hw : 0 < self.width\n  JoinLink.State.upper : self.width ≤ tol k\n  JoinLink.State.spectral : ↑self.v.d * self.width ≤ tol k ^ self.v.d\nconstructor:\n  JoinLink.State.mk {ι : Type} [Fintype ι] {k : ℕ} (v : Node ι) (r width : ℝ) (hr : 0 < r) (hw : 0 < width)\n    (upper : width ≤ tol k) (spectral : ↑v.d * width ≤ tol k ^ v.d) : State ι k\nstructure JoinLink.Link {ι : Type} [Fintype ι] {L : Type} [SemilatticeSup L] (label : ι → L) (k : ℕ) (p : State ι k)\n  (q : State ι (k + 1)) : Type\nnumber of parameters: 8\nfields:\n  JoinLink.Link.j : p.v.K →ₗᵢ[ℂ] q.v.K\n  JoinLink.Link.R : (p.v.K →L[ℂ] p.v.K) →ₗᵢ[ℂ] q.v.K →L[ℂ] q.v.K\n  JoinLink.Link.l : q.v.K →L[ℂ] p.v.K\n  JoinLink.Link.t : q.v.K →L[ℂ] p.v.K\n  JoinLink.Link.rise : p.v.d < q.v.d\n  JoinLink.Link.inc : Module.finrank ℂ p.v.K < Module.finrank ℂ q.v.K\n  JoinLink.Link.comm : ∀ (U : p.v.K →L[ℂ] p.v.K) (x : p.v.K), (self.R U) (self.j x) = self.j (U x)\n  JoinLink.Link.mul : ∀ (U V : p.v.K →L[ℂ] p.v.K), self.R (U * V) = self.R U * self.R V\n  JoinLink.Link.err : ‖q.v.p.S - self.R p.v.p.S‖ ≤ p.width - q.width\n  JoinLink.Link.fixed : ∀ (x : p.v.K), self.l (self.j x) = x ∧ self.t (self.j x) = x\n  JoinLink.Link.energy : ∀ (x : q.v.K), ‖self.l x‖ ^ 2 + ‖self.t x‖ ^ 2 ≤ 2 * ‖x‖ ^ 2\n  JoinLink.Link.dec : q.r ≤ p.r\n  JoinLink.Link.geom : Preserves p.v q.v label self.j (β k)\n  JoinLink.Link.fit : Fit p.v q.v self.l self.t (p.r - q.r) q.width (tol (k + 1))\n  JoinLink.Link.probe : k % 2 = 0 → Detect p.v q.v label k q.r self.l self.t\n  JoinLink.Link.pair : k % 2 = 1 → Pairs p.v q.v label self.j (tol k)\nconstructor:\n  JoinLink.Link.mk {ι : Type} [Fintype ι] {L : Type} [SemilatticeSup L] {label : ι → L} {k : ℕ} {p : State ι k}\n    {q : State ι (k + 1)} (j : p.v.K →ₗᵢ[ℂ] q.v.K) (R : (p.v.K →L[ℂ] p.v.K) →ₗᵢ[ℂ] q.v.K →L[ℂ] q.v.K)\n    (l t : q.v.K →L[ℂ] p.v.K) (rise : p.v.d < q.v.d) (inc : Module.finrank ℂ p.v.K < Module.finrank ℂ q.v.K)\n    (comm : ∀ (U : p.v.K →L[ℂ] p.v.K) (x : p.v.K), (R U) (j x) = j (U x))\n    (mul : ∀ (U V : p.v.K →L[ℂ] p.v.K), R (U * V) = R U * R V) (err : ‖q.v.p.S - R p.v.p.S‖ ≤ p.width - q.width)\n    (fixed : ∀ (x : p.v.K), l (j x) = x ∧ t (j x) = x) (energy : ∀ (x : q.v.K), ‖l x‖ ^ 2 + ‖t x‖ ^ 2 ≤ 2 * ‖x‖ ^ 2)\n    (dec : q.r ≤ p.r) (geom : Preserves p.v q.v label j (β k)) (fit : Fit p.v q.v l t (p.r - q.r) q.width (tol (k + 1)))\n    (probe : k % 2 = 0 → Detect p.v q.v label k q.r l t) (pair : k % 2 = 1 → Pairs p.v q.v label j (tol k)) :\n    Link label k p q\nstructure JoinLink.Path {ι : Type} [Fintype ι] {L : Type} [SemilatticeSup L] (label : ι → L) : Type 1\nnumber of parameters: 5\nfields:\n  JoinLink.Path.s : (k : ℕ) → State ι k\n  JoinLink.Path.edge : (k : ℕ) → Link label k (self.s k) (self.s (k + 1))\n  JoinLink.Path.start : ‖(self.s 0).v.p.S‖ + (self.s 0).width < 1\nconstructor:\n  JoinLink.Path.mk {ι : Type} [Fintype ι] {L : Type} [SemilatticeSup L] {label : ι → L} (s : (k : ℕ) → State ι k)\n    (edge : (k : ℕ) → Link label k (s k) (s (k + 1))) (start : ‖(s 0).v.p.S‖ + (s 0).width < 1) : Path label\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinEven": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinEven.olean",
+        "$REPO/operator-powers/JoinEven.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "b9d3883b2ea2006837cc51fe80b2477a3158b34f144ab9be21aaa02a59538424",
+      "imports": [
+        "JoinPad",
+        "JoinLink"
+      ],
+      "namespace": "JoinEven",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "preserve",
+        "pair",
+        "choose"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinEven.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinEven.pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinEven.choose' depends on axioms: [propext, Classical.choice, Quot.sound]\nstructure JoinEven.ChoiceAt {ι : Type} [Fintype ι] {L : Type} [SemilatticeSup L] (label : ι → L) {n k : ℕ}\n  (p : State ι k) {W : (i : ι) → Slots (p.v.F i) n →L[ℂ] Slots (p.v.F i) n}\n  (h : p.v.p.Lifted W (p.width / 4) (p.r / 2 / 4)) (η : ℝ) : Type 1\nnumber of parameters: 11\nfields:\n  JoinEven.ChoiceAt.q : Node ι\n  JoinEven.ChoiceAt.a : Pad (Slots p.v.K n) self.q.K\n  JoinEven.ChoiceAt.r : ℝ\n  JoinEven.ChoiceAt.pos : 0 < self.r\n  JoinEven.ChoiceAt.dec : p.r / 2 ≤ p.r - self.r\n  JoinEven.ChoiceAt.size : p.v.d * (n + 1) ≤ self.q.d\n  JoinEven.ChoiceAt.close : ‖self.q.p.S - self.a.lift (p.v.p.assembled W)‖ < η\n  JoinEven.ChoiceAt.geom : Preserves p.v self.q label (self.a.j.comp (embed ⋯)) (β k)\n  JoinEven.ChoiceAt.probe : k % 2 = 0 →\n      Detect p.v self.q label k self.r ((left n).comp self.a.out) ((right n).comp self.a.out)\n  JoinEven.ChoiceAt.pairs : k % 2 = 1 → Pairs p.v self.q label (self.a.j.comp (embed ⋯)) (tol k)\nconstructor:\n  JoinEven.ChoiceAt.mk {ι : Type} [Fintype ι] {L : Type} [SemilatticeSup L] {label : ι → L} {n k : ℕ} {p : State ι k}\n    {W : (i : ι) → Slots (p.v.F i) n →L[ℂ] Slots (p.v.F i) n} {h : p.v.p.Lifted W (p.width / 4) (p.r / 2 / 4)} {η : ℝ}\n    (q : Node ι) (a : Pad (Slots p.v.K n) q.K) (r : ℝ) (pos : 0 < r) (dec : p.r / 2 ≤ p.r - r)\n    (size : p.v.d * (n + 1) ≤ q.d) (close : ‖q.p.S - a.lift (p.v.p.assembled W)‖ < η)\n    (geom : Preserves p.v q label (a.j.comp (embed ⋯)) (β k))\n    (probe : k % 2 = 0 → Detect p.v q label k r ((left n).comp a.out) ((right n).comp a.out))\n    (pairs : k % 2 = 1 → Pairs p.v q label (a.j.comp (embed ⋯)) (tol k)) : ChoiceAt label p h η\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinAdvance": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinAdvance.olean",
+        "$REPO/operator-powers/JoinAdvance.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "fd1f11cd146ac07b01b4f284c54a62976f3da4001c81946fcdbc5c1f1c082908",
+      "imports": [
+        "JoinEven",
+        "JoinInitial"
+      ],
+      "namespace": "JoinAdvance",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "advance",
+        "path"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinAdvance.advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinAdvance.path' depends on axioms: [propext, Classical.choice, Quot.sound]\n@path : ∀ {ι : Type} [inst : Fintype ι] [Nonempty ι] {L : Type} [inst_2 : SemilatticeSup L] [Finite L] (label : ι → L),\n  Nonempty (JoinLink.Path label)\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinSpatialAux": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinSpatialAux.olean",
+        "$REPO/operator-powers/JoinSpatialAux.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "4a000f209e7148d231f53eed8abbc99c1e553e52e3032daa9f1051ad3b1046ca",
+      "imports": [
+        "JoinNode",
+        "JoinBudget"
+      ],
+      "namespace": "JoinSpatial",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "image",
+        "bottom",
+        "inside",
+        "lower",
+        "direct",
+        "size",
+        "inc",
+        "increase",
+        "advance",
+        "columns"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinSpatial.image' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.inside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.direct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.size' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.inc' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.increase' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.advance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinSpatial": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinSpatial.olean",
+        "$REPO/operator-powers/JoinSpatial.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "abf47e9b657c1ed83a23470a867ce387ff0592b5db3cc28d32e0e930a919a00d",
+      "imports": [
+        "JoinSpatialAux",
+        "JoinRead"
+      ],
+      "namespace": "JoinSpatial",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "retract",
+        "realize"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinSpatial.retract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinSpatial.realize' depends on axioms: [propext, Classical.choice, Quot.sound]\n@realize : ∀ {L : Type} [inst : SemilatticeSup L] [inst_1 : OrderBot L] [inst_2 : Fintype L] [inst_3 : DecidableEq L]\n  (p : ℕ → Node (Idx L)) (j : (n : ℕ) → (p n).K →ₗᵢ[ℂ] (p (n + 1)).K) (e : (n : ℕ) → (p n).K →ₗᵢ[ℂ] ↥H),\n  (∀ (n : ℕ) (x : (p n).K), (e (n + 1)) ((j n) x) = (e n) x) →\n    (∀ (n : ℕ), (p n).d < (p (n + 1)).d) →\n      (∀ (n : ℕ), Preserves (p n) (p (n + 1)) Subtype.val (j n) (β n)) →\n        (∀ (m : ℕ), ∃ n ≥ m, Pairs (p n) (p (n + 1)) Subtype.val (j n) (tol n)) →\n          ∃ g,\n            (∀ (n : ℕ), g.K n = LinearMap.range (e n).toLinearMap) ∧\n              ∀ (n : ℕ) (i : Idx L), g.A n ↑i = Submodule.map (e n).toLinearMap (colour (p n).p i)\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinFrame": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinFrame.olean",
+        "$REPO/operator-powers/JoinFrame.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "776c490f0838d98a58ff5f8cccec0822e89c0e53cdbc75443d3bf17c81808d0c",
+      "imports": [
+        "JoinLink",
+        "JoinRead",
+        "JoinGlobal"
+      ],
+      "namespace": "JoinFrame",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "realize"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinFrame.realize' depends on axioms: [propext, Classical.choice, Quot.sound]\n@realize : ∀ {ι : Type} [inst : Fintype ι] {L : Type} [inst_1 : SemilatticeSup L] {label : ι → L}\n  (p : JoinLink.Path label) (e : (n : ℕ) → (p.s n).v.K →ₗᵢ[ℂ] ↥H)\n  (E : JoinGlobal.Family (fun n => (p.s n).v.K) e fun n => (p.edge n).R),\n  (∀ (n : ℕ) (x : (p.s n).v.K), (e (n + 1)) ((p.edge n).j x) = (e n) x) →\n    (∀ (x : ↥H), ∃ u, (∀ (n : ℕ), u n ∈ LinearMap.range (e n).toLinearMap) ∧ Tendsto u atTop (𝓝 x)) →\n      ∀ (s : Stages),\n        (∀ (n : ℕ), s.S n = (E.ext n) (p.s n).v.p.S) →\n          (∀ (n : ℕ), s.width n = (p.s n).width) →\n            ∀ [inst_2 : OrderBot L] (g : Colours L s),\n              (∀ (n : ℕ) (i : ι), g.A n (label i) = Submodule.map (e n).toLinearMap (colour (p.s n).v.p i)) →\n                ∃ f, (∀ (n : ℕ), f.K n = LinearMap.range (e n).toLinearMap) ∧ SplitNorm s f ∧ Checks g f\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinStages": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinStages.olean",
+        "$REPO/operator-powers/JoinStages.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "cb58536df3e00ddd4073c6fcfcbb355aaf6ab3a5251e5bc39bdeaa54bd4ac8f5",
+      "imports": [
+        "JoinLink",
+        "JoinEmbed",
+        "JoinGlobal"
+      ],
+      "namespace": "JoinStages",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "realize"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinStages.realize' depends on axioms: [propext, Classical.choice, Quot.sound]\n@realize : ∀ {ι : Type} [inst : Fintype ι] {L : Type} [inst_1 : SemilatticeSup L] {label : ι → L}\n  (p : JoinLink.Path label),\n  ∃ e E,\n    (∀ (n : ℕ) (x : (p.s n).v.K), (e (n + 1)) ((p.edge n).j x) = (e n) x) ∧\n      (∀ (x : ↥H), ∃ u, (∀ (n : ℕ), u n ∈ LinearMap.range (e n).toLinearMap) ∧ Tendsto u atTop (𝓝 x)) ∧\n        ∃ s, (∀ (n : ℕ), s.S n = (E.ext n) (p.s n).v.p.S) ∧ ∀ (n : ℕ), s.width n = (p.s n).width\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinRealize": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinRealize.olean",
+        "$REPO/operator-powers/JoinRealize.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "48be29298a029a59c01b26c9b6d87e7e4b12585e548ed9f21da0a948df5ce5ae",
+      "imports": [
+        "JoinStages",
+        "JoinSpatial",
+        "JoinFrame"
+      ],
+      "namespace": "JoinRealize",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "assemble"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinRealize.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]\n@assemble : ∀ {L : Type} [inst : SemilatticeSup L] [inst_1 : OrderBot L] [inst_2 : Fintype L] [inst_3 : DecidableEq L]\n  (p : JoinLink.Path Subtype.val), Nonempty (LocalData L)\n",
+      "stderr": "",
+      "unconditionalRealization": false
+    },
+    "JoinTheorem": {
+      "command": [
+        "$LEAN_HOME/bin/lean.exe",
+        "-DwarningAsError=true",
+        "--root=$REPO/operator-powers",
+        "-o",
+        "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinTheorem.olean",
+        "$REPO/operator-powers/JoinTheorem.lean"
+      ],
+      "workingDirectory": "pinned Mathlib checkout",
+      "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+      "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+      "sourceSHA256": "a1a14055508fcd0fffdc03d7d592ccf8c9b5d2a2bee32f7239219e84e287d7d8",
+      "imports": [
+        "JoinAdvance",
+        "JoinRealize"
+      ],
+      "namespace": "JoinTheorem",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "data",
+        "diamond",
+        "finite_lattice",
+        "explicit",
+        "five",
+        "necessary",
+        "exact_scope"
+      ],
+      "allowedAxioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "stdout": "'JoinTheorem.data' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinTheorem.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinTheorem.finite_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinTheorem.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinTheorem.five' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinTheorem.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinTheorem.exact_scope' depends on axioms: [propext, Classical.choice, Quot.sound]\ndiamond : Goal Diamond\nfinite_lattice : ∀ (L : Type) [inst : Lattice L] [Finite L] [Nontrivial L], Goal L\nexplicit : ∀ (L : Type) [inst : Lattice L] [Finite L] [Nontrivial L],\n  ∃ T,\n    ‖T‖ < 1 ∧\n      spectralRadius ℂ T = 0 ∧\n        ∃ e, ∀ (a b : L), a < b → ¬FiniteDimensional ℂ (↥↑(e b) ⧸ Submodule.comap (↑(e b)).subtype ↑(e a))\nfive : ∃ T M,\n  ‖T‖ < 1 ∧\n    spectralRadius ℂ T = 0 ∧\n      (∀ (N : Space), N ∈ Lat T ↔ N = ⊥ ∨ N = M Diamond.a ∨ N = M Diamond.b ∨ N = M Diamond.c ∨ N = ⊤) ∧\n        ∀ (i j : Diamond),\n          i.Middle → j.Middle → i ≠ j → ¬M i ≤ M j ∧ M i ⊓ M j = ⊥ ∧ Submodule.topologicalClosure (M i ⊔ M j) = ⊤\nexact_scope : ∀ (L : Type) [inst : Lattice L] [Finite L], Goal L ↔ Nontrivial L\ndef JoinLimit.Goal : (L : Type) → [PartialOrder L] → Prop :=\nfun L [PartialOrder L] =>\n  ∃ T, ‖T‖ < 1 ∧ spectralRadius ℂ T = 0 ∧ ∃ e, ∀ (a b : L), a < b → ¬FiniteDimensional ℂ (Gap ↑(e a) ↑(e b))\ndef JoinLimit.Lat : Op → Set Space :=\nfun T => {N | IsClosed ↑N ∧ Invariant T N}\ndef JoinLimit.Invariant : {E : Type} →\n  [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℂ E] → (E →L[ℂ] E) → Submodule ℂ E → Prop :=\nfun {E} [NormedAddCommGroup E] [NormedSpace ℂ E] T N => ∀ x ∈ N, T x ∈ N\n@[reducible] def JoinLimit.Gap : Space → Space → Type :=\nfun A B => ↥B ⧸ Submodule.comap (Submodule.subtype B) A\n",
+      "stderr": "",
+      "unconditionalRealization": true
+    }
+  },
+  "unconditionalRealization": true,
+  "targets": [
+    "JoinTheorem.diamond",
+    "JoinTheorem.five",
+    "JoinTheorem.finite_lattice",
+    "JoinTheorem.explicit",
+    "JoinTheorem.exact_scope"
+  ],
+  "scope": "End-to-end realization of the diamond and every nontrivial finite lattice as the full closed invariant-subspace lattice of one quasinilpotent strict contraction on complex l2, with infinite-dimensional strict quotients."
+}

@@ -1,6 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.l2Space
 import Mathlib.Analysis.Normed.Algebra.Spectrum
 import Mathlib.Analysis.Normed.Operator.Compact
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.FieldSimp
@@ -18,6 +19,18 @@ local instance : Nontrivial H := by
   refine ⟨x, 0, fun h => ?_⟩
   have a := congrArg (fun v : H => v 0) h
   simp [x] at a
+
+/-- The space used in the example meets the hypotheses on p. 327. -/
+theorem hilbert_setting :
+    CompleteSpace H ∧ TopologicalSpace.SeparableSpace H ∧ ¬ FiniteDimensional ℂ H := by
+  let b : HilbertBasis ℕ ℂ H := default
+  refine ⟨inferInstance, TopologicalSpace.isSeparable_univ_iff.mp ?_, ?_⟩
+  · have h := ((Set.countable_range b).isSeparable.span (R := ℂ)).closure
+    change TopologicalSpace.IsSeparable
+      ((Submodule.span ℂ (Set.range b)).topologicalClosure : Set H) at h
+    simpa only [b.dense_span, Submodule.top_coe] using h
+  · intro hfin
+    exact Infinite.not_finite (α := ℕ) b.orthonormal.linearIndependent.finite
 
 private theorem hs (x : H) : HasSum (fun i => ‖x i‖ ^ 2) (‖x‖ ^ 2) := by
   simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using
@@ -113,6 +126,7 @@ def W : Op := linW.mkContinuous 1 (fun x =>
     (fun i => by rw [one_mul]; exact seq_le x i))
 
 theorem W_zero (x : H) : W x 0 = 0 := rfl
+theorem W_succ (x : H) (i : ℕ) : W x (i+1) = ((1 / (i+1:ℝ) : ℝ) : ℂ) * x i := rfl
 theorem W_norm (x : H) (i : ℕ) : ‖W x (i+1)‖ = 1 / (i+1:ℝ) * ‖x i‖ := seq_norm x i
 
 def wt (m : ℕ) : ℝ := 1 / (m+1:ℝ)
@@ -201,6 +215,85 @@ private def pack (m : ℕ) : (Fin (m+1) → ℂ) →ₗ[ℂ] H where
 
 private theorem pack_apply {m : ℕ} (z : Fin (m+1) → ℂ) (i : ℕ) :
     pack m z i = if h : i < m+1 then z ⟨i,h⟩ else 0 := rfl
+
+/-- Keep the first `m` weights. The output is supported on coordinates `0,...,m`. -/
+def truncation (m : ℕ) : Op :=
+  let L : H →ₗ[ℂ] H := {
+    toFun := fun x => front m (W x)
+    map_add' := by
+      intro x y
+      apply lp.ext
+      funext i
+      simp only [map_add, front, part_apply, lp.coeFn_add, Pi.add_apply]
+      split <;> simp
+    map_smul' := by
+      intro c x
+      apply lp.ext
+      funext i
+      simp only [map_smul, front, part_apply, lp.coeFn_smul, Pi.smul_apply, RingHom.id_apply]
+      split <;> simp }
+  L.mkContinuous ‖W‖ (fun x => (part_le _ (W x)).trans (W.le_opNorm x))
+
+theorem truncation_apply (m : ℕ) (x : H) (i : ℕ) :
+    truncation m x i = if i ≤ m then W x i else 0 := rfl
+
+theorem truncation_compact (m : ℕ) : IsCompactOperator (truncation m) := by
+  apply (isCompactOperator_iff_image_closedBall_subset_compact
+    (truncation m).toLinearMap zero_lt_one).mpr
+  refine ⟨_, (isCompact_closedBall (0 : Fin (m+1) → ℂ) ‖W‖).image
+    (pack m).continuous_of_finiteDimensional, ?_⟩
+  rintro _ ⟨x, hx, rfl⟩
+  refine ⟨fun i => W x i.val, ?_, ?_⟩
+  · rw [Metric.mem_closedBall, dist_zero_right] at hx ⊢
+    exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun i =>
+      (lp.norm_apply_le_norm (by norm_num : (2 : ENNReal) ≠ 0) (W x) i.val).trans
+        ((W.le_opNorm x).trans (mul_le_of_le_one_right (norm_nonneg _) hx))
+  · apply lp.ext
+    funext i
+    change pack m (fun j => W x j.val) i = truncation m x i
+    by_cases hi : i ≤ m
+    · simp [pack_apply, truncation_apply, hi, Nat.lt_succ_of_le hi]
+    · simp [pack_apply, truncation_apply, hi, Nat.not_lt.mpr (Nat.lt_of_not_ge hi)]
+
+theorem truncation_error (m : ℕ) : ‖W - truncation m‖ ≤ wt m := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (wt_pos m).le
+  intro x
+  apply upper (wt_pos m).le
+  · simp [truncation_apply]
+  intro i
+  simp only [ContinuousLinearMap.sub_apply, lp.coeFn_sub, Pi.sub_apply, truncation_apply]
+  split
+  · simpa using mul_nonneg (wt_pos m).le (norm_nonneg (x i))
+  · rw [sub_zero, W_norm]
+    exact mul_le_mul_of_nonneg_right (wt_anti (by omega : m ≤ i)) (norm_nonneg _)
+
+theorem truncation_tendsto : Tendsto truncation atTop (𝓝 W) := by
+  refine Metric.tendsto_nhds.mpr fun ε hε => ?_
+  have ht : Tendsto wt atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+  filter_upwards [ht.eventually (gt_mem_nhds hε)] with m hm
+  rw [dist_comm, dist_eq_norm]
+  exact lt_of_le_of_lt (truncation_error m) hm
+
+theorem compact_W : IsCompactOperator W :=
+  isCompactOperator_of_tendsto truncation_tendsto (Eventually.of_forall truncation_compact)
+
+theorem truncation_pow (m : ℕ) : truncation m ^ (m+1) = 0 := by
+  have vanish (k : ℕ) (x : H) (i : ℕ) (hi : i < k) :
+      (truncation m ^ k) x i = 0 := by
+    induction k generalizing i with
+    | zero => omega
+    | succ k ih =>
+      rw [pow_succ', ContinuousLinearMap.mul_apply, truncation_apply]
+      split
+      · cases i with
+        | zero => exact W_zero _
+        | succ i => rw [W_succ, ih i (by omega), mul_zero]
+      · rfl
+  ext x i
+  by_cases hi : i ≤ m
+  · exact vanish (m+1) x i (by omega)
+  rw [pow_succ', ContinuousLinearMap.mul_apply, truncation_apply, if_neg hi]
+  rfl
 
 private def conditions (N : Op) (m : ℕ) : (Fin (m+1) → ℂ) →ₗ[ℂ] (Fin m → ℂ) where
   toFun z k := (N ^ (k:ℕ)) (pack m z) m
@@ -318,6 +411,21 @@ theorem explicit_lower (N : Op) (m : ℕ) (hn : N^m = 0) :
   rw [mul_assoc, mul_comm 4, ← div_div]
   linarith
 
+theorem not_nilpotent_W : ¬ IsNilpotent W := by
+  rintro ⟨m, hm⟩
+  have h := explicit_lower W m hm
+  rw [sub_self, norm_zero] at h
+  exact (not_lt_of_ge h) (by positivity)
+
+theorem spectrum_W : spectrum ℂ W = {0} := by
+  have hz (z : ℂ) (h : z ∈ spectrum ℂ W) : z = 0 := by
+    have hle : (‖z‖₊ : ENNReal) ≤ spectralRadius ℂ W := by
+      unfold spectralRadius
+      exact le_iSup₂ (α := ENNReal) z h
+    simpa [quasi] using hle
+  obtain ⟨z, h⟩ := spectrum.nonempty W
+  exact Set.Subset.antisymm (fun w hw => hz w hw) (Set.singleton_subset_iff.mpr (hz z h ▸ h))
+
 private theorem poly_bound (m : ℕ) (hm : 0 < m) :
     4 * (m+1:ℝ) * (m+2:ℝ) ≤ 24^m := by
   induction m with
@@ -358,13 +466,133 @@ theorem apostol_salinas :
   exact lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num : (0:ℝ) < 1/24))
     (liminf_bound N m hm hn)
 
+/-- Distance in the full operator algebra; no attainment assumption. -/
+def d (m : ℕ) : ℝ := Metric.infDist W {N : Op | N ^ m = 0}
+
+theorem distance_bounds (m : ℕ) (hm : 0 < m) :
+    1 / (4 * (m+1:ℝ) * (m+2:ℝ)) ≤ d m ∧ d m ≤ 1 / (m : ℝ) := by
+  constructor
+  · refine (Metric.le_infDist (s := {N : Op | N ^ m = 0})
+      ⟨0, zero_pow hm.ne'⟩).mpr ?_
+    intro N hn
+    rw [dist_eq_norm, norm_sub_rev]
+    exact explicit_lower N m hn
+  · cases m with
+    | zero => omega
+    | succ m =>
+      refine (Metric.infDist_le_dist_of_mem (y := truncation m)
+        (s := {N : Op | N ^ (m+1) = 0}) (truncation_pow m)).trans ?_
+      rw [dist_eq_norm, Nat.cast_succ]
+      exact truncation_error m
+
+/-- The optimal error has root limit one. Index zero has no effect at `atTop`. -/
+theorem distance_root_limit :
+    Tendsto (fun m : ℕ => d m ^ ((m : ℝ)⁻¹)) atTop (𝓝 1) := by
+  refine tendsto_order.mpr ⟨fun r hr => ?_, fun r hr => ?_⟩
+  · by_cases h : r < 0
+    · exact Eventually.of_forall fun m => h.trans_le
+        (Real.rpow_nonneg (Metric.infDist_nonneg (x := W) (s := {N : Op | N ^ m = 0})) _)
+    have h0 := le_of_not_gt h
+    have ht := tendsto_pow_const_mul_const_pow_of_lt_one 2 h0 hr
+    filter_upwards [eventually_gt_atTop (0 : ℕ),
+      ht.eventually (gt_mem_nhds (show (0 : ℝ) < 1/24 by norm_num))] with m hm hm'
+    change (m:ℝ)^2 * r^m < 1/24 at hm'
+    have hp : (1:ℝ) ≤ m := by exact_mod_cast hm
+    have hc : 4 * (m+1:ℝ) * (m+2:ℝ) ≤ 24 * (m:ℝ)^2 := by
+      nlinarith [sq_nonneg ((m:ℝ)-1)]
+    have hlt : r^m < d m := by
+      apply lt_of_lt_of_le _ (distance_bounds m hm).1
+      rw [lt_div_iff₀ (by positivity)]
+      exact (mul_le_mul_of_nonneg_left hc (pow_nonneg h0 m)).trans_lt (by linarith)
+    calc
+      r = (r ^ m) ^ ((m : ℝ)⁻¹) := (Real.pow_rpow_inv_natCast h0 hm.ne').symm
+      _ < _ := Real.rpow_lt_rpow (pow_nonneg h0 _) hlt (by positivity)
+  · filter_upwards [eventually_gt_atTop (0 : ℕ)] with m hm
+    have hp : (1:ℝ) ≤ m := by exact_mod_cast hm
+    have hu : d m ≤ 1 := (distance_bounds m hm).2.trans (one_div_le_one_div_of_le
+      (by norm_num : (0:ℝ) < 1) hp |>.trans (by norm_num))
+    exact (Real.rpow_le_one Metric.infDist_nonneg hu (by positivity)).trans_lt hr
+
+theorem growing_orders (N : ℕ → Op) (m : ℕ → ℕ) (ht : Tendsto m atTop atTop)
+    (hn : ∀ j, N j ^ m j = 0) :
+    1 ≤ liminf (fun j => ENNReal.ofReal (‖W-N j‖ ^ ((m j:ℝ)⁻¹))) atTop := by
+  have h := (ENNReal.tendsto_ofReal (distance_root_limit.comp ht)).liminf_eq
+  rw [ENNReal.ofReal_one] at h
+  refine h.ge.trans (liminf_le_liminf (Eventually.of_forall fun j => ?_))
+  have hle : d (m j) ≤ dist W (N j) :=
+    Metric.infDist_le_dist_of_mem (s := {T : Op | T ^ m j = 0}) (hn j)
+  rw [dist_eq_norm] at hle
+  exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow Metric.infDist_nonneg hle (by positivity))
+
+/-- Even when the *least* positive exponent is used, no such sequence exists.
+    `nilpotencyClass` is Mathlib's minimum, positive here because the space is nonzero. -/
+theorem original_order_bound (Q : ℕ → Op) (hq : ∀ j, IsNilpotent (Q j)) :
+    ENNReal.ofReal (1/24) ≤
+      liminf (fun j => ENNReal.ofReal (‖W-Q j‖ ^ ((nilpotencyClass (Q j) : ℝ)⁻¹))) atTop :=
+  liminf_bound Q (fun j => nilpotencyClass (Q j))
+    (fun j => pos_nilpotencyClass_iff.mpr (hq j)) (fun j => pow_nilpotencyClass (hq j))
+
+/-- Literal negation of the converse in Problem 1 (p. 334), on complex ℓ². -/
+theorem problem_one :
+    ¬ (∀ A : Op, spectrum ℂ A = {0} →
+      ∃ Q : ℕ → Op, (∀ j, IsNilpotent (Q j)) ∧
+        liminf (fun j => ENNReal.ofReal (‖A-Q j‖ ^ ((nilpotencyClass (Q j) : ℝ)⁻¹)))
+          atTop = 0) := by
+  intro h
+  obtain ⟨Q, hq, he⟩ := h W spectrum_W
+  have hl := original_order_bound Q hq
+  rw [he] at hl
+  exact (not_lt_of_ge hl) (ENNReal.ofReal_pos.mpr (by norm_num))
+
+/-- One witness throughout, with both ordinary norm approximation and the
+    obstruction at the original nilpotency order. No free hypotheses. -/
+theorem main_result :
+    (CompleteSpace H ∧ TopologicalSpace.SeparableSpace H ∧ ¬ FiniteDimensional ℂ H) ∧
+    (∀ x : H, W x 0 = 0 ∧ ∀ i : ℕ, W x (i+1) = ((1 / (i+1:ℝ) : ℝ) : ℂ) * x i) ∧
+    IsCompactOperator W ∧ spectrum ℂ W = {0} ∧ ¬ IsNilpotent W ∧
+    (∃ T : ℕ → Op, (∀ k, T k ^ (k+1) = 0) ∧ Tendsto T atTop (𝓝 W)) ∧
+    (∀ m : ℕ, 0 < m → 1 / (4 * (m+1:ℝ) * (m+2:ℝ)) ≤ d m ∧ d m ≤ 1 / (m : ℝ)) ∧
+    Tendsto (fun m : ℕ => d m ^ ((m : ℝ)⁻¹)) atTop (𝓝 1) ∧
+    (∀ Q : ℕ → Op, (∀ j, IsNilpotent (Q j)) →
+      ENNReal.ofReal (1/24) ≤
+        liminf (fun j => ENNReal.ofReal (‖W-Q j‖ ^ ((nilpotencyClass (Q j) : ℝ)⁻¹))) atTop) :=
+  ⟨hilbert_setting, fun x => ⟨W_zero x, W_succ x⟩, compact_W, spectrum_W,
+   not_nilpotent_W, ⟨truncation, truncation_pow, truncation_tendsto⟩,
+   distance_bounds, distance_root_limit, original_order_bound⟩
+
+#check main_result
+#check problem_one
+#print axioms hilbert_setting
+#print axioms W_zero
+#print axioms W_succ
+#print axioms W_norm
+#print axioms wt_pos
+#print axioms wt_anti
+#print axioms front_est
+#print axioms back_est
+#print axioms truncation_apply
+#print axioms truncation_compact
+#print axioms truncation_error
+#print axioms truncation_tendsto
+#print axioms truncation_pow
+#print axioms compact_W
+#print axioms not_nilpotent_W
+#print axioms spectrum_W
 #print axioms cone_step
 #print axioms find_vector
 #print axioms gap_bound
+#print axioms zeros
+#print axioms tail_power
 #print axioms quasi
 #print axioms explicit_lower
 #print axioms root_bound
 #print axioms liminf_bound
 #print axioms apostol_salinas
+#print axioms distance_bounds
+#print axioms distance_root_limit
+#print axioms growing_orders
+#print axioms original_order_bound
+#print axioms problem_one
+#print axioms main_result
 
 end NilpotentRates

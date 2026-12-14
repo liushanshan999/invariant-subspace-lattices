@@ -1,0 +1,40 @@
+{
+  "command": [
+    "$LEAN_HOME/bin/lean.exe",
+    "-DwarningAsError=true",
+    "--root=$REPO/operator-powers",
+    "-o",
+    "$MATHLIB/.lake/join-audit-ng2hh9pc/JoinInterpolation.olean",
+    "$REPO/operator-powers/JoinInterpolation.lean"
+  ],
+  "workingDirectory": "pinned Mathlib checkout",
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "sourceSHA256": "c0f4df2493daa3597e19256bd5eb5aa3af8bce83b49c967166bf63f408778cd6",
+  "imports": [],
+  "namespace": "JoinInterpolation",
+  "exitCode": 0,
+  "checkedDeclarations": [
+    "degree_bound",
+    "cardinal",
+    "slot_bounds",
+    "basis_sum",
+    "interpolate",
+    "weight_bound",
+    "remove_pole",
+    "lift_eq",
+    "ideal_slot",
+    "zero_slot",
+    "eight",
+    "lift_error"
+  ],
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "stdout": "'JoinInterpolation.degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.cardinal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.slot_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.basis_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.remove_pole' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.lift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.ideal_slot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.zero_slot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JoinInterpolation.lift_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "unconditionalRealization": false,
+  "scope": "Scalar weights, the eight endpoints, ideal slots, and the operator lifting estimate for one exponent."
+}

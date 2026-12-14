@@ -1,6 +1,33 @@
 # What has been checked
 
-The twelve Lean files have **73 declarations listed in axiom reports**: seven estimates and implications in v0.6.0, two metric lemmas in v0.5.0, eight declarations for the reciprocal-weight shift in v0.4.0 and 56 local lemmas from v0.3.0. These counts refer to the selected declarations, not to independent results. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The geometry, choice of parameters, convergence, separation of arbitrary vectors and resulting classifications for those constructions remain mathematical arguments in the manuscripts.
+## Finite lattices and the reciprocal-weight shift
+
+Use Git, Python 3.10 or later, and Lean **4.22.0** with `lake` on `PATH`. Prepare a separate, clean [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca). If you do not already have one, run the following **outside** this repository:
+
+```sh
+git clone https://github.com/leanprover-community/mathlib4.git mathlib
+cd mathlib
+git checkout --detach 79e94a093aff4a60fb1b1f92d9681e407124c2ca
+lake exe cache get
+lake env lean --version
+```
+
+From this repository's root, replace `/path/to/mathlib` with that checkout. The two checks are independent. Each writes its reports beside the sources.
+
+```sh
+python -B -X utf8 operator-powers/verify_join_limit.py --cycle /path/to/mathlib
+python -B -X utf8 operator-powers/verify_nilpotent_rates.py /path/to/mathlib
+```
+
+The [finite-lattice runner](operator-powers/verify_join_limit.py) checks the Mathlib revision and cleanliness, creates a fresh directory for project objects, compiles in dependency order with warnings as errors and checks the axiom reports against the source declarations. Without `--cycle` it checks only a **conditional reduction**; `--interpolation` checks only the interpolation module. Neither suffices for the existence theorem.
+
+The [complete record](operator-powers/join-cycle-lean.json) contains **50 modules and 285 public theorem declarations**. The local import closure of [JoinTheorem](operator-powers/JoinTheorem.lean), including itself, contains 49 modules. [JoinDiamondStep](operator-powers/JoinDiamondStep.lean) is a separate finite example. The declaration count includes supporting lemmas. In `modules.JoinTheorem.stdout` inspect the axiom reports, the actual types and the expanded definitions. The field `unconditionalRealization` is a label, not a proof.
+
+- `explicit` has only the finite nontrivial lattice assumptions. It quantifies over an operator on complex ℓ² and uses an order isomorphism onto the subtype of **all** closed invariant submodules. Strict intervals use actual quotients.
+- [JoinAdvance.path](operator-powers/JoinAdvance.lean) supplies the infinite recursion; [JoinRealize.assemble](operator-powers/JoinRealize.lean) constructs the geometry, operators and tests on ℓ². `data` feeds these to [JoinLimit.local_reduction](operator-powers/JoinLimit.lean). No sequence of layers or exclusion criterion is assumed in the final theorem.
+- `five` enumerates the diamond and `exact_scope` handles the one-element exception. See the [paper](output/pdf/finite-lattice-realization.pdf) and [statement audit](operator-powers/join-limit-audit.md).
+
+Both current runs report exit code zero and only subsets of `propext`, `Classical.choice`, `Quot.sound`. The deposited records replace machine-specific path prefixes with `$REPO`, `$MATHLIB` and `$LEAN_HOME`; source SHA-256 values, Lean output and exit codes are preserved. Hash the LF source bytes, not the objects. Fresh directory names and path separators may differ on reruns. These checks concern the statements in Lean, not priority, the prose, or the separate countable and orbit constructions.
 
 ## v0.6.0 · Matrix size and compact perturbations
 
@@ -30,7 +57,7 @@ lake env lean /absolute/path/to/operator-powers/OlsenPairs.lean
 
 The [manuscript](operator-powers/olsen-pairs.md) supplies the graph operator, quotient computations, passage to a linear section and non-liftability input. These arguments, the common similarity, finite blocks and approximation-property claims are outside the formalization.
 
-## v0.4.0 · Reciprocal-weight shift (Lean with Mathlib)
+## Reciprocal-weight shift (extended since v0.4.0)
 
 [NilpotentRates.lean](operator-powers/NilpotentRates.lean) defines a bounded operator on complex Hilbert space with weights $1/(i+1)$, indexed from $i=0$. The theorem `quasi` gives spectral radius zero. For $N^m=0$ and $m>0$, `explicit_lower` gives $\|W-N\|\ge 1/[4(m+1)(m+2)]$, and `root_bound` gives $\|W-N\|^{1/m}\ge1/24$. The statement `liminf_bound` applies to any sequence of positive orders, without a growth assumption. `apostol_salinas` packages the counterexample as an existence statement.
 
@@ -40,9 +67,9 @@ Use Lean **4.22.0** and a built [Mathlib checkout at 79e94a0](https://github.com
 lake env lean /absolute/path/to/operator-powers/NilpotentRates.lean
 ```
 
-The [recorded run](operator-powers/nilpotent-rates-lean.json) used the built dependency paths directly, exited with code 0 and reported only `propext`, `Classical.choice` and `Quot.sound` for the eight listed declarations. Check the source SHA-256 and the eight `#print axioms` lines against the record.
+The [current record](operator-powers/nilpotent-rates-lean.json) covers **32 public declarations**, up from eight in the historical v0.4.0 tag. The [runner](operator-powers/verify_nilpotent_rates.py) also checks the source and the axiom reports. The [paper](output/pdf/nilpotent-shift.pdf) and [source](operator-powers/nilpotent-shift.tex) cover compactness, spectrum, non-nilpotence and two-sided estimates for this shift. `distance_root_limit` gives limit one for the roots of the distances, `growing_orders` gives a liminf of at least one for orders tending to infinity, and `problem_one` negates the original assertion using least orders.
 
-The compactness argument, stronger constants, prescribed decay, universal envelope criterion, tree model and sharp exponents in the [rates manuscript](operator-powers/nilpotent-rates.md) are not formalized. No part of the [C*-algebra approximation and lifting manuscript](operator-powers/quasinilpotent-lifts.md) is certified by this file.
+General weights, prescribed decay, the universal envelope criterion, tree model and sharp exponents in the [rates manuscript](operator-powers/nilpotent-rates.md) remain outside this formalization. No part of the [C*-algebra approximation and lifting manuscript](operator-powers/quasinilpotent-lifts.md) is certified by this file.
 
 ## Earlier Lean files (standard library)
 

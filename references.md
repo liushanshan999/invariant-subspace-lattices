@@ -1,6 +1,14 @@
 # Sources and priority scope
 
-This repository contains research drafts. Public availability here does not establish priority, novelty, or correctness. The manuscripts were developed with substantial AI assistance and have not undergone external peer review.
+The manuscripts were developed with substantial AI assistance and have not undergone external peer review. See the [verification guide](VERIFICATION.md) for the scope of the Lean proofs. Public availability and formal verification do not establish priority.
+
+## The finite-lattice theorem
+
+[Tomar, Question 8.4](https://aixiv.online/pdf/2612.04107#page=17) asks about the diamond and then all finite lattices. The definition on page 1 uses every closed invariant subspace of a single operator. [aiXiv 2612.04107](https://aixiv.online/abs/2612.04107), [Zenodo](https://doi.org/10.5281/zenodo.25136334) and [Hexagon 2612.01490v1](https://hexagonmath.org/2612.01490v1) are records of the same work. The [theorem proved here](operator-powers/JoinTheorem.lean) addresses that definition on complex ℓ² and spells out the one-element exception. A common invariant lattice of a family, or an embedding as a sublattice, would not suffice.
+
+The finite chain extension and endpoint averaging draw on [Claude (Anthropic), *A counterexample to the invariant subspace problem on ℓ²*](https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex). The present proof develops simultaneous interpolation for multiple colours, adds the required joins, and retains the separation tests through the limit. The Lean construction does not import the earlier project's main theorem.
+
+[Bračič, version 2, p. 26](https://arxiv.org/pdf/2402.08279v2#page=26) describes the state of the reflexive double-triangle question at the time of that survey. This does not establish its present status. [Froelich's distributive construction](https://jot.theta.ro/jot/archive/1992-028-001/1992-028-001-008.pdf) concerns operator algebras. The full texts of [Zhao (1998)](https://api.zbmath.org/v1/document/1598739) and [Yadav (1977)](https://api.zbmath.org/v1/document/3738339) have not been checked. Earlier and concurrent results cannot be excluded. See the [literature notes](operator-powers/gap-literature.md).
 
 ## Compact perturbations and matrix size · v0.6.0
 
@@ -33,7 +41,7 @@ The [rates manuscript](operator-powers/nilpotent-rates.md) studies approximation
 ## Primary problem and construction
 
 - Tejasvi Singh Tomar, [*Finite attainable lattices after a counterexample to the invariant subspace problem*, version 1](https://hexagonmath.org/2612.01490v1), 13 December 2026, especially Questions 8.4–8.7.
-- Anthropic, [`formal-math`, commit 6bb031d](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces), finite-dimensional nilpotent extension construction, 3 December 2026 (UTC+8). The manuscripts cite this as an input, not as our result.
+- Anthropic, [`formal-math`, commit 6bb031d](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces), finite-dimensional nilpotent extension construction, 3 December 2026 (UTC+8).
 - Komorebi P., [Lean formalization for invariant-subspace counterexamples](https://github.com/KomorebiP/Komorebi-Invariant-Subspaces), repository created 8 December 2026.
 - [Transitive operators on classical Banach spaces](https://github.com/CoolRmal/transitive-operators), public Lean project created 5 December 2026. Its sequence-space work is prior context for the boundary notes here; no priority claim is made for the three-slot sequence experiment.
 
