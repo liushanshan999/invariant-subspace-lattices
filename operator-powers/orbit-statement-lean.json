@@ -1,0 +1,36 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-X",
+    "utf8",
+    "operator-powers/verify_orbit_statement.py",
+    "<built-mathlib-checkout>"
+  ],
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "baseReportSHA256": "0bb454960088b86ba364d548c900ae56f717d4a156fc653cbcb8b527d685e335",
+  "verifiedBaseObjects": 341,
+  "module": "OrbitStatementCheck",
+  "sourceSHA256": "7bf5e986f8d65f7895f48fdb872dd8272fb31e187c02aaa19f8e28d3e83075c3",
+  "objectSHA256": "20ab095a63c99660cf6e2e39dd80b12515d160bb9026c1ed87945c4430d7d730",
+  "imports": [
+    "OrbitTheorem"
+  ],
+  "dependencyObjects": {
+    "OrbitTheorem": "2a2f05ce5c9e8fb931b2c10be2e06ea25f1cd844385d7823e96a6f393ca7ec4d"
+  },
+  "exitCode": 0,
+  "stdout": "'OrbitStatementCheck.all_sets' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "axioms": {
+    "OrbitStatementCheck.all_sets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "checkedDeclarations": [
+    "OrbitStatementCheck.all_sets"
+  ]
+}

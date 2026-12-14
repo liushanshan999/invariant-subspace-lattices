@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=27mm,top=25mm,bottom=27mm]{geometry}
+\usepackage{enumitem,xcolor}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\usepackage[colorlinks=true,citecolor=teal!65!black,linkcolor=teal!65!black,urlcolor=teal!65!black]{hyperref}
+\hypersetup{pdftitle={Orbit closures and closed invariant sets on sequence spaces}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathfrak I}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Id}{\operatorname{Id}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small Orbit closures and closed invariant sets}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Orbit closures and closed invariant sets\\[3pt]
+for one matrix on sequence spaces\par}
+\vspace{7pt}
+{\small Research manuscript \quad$\cdot$\quad 15 December 2026}
+\end{center}
+
+\begin{abstract}
+Let \(P\) be a countable join-semilattice with a least element and at least
+two elements. For every \(\varepsilon>0\), we construct one complex matrix
+whose absolute row sums and column sums are uniformly bounded by a number
+less than \(1+\varepsilon\). The matrix defines an operator on every complex
+\(\ell^p\), \(1\le p<\infty\), and on \(c_0\). On each of these spaces, and
+simultaneously for every positive integer \(q\), the closed invariant
+subspaces of \(T^q\) are exactly a family \((M_I)_{I\in\F(P)}\) indexed by the
+ideals of \(P\). Every orbit closure is one of these subspaces, every
+subspace \(M_I\) has a dense \(G_\delta\) set of orbit generators, and each
+strict invariant-subspace interval has infinite-dimensional quotient. We
+also classify all norm-closed forward-invariant sets, with no linearity or
+convexity assumption: they are precisely the unions
+\(\bigcup_{I\in\mathcal D}M_I\), where \(\mathcal D\) is a closed
+lower set in the compact ideal space. The common matrix, the orbit
+approximation, and the classification are formalized end to end in Lean 4.
+\end{abstract}
+
+\noindent\textbf{Keywords:} invariant subspaces; invariant subsets; orbit
+closures; sequence spaces; Lean formalization.
+
+\section{Introduction}
+
+An orbit closure \(\cl{\{S^n x:n\ge0\}}\) is forward invariant but
+need not be linear. Grivaux and Roginskaya constructed Hilbert space
+operators with linear orbit closures \cite{GRHilbert} and studied
+invariant sets on classical Banach spaces \cite{GrivauxRoginskaya}.
+For the operator of Reis on complex \(\ell^2\), every nonzero vector
+is hypercyclic, so the only closed forward-invariant sets are
+\(\varnothing\), \(\{0\}\) and the whole space \cite{Reis}.
+
+Tomar asks which finite lattices occur as the full invariant-subspace
+lattice of a single operator, and discusses analogues on Banach spaces
+\cite[Questions 8.4 and 8.7]{Tomar}. We prescribe all orbit closures
+by the ideals of a countable join-semilattice. This includes every
+nontrivial finite lattice, since its ideals are principal. The same matrix
+works on every \(\ell^p\), \(1\le p<\infty\), and on \(c_0\).
+All its positive powers have the same closed forward-invariant sets
+on each space.
+
+The construction draws on the nilpotent extensions in \cite{Anthropic},
+the sequence-space interpolation and auxiliary norms in
+\cite{Komorebi,CoolRmal}, and the row constructions in \cite{Reis}.
+Our finite stages must handle many colours, their prescribed joins and
+all the sequence norms with the same choices of matrix entries. A finite
+extension creates a long chain in which one sparse polynomial can
+approximate two independently prescribed operators. A second rectangular
+array makes a selected large power act almost as an affine function on the
+old coordinates, while keeping that power bounded on the entire enlarged
+space. Writing extensions insert local Lipschitz fields that separate
+vectors from every ideal that omits a chosen colour. A carefully scheduled
+infinite sequence of these extensions produces one matrix. Summable
+row-and-column estimates then pass every finite-stage conclusion to all
+the sequence spaces simultaneously.
+
+\subsection{Notation and statement}
+
+Throughout, \(P\) is a countable join-semilattice with least element
+\(\bot\) (also denoted by \(0\)), and \(P\) is nontrivial. An \emph{ideal} is a subset \(I\subseteq P\)
+that contains \(\bot\), is downward closed, and is closed under finite
+joins. Write \(\F(P)\) for the set of ideals, identified with their
+characteristic functions in \(\{0,1\}^P\) and given the subspace topology.
+The ideal space is compact and metrizable. Write \(I\leq_{\F}J\) when
+\(I\subseteq J\). A subset \(\mathcal D\subseteq\F(P)\) is a lower set if
+\(J\in\mathcal D\) and \(I\subseteq J\) imply \(I\in\mathcal D\).
+
+For \(1\le p<\infty\) let \(X_p=\ell^p(\N;\C)\), and let
+\(X_\infty=c_0(\N;\C)\). A single matrix \(B=(b_{rc})_{r,c\ge0}\) will
+define \(T_p\) on each \(X_p\). For each ideal \(I\), the construction gives
+a common set \(D_I\subset c_{00}\) of finitely supported vectors.
+We set
+\[
+     M_{I,p}=\cl{D_I}^{\,X_p}.
+ \]
+The closure is taken in the indicated norm.
+
+\begin{theorem}\label{thm:main}
+For every countable nontrivial join-semilattice \(P\) with least element
+and every \(\varepsilon>0\), there exist \(K<1+\varepsilon\), a complex
+matrix \(B=(b_{rc})_{r,c\ge0}\), finite-support sets \(D_I\subset c_{00}\)
+for \(I\in\F(P)\), and operators \(T_p\in\cB(X_p)\), \(1\le p\le\infty\),
+with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every row \(r\) and column \(c\),
+ \[
+ \sum_{c\ge0}|b_{rc}|\le K,\qquad
+ \sum_{r\ge0}|b_{rc}|\le K,\qquad
+ \norm{T_p}\le K.
+ \]
+ The action is the actual matrix action
+ \[
+ (T_px)_r=\sum_{c\ge0}b_{rc}x_c
+ \quad(x\in X_p),
+ \]
+ where the series converges absolutely for each \(r\).
+ For every \(q\ge1\) and \(h\in\C[z]\), there are \(k\ge1\) and a
+ sequence of integers \(n_j\to\infty\), independent of \(p\), such that
+ \[
+   \sup_{p,j}\|(T_p^q)^{n_j}\|\le 21^k,\qquad
+   (T_p^q)^{n_j}x\longrightarrow h(T_p)x\quad(x\in X_p).
+ \]
+\item For every \(p\in[1,\infty]\) and every \(I\in\F(P)\), \(M_{I,p}\)
+ is closed and \(T_p\)-invariant. Moreover
+ \[
+ M_{I,p}\subseteq M_{J,p}\quad\Longleftrightarrow\quad I\subseteq J.
+ \]
+ More generally, if \(U\subsetneq V\) are linear subspaces invariant
+ under the same \(T_p^q\), \(q\ge1\), and \(U\) is closed, then
+ \(V/U\) is infinite-dimensional.
+\item For every positive integer \(q\), the closed \(T_p^q\)-invariant
+ linear subspaces are exactly the \(M_{I,p}\). For every \(x\in X_p\)
+ there is a unique ideal \(I_x\) such that, simultaneously for all
+ \(q\ge1\) and \(N\ge0\),
+ \[
+ \cl{\{(T_p^q)^n x:n\ge N\}}=\cl{\{h(T_p)x:h\in\C[z]\}}=M_{I_x,p}.
+ \]
+ In particular the orbit closure is itself a linear subspace and is the
+ smallest closed \(T_p\)-invariant linear subspace containing \(x\).
+\item For every \(I\), there is a dense \(G_\delta\) subset
+ \(G_{I,p}\subseteq M_{I,p}\) such that for each \(q\ge1\) separately,
+ \[
+ x\in G_{I,p}
+ \quad\Longleftrightarrow\quad
+ \cl{\{(T_p^q)^n x:n\ge0\}}=M_{I,p}.
+ \]
+\item For every \(q\ge1\), all norm-closed forward-invariant sets for
+ \(T_p^q\), including the empty set, are exactly
+ \[
+ \left\{\ \bigcup_{I\in\mathcal D}M_{I,p}:
+       \mathcal D\subseteq\F(P)\text{ is closed and lower}\ \right\}.
+ \]
+ This representation is unique. Its inverse sends \(C\) to
+ \(\{I\in\F(P):M_{I,p}\subseteq C\}\).
+\end{enumerate}
+\end{theorem}
+
+For finite \(p\), the space used by the formalization is the closed
+subspace of \(\ell^p\) consisting of sequences tending to zero; this is
+all of \(\ell^p\). At \(p=\infty\), the formalization uses the closed
+subspace \(c_0\subset\ell^\infty\). The isometric identification at finite
+exponents and the coordinate formula above are included in the Lean
+development.
+
+\begin{remark}
+The absolute row and column bounds mean a uniform bound on their
+suprema; no row or column is required to attain the supremum. The
+hypothesis that \(P\) has a bottom element is part of the theorem. The
+finite diamond gives five orbit-closure spaces and ten closed invariant
+sets, counting the empty set. These counts are consequences of the
+classification, not separate assumptions.
+\end{remark}
+
+The finite-extension estimates are proved
+in Section~\ref{sec:finite}; the conversion from affine power returns to
+polynomial approximation is given in Section~\ref{sec:powers}. The closure
+and lattice arguments are separated in Section~\ref{sec:classification}.
+
+\input{orbit-finite}
+
+\input{orbit-infinite}
+
+\section{Formal verification and scope}
+\label{sec:formal}
+
+The Lean development is organized so that the final theorem has only the
+mathematical hypotheses stated in Theorem~\ref{thm:main}. The successor
+construction, its budget schedule, the state sequence, and the limit are
+proved internally; no operator sequence or auxiliary tower is passed to
+the theorem. The endpoint theorem \texttt{OrbitSeq.explicit} expands the
+realization predicate to include the common matrix action, finite-support
+cores, simultaneous power approximation, ideal order reflection,
+unique orbit ideals, common dense \(G_\delta\) generators, classification
+of closed invariant subspaces, the union--recover equivalence for closed
+forward-invariant sets, and infinite-dimensional strict quotients.
+
+Each project module disables implicit variables, compiles with Lean
+4.22.0 and warnings treated as errors, and prints the axioms of its public
+theorems. The only allowed axioms in the dependency closure are
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. No
+\texttt{sorry}, \texttt{admit}, user-declared axiom, unsafe declaration,
+or opaque proof is used. A separate audit script recompiles the final
+import closure from a fresh project-object directory against the pinned
+Mathlib revision, hashes every source and object, and checks the final
+signature from a separate Lean file. The machine-readable report is
+\texttt{orbit-theorem-lean.json}. With Lake on the search path, run
+the following from the repository root, replacing \texttt{/path/to/mathlib}
+by a clean, built checkout of Mathlib at \texttt{79e94a093aff}:
+\begin{quote}\small\ttfamily
+python -B -X utf8 operator-powers/verify\_orbit\_theorem.py /path/to/mathlib
+\end{quote}
+
+The result concerns norm-closed forward-invariant subsets, with
+\(T(C)\subseteq C\), and nonnegative integer iterates. It does not claim
+invariance under \(T^{-1}\), weak or weak-star closedness, or a
+classification for arbitrary operators on these spaces. The theorem
+prescribes a new matrix; it does not classify a previously specified
+Read-type operator. The Lean formalization verifies the stated analytic
+and topological interfaces used here, including the series action on the
+actual sequence spaces. Priority and completeness of the literature
+search remain open; the manuscript is a research draft and has not
+undergone external peer review.
+
+\section*{Acknowledgement of assistance}
+The research and formalization were developed with substantial AI
+assistance. The verification report concerns the Lean declarations; it does not
+certify the prose proof or the historical discussion.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{GRHilbert}
+S. Grivaux and M. Roginskaya,
+\emph{On Read's type operators on Hilbert spaces},
+Int. Math. Res. Not. (2008), rnn083.
+\href{https://doi.org/10.1093/imrn/rnn083}{doi:10.1093/imrn/rnn083}.
+
+\bibitem{GrivauxRoginskaya}
+S. Grivaux and M. Roginskaya,
+\emph{A general approach to Read's type constructions of operators
+without non-trivial invariant closed subspaces},
+Proc. London Math. Soc. (3) \textbf{109} (2014), no.~3, 596--652.
+\href{https://doi.org/10.1112/plms/pdu012}{doi:10.1112/plms/pdu012};
+arXiv:1301.6143.
+
+\bibitem{Reis}
+L. V. Reis, \emph{A bounded operator on \(\ell^2\) without non-trivial closed
+invariant subsets}, Lean development, \href{https://github.com/lua-vr/invariant-subsets/tree/54766ebf8904ebf1fa25c4604edca0488a7c9313/lean}{revision 54766eb},
+especially \texttt{Statement.lean} and \texttt{Hyp/Main.lean}.
+
+\bibitem{Tomar}
+T. S. Tomar, \emph{Finite attainable lattices after a counterexample to
+the invariant subspace problem}, preprint,
+\href{https://hexagonmath.org/2612.01490v1}{Hexagon 2612.01490v1}, 2026.
+
+\bibitem{Anthropic}
+Claude (Anthropic), \emph{A counterexample to the invariant subspace
+problem on \(\ell^2\)},
+\href{https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex}{formal-math, revision 6bb031d}.
+
+\bibitem{Komorebi}
+Komorebi P., \emph{Komorebi-Invariant-Subspaces},
+\href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/blob/6ca2fd64d19f9ea38201be93db2a2b0adf555c44/manuscript/Komorebi_Invariant_Subspaces_Complete.tex}{sequence-space construction, revision 6ca2fd6}.
+
+\bibitem{CoolRmal}
+CoolRmal, \emph{Transitive operators on classical Banach spaces},
+\href{https://github.com/CoolRmal/transitive-operators/blob/370686330be62860af62527c9f4aa1683fb56afe/TransitiveOperators/SeqSpace/Interpolation.lean}{sequence-space interpolation, revision 3706863}.
+\end{thebibliography}
+\end{document}

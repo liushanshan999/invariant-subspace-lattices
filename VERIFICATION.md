@@ -1,6 +1,6 @@
 # What has been checked
 
-## Finite lattices, the reciprocal-weight shift and the two C*-algebra theorems
+## Environment
 
 Use Git, Python 3.10 or later, and Lean **4.22.0** with `lake` on `PATH`. Prepare a separate, clean [Mathlib checkout](https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca). If you do not already have one, run the following **outside** this repository:
 
@@ -12,7 +12,33 @@ lake exe cache get
 lake env lean --version
 ```
 
-From this repository's root, replace `/path/to/mathlib` with that checkout. Each command writes its report beside the sources. The last command also covers the distance result.
+From this repository's root, replace `/path/to/mathlib` with that checkout. Each command writes its report beside the sources.
+
+## Orbit closures and closed invariant sets
+
+```sh
+python -B -X utf8 operator-powers/verify_orbit_theorem.py /path/to/mathlib --jobs 5
+```
+
+The [runner](operator-powers/verify_orbit_theorem.py) follows the local imports of [OrbitTheorem](operator-powers/OrbitTheorem.lean) and compiles them into an empty directory, with warnings treated as errors. Its search path contains the fresh project directory and the Mathlib and package libraries. It checks the exact source and dependency-object hashes, exit codes, public axiom reports in source order and four private lemmas in a separate copy with appended reports. A separate Lean file checks the realization signature and prints `@OrbitSeq.explicit`. `--jobs` controls parallelism; omit it to use three workers.
+
+The [report](operator-powers/orbit-theorem-lean.json) covers **341 modules, 1,274 public theorems and 4 private lemmas**, including supporting results. Inspect `modules.OrbitTheorem.stdout`, `privateChecks` and `signatureCheck`. `OrbitSeq.explicit` and `OrbitSeq.realization` use only `propext`, `Classical.choice` and `Quot.sound`. The runner rejects proof placeholders and nonstandard axioms. The source hashes are for the LF bytes in Git; object hashes bind inputs within a run and can vary with the environment.
+
+For the deposited run, after the full clean build, two modules were recompiled to remove whitespace in `OrbitEnergyBridge.lean` and `OrbitGrowthGeometry.lean`. The resulting object bytes, input hashes, Lean output and axiom lists were identical. `buildProvenance` records both pairs of source hashes. The final source and object closure, private lemmas and theorem signature were rechecked. Running the command above on the published sources performs a single clean build and does not need the earlier files.
+
+The [path construction](operator-powers/OrbitTowerBuild.lean) and [limit](operator-powers/OrbitTowerLimit.lean) supply the premises of the earlier conditional reductions. [The space model](operator-powers/OrbitSeqSpace.lean) and [finite-exponent isometry](operator-powers/OrbitMatrixActionSpace.lean) identify the actual sequence spaces. [The matrix series](operator-powers/OrbitMatrixAction.lean) is checked on arbitrary vectors. The [statement audit](operator-powers/orbit-statement.md) follows the quantifiers through [unique orbit ideals and generators](operator-powers/OrbitExplicit.lean) and the [closed-set correspondence](operator-powers/OrbitClosed.lean). The stronger quotient assertion only requires the lower subspace to be closed.
+
+To check the formulation directly in terms of arbitrary sets, run the following **after** the main build with the same Mathlib checkout:
+
+```sh
+python -B -X utf8 operator-powers/verify_orbit_statement.py /path/to/mathlib
+```
+
+The [separate corollary](operator-powers/OrbitStatementCheck.lean) uses the actual coordinates, iterates, inclusions and set unions. It proves that a set is closed and forward invariant if and only if it has a unique representation by a closed lower family. The [second runner](operator-powers/verify_orbit_statement.py) matches all local objects to the preceding report before checking the corollary. Its [record](operator-powers/orbit-statement-lean.json) is separate from the 341 modules above. This checks the formulation, not an independent proof of existence.
+
+To typeset the [paper](output/pdf/orbit-realization.pdf), run `pdflatex -halt-on-error orbit-realization.tex` twice from `operator-powers/`. Keep both included TeX files beside the main document. The finite diamond count is a consequence of the general theorem, not a separate Lean enumeration. Sections 10–14 of the earlier [orbit notes](operator-powers/orbit-join.md) are outside this verification.
+
+## Finite lattices, the reciprocal-weight shift and the two C*-algebra theorems
 
 ```sh
 python -B -X utf8 operator-powers/verify_join_limit.py --cycle /path/to/mathlib
@@ -29,7 +55,7 @@ The [complete record](operator-powers/join-cycle-lean.json) contains **50 module
 - [JoinAdvance.path](operator-powers/JoinAdvance.lean) supplies the infinite recursion; [JoinRealize.assemble](operator-powers/JoinRealize.lean) constructs the geometry, operators and tests on ℓ². `data` feeds these to [JoinLimit.local_reduction](operator-powers/JoinLimit.lean). No sequence of layers or exclusion criterion is assumed in the final theorem.
 - `five` enumerates the diamond and `exact_scope` handles the one-element exception. See the [paper](output/pdf/finite-lattice-realization.pdf) and [statement audit](operator-powers/join-limit-audit.md).
 
-The current runs report exit code zero and only subsets of `propext`, `Classical.choice`, `Quot.sound`. The deposited records use placeholders for machine-specific paths; source SHA-256 values, Lean output and exit codes are preserved. Hash the LF source bytes, not the objects. Fresh directory names and path separators may differ on reruns. These checks concern the statements in Lean, not priority, the prose, or the separate countable and orbit constructions.
+The current finite-lattice run reports exit code zero and only subsets of `propext`, `Classical.choice`, `Quot.sound`. Its deposited record uses placeholders for machine-specific paths; source SHA-256 values, Lean output and exit codes are preserved. Hash the LF source bytes, not the objects. Fresh directory names and path separators may differ on reruns. Each verification scope is stated separately; these checks concern Lean declarations, not priority or the handwritten prose.
 
 ## Distance to nilpotents in a C*-algebra
 

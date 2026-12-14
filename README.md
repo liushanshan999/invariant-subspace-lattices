@@ -1,4 +1,20 @@
-# Prescribing the entire invariant-subspace lattice of a single operator
+# Orbit closures and closed invariant sets for one matrix on sequence spaces
+
+**15 December 2026 · Complex sequence spaces · Lean 4.22.0**
+
+[Paper (23 pages)](output/pdf/orbit-realization.pdf) · [TeX](operator-powers/orbit-realization.tex) · [Expanded theorem](operator-powers/OrbitTheorem.lean) · [Direct set-classification check](operator-powers/OrbitStatementCheck.lean) · [中文命题核对](operator-powers/orbit-statement.md) · [Build record](operator-powers/orbit-theorem-lean.json) · [Reproduce](VERIFICATION.md#orbit-closures-and-closed-invariant-sets)
+
+For every countable nontrivial join-semilattice $P$ with a least element and every $\varepsilon>0$, **one complex matrix** has absolute row and column sums bounded by the same $K<1+\varepsilon$. It acts on every complex $\ell^p$, $1\le p<\infty$, and on $c_0$. On each space, for every positive integer $q$:
+
+- The orbit closures of $T^q$ are exactly its closed invariant linear subspaces. They are indexed, in order, by the ideals of $P$. Removing any finite prefix leaves an orbit's closure unchanged.
+- In each subspace the vectors generating it form a dense $G_\delta$ common to every positive power.
+- All norm-closed forward-invariant sets are unions of these spaces over **closed lower families of ideals**. This correspondence is bijective and includes the empty set.
+
+For the five-element diamond this gives five orbit closures and ten closed invariant sets. The union of two different middle subspaces is one of the nonlinear examples. This matrix is distinct from the quasinilpotent strict contraction in the finite-lattice theorem below.
+
+The [finite extension](operator-powers/orbit-finite.tex) and [infinite construction](operator-powers/orbit-infinite.tex) give the proof. The final theorem takes no auxiliary tower or pre-existing operator as input. Its historical sources and the scope of related drafts are listed in [references](references.md). The manuscript is AI-assisted, has not undergone external peer review and makes no priority claim.
+
+## Prescribing the entire invariant-subspace lattice of a single operator
 
 **14 December 2026 · Finite lattices · Lean 4.22.0**
 
@@ -22,7 +38,7 @@ In a separate [paper on distance to nilpotents](output/pdf/cstar-approximation.p
 
 **Ideal perturbations.** The [kernel corollary](operator-powers/CStarPerturbation.lean) addresses the zero-radius case of the [1978 question of Murphy, Smyth and West](https://www.mathnet.ru/eng/znsl2996). Given $x$ with $r(\pi x)=0$, a single correction $y\in\ker\pi$ attains the quotient spectral radius and norm. One can then approximate $x+y$ by nilpotents whose images approximate $\pi x$. The correction is independent of the tolerance.
 
-The [reciprocal-weight shift paper](output/pdf/nilpotent-shift.pdf) and its [Lean proof](operator-powers/NilpotentRates.lean) give a counterexample to Apostol and Salinas, Problem 1. The other drafts below have separate verification scopes. In particular, the classification of **nonlinear closed invariant sets** remains a candidate.
+The [reciprocal-weight shift paper](output/pdf/nilpotent-shift.pdf) and its [Lean proof](operator-powers/NilpotentRates.lean) give a counterexample to Apostol and Salinas, Problem 1. The other drafts below have separate verification scopes. The earlier orbit notes have been superseded for the norm-closed forward-invariant classification by the theorem at the top of this page; their observation-schedule and weak-star extensions remain outside that theorem.
 
 The manuscripts and proofs were developed with substantial AI assistance. Formal checking covers the Lean statements. The papers have not been externally peer reviewed and priority is unresolved. See [sources and scope](references.md).
 
@@ -61,7 +77,7 @@ For each nonconstant analytic germ $f$ with $|f(0)|=1$, the proposed bound is $\
 
 The [sequence-space draft](operator-powers/atomic-join.md) proposes one quasinilpotent matrix realizing the prescribed ideal lattice on all complex $\ell^p$ spaces for $1\le p<\infty$ and on $c_0$, including an extension to analytic Jordan blocks. It uses a different construction from the three-slot experiment below.
 
-The [orbit draft](operator-powers/orbit-join.md) uses a **different matrix** to prescribe every orbit closure and classify closed invariant sets. Section 11 allows a countable collection of infinite observation schedules fixed before construction. For the diamond, the proposed classification yields five distinct orbit closures and ten closed invariant sets, including the empty set.
+The [historical orbit draft](operator-powers/orbit-join.md) records earlier arguments for a **different matrix**. Its norm-topology classification is superseded by the main theorem above. Section 11's preassigned observation schedules and its weak-star extensions remain outside the verified scope.
 
 The [open-strip draft](operator-powers/irrational-strip.md) concerns a question of [Badea, Calderaro, Noor and Reis, §6.a](https://arxiv.org/pdf/2612.15738v1#page=25). It proposes real companion towers for which, for each fixed irrational rotation $\lambda$ and nonzero real $w$, an orbit of $\lambda(I+wT)$ avoids a nonempty open strip. This would give examples with $(R_1)$ but without $(R_2)$. It does not decide the question for every real tower. The two constructions use endpoint positivity and exact polynomial compression, respectively.
 
@@ -100,4 +116,4 @@ The [family version](operator-powers/reflexive-finite.md) uses several operators
 
 The [weighted interval construction, §7](operator-powers/lp-join.md) and [endpoint argument](operator-powers/interpolation-join.md) study compatible actions on the same nonatomic unit interval. For $L^p(0,1)$ with $1\le p<\infty$, the proposed classification concerns norm-closed subspaces. For $L^\infty(0,1)$ it concerns **weak-star closed** subspaces only. The general function-lattice hypotheses and the topology used there are in §1 of the endpoint argument. This is a different construction from a prescribed operator on the scalar sequence space $\ell^1$.
 
-The [supplementary derivations](notes/) are AI-assisted cross-checks, not external reviews. See [references and scope](references.md) for related work and [verification notes](VERIFICATION.md) for the checks. The finite-lattice proof does not establish the countable, analytic, function-space or orbit extensions. Their finite computations and local Lean lemmas test only the steps indicated.
+The [supplementary derivations](notes/) are AI-assisted cross-checks, not external reviews. See [references and scope](references.md) for related work and [verification notes](VERIFICATION.md) for the checks. The separate finite-lattice theorem does not imply the countable, analytic or function-space extensions. The orbit classification has its own theorem and verification section above.
