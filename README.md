@@ -20,6 +20,8 @@ In a separate [paper on distance to nilpotents](output/pdf/cstar-approximation.p
 
 **Norm-preserving quasinilpotent lifts.** For every surjective complex C\*-homomorphism $\pi:A\to B$ and $b\in B$ with $r(b)=0$, there exists $a\in A$ with $\pi a=b$, $r(a)=0$ and $\|a\|=\|b\|$. No unit or separability is required. The [lifting paper](output/pdf/cstar-lifting.pdf) proves a uniform estimate for moving a lift subject to strict norm constraints, then uses repeated finite cutoffs. See the [TeX](operator-powers/cstar-lifting.tex), [final Lean statement](operator-powers/CStarLift.lean), [combined build record](operator-powers/cstar-lifts-lean.json) and [verification guide](VERIFICATION.md#norm-preserving-quasinilpotent-lifts).
 
+**Ideal perturbations.** The [kernel corollary](operator-powers/CStarPerturbation.lean) addresses the zero-radius case of the [1978 question of Murphy, Smyth and West](https://www.mathnet.ru/eng/znsl2996). Given $x$ with $r(\pi x)=0$, a single correction $y\in\ker\pi$ attains the quotient spectral radius and norm. One can then approximate $x+y$ by nilpotents whose images approximate $\pi x$. The correction is independent of the tolerance.
+
 The [reciprocal-weight shift paper](output/pdf/nilpotent-shift.pdf) and its [Lean proof](operator-powers/NilpotentRates.lean) give a counterexample to Apostol and Salinas, Problem 1. The other drafts below have separate verification scopes. In particular, the classification of **nonlinear closed invariant sets** remains a candidate.
 
 The manuscripts and proofs were developed with substantial AI assistance. Formal checking covers the Lean statements. The papers have not been externally peer reviewed and priority is unresolved. See [sources and scope](references.md).

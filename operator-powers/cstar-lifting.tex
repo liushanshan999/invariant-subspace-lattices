@@ -9,6 +9,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\C}{\mathbb C}
 \newcommand{\id}{\mathbf 1}
@@ -48,7 +49,15 @@ $C^*$-algebras. For every $b\in B$ with $r(b)=0$ there is $a\in A$ with
 Neither algebra need be unital or separable.
 \end{theorem}
 
-The existence question was posed by Somerset \cite{S}. Loring and
+Murphy, Smyth and West \cite[p.~41, last question]{MSW} asked whether
+each $x\in A$ admits a perturbation $y$ in a given closed two-sided
+ideal $I$ with $r(x+y)=r(x+I)$. They traced the case $r(x+I)>0$
+to Akemann and Pedersen \cite[Theorem~3.8]{AP} and singled out the
+case $r(x+I)=0$. This last case is precisely the existence question
+asked again by Somerset \cite{S}: a lift of $x+I$ differs from $x$
+by an element of $I$. Theorem~\ref{main} also attains the quotient norm.
+
+Loring and
 Shulman \cite[Theorem 2.2]{LS} proved that any prescribed finite initial
 list of power norms can be attained by a lift. In particular, a prescribed
 nilpotency order can be preserved. For a quasinilpotent element that is
@@ -287,6 +296,27 @@ The inclusions into the unitizations are isometric, so the conclusion
 holds in the original algebras.
 \end{proof}
 
+\begin{corollary}\label{perturb}
+Let $\pi:A\to B$ be as in Theorem~\ref{main} and $x\in A$ with
+$r(\pi x)=0$. There is a single $y\in\ker\pi$ such that
+\[
+       r(x+y)=r(\pi x), \qquad \norm{x+y}=\norm{\pi x}.
+\]
+For every $\varepsilon>0$ there is a nilpotent $n\in A$ with
+\[
+  \norm{\pi x-\pi n}\le \norm{x+y-n}<\varepsilon .
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} to $\pi x$ and put $y=a-x$. The distance
+estimate in \cite{A} gives a nilpotent $n$ within $\varepsilon$ of
+$a$. Apply contractivity to $a-n$.
+\end{proof}
+
+In particular the choice of $y$ precedes that of $\varepsilon$.
+Only the limit is required to lift $\pi x$ exactly: if $\pi x$ is
+not nilpotent, no nilpotent $n$ can have $\pi n=\pi x$.
+
 \paragraph{Scope and verification.}
 The theorem concerns the norm of the lift itself. No assertion that
 one lift preserves all power norms is made. The Lean 4.22.0 declaration
@@ -294,16 +324,27 @@ one lift preserves all power norms is made. The Lean 4.22.0 declaration
 uses Mathlib at
 \href{https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca}{revision \texttt{79e94a093aff}}.
 The distance constraint and the finite power tests are combined in
-\texttt{Recut.ordinary}. The accompanying sources include a clean-build
+\texttt{Recut.ordinary}.
+
+The declaration \texttt{Recut.kernel\_perturbation} in
+\texttt{CStarPerturbation.lean} verifies the kernel formulation
+and both strict approximation bounds. The sources include a clean-build
 script and axiom reports. The manuscript and formalization were prepared
 with AI assistance. Priority and external review are separate questions.
 
 \begin{thebibliography}{9}
 \bibitem{A} \emph{Distance to nilpotents in a $C^*$-algebra},
 \href{https://github.com/liushanshan999/invariant-subspace-lattices/blob/6351131fd5bda0756021fe19b2942a8e96615ed8/output/pdf/cstar-approximation.pdf}{companion preprint}, 2026.
+\bibitem{AP} C.~A. Akemann and G.~K. Pedersen,
+Ideal perturbations of elements in $C^*$-algebras,
+\emph{Math. Scand.} \textbf{41} (1977), 117--139.
 \bibitem{LS} T.~A. Loring and T. Shulman,
 \href{https://nyjm.albany.edu/j/2012/18-20.html}{Noncommutative semialgebraic sets in nilpotent variables},
 \emph{New York J. Math.} \textbf{18} (2012), 361--372.
+\bibitem{MSW} G.~J. Murphy, M.~R.~F. Smyth and T.~T. West,
+\href{https://www.mathnet.ru/eng/znsl2996}{2.2. The spectral radius formula in quotient algebras},
+\emph{Zap. Nauchn. Sem. LOMI} \textbf{81} (1978), 41;
+\emph{J. Soviet Math.} \textbf{26} (1984), 2113.
 \bibitem{O} T.~A. Loring and T. Shulman,
 \href{https://arxiv.org/abs/1007.4655}{A generalized spectral radius formula and Olsen's question},
 arXiv:1007.4655.

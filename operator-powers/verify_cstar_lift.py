@@ -16,7 +16,7 @@ TARGETS = ['CStarRamp.distance_nilpotents', 'CStarRamp.quasinilpotent_closure',
            'CStarRamp.ideal_path', 'CStarRamp.bridge', 'Recut.norm_lift',
            'Recut.recut_stage', 'Recut.advance_of_finite', 'Recut.quotient_of_finite',
            'Recut.stable', 'Recut.compress', 'Recut.test_works', 'Recut.ordinary',
-           'Recut.quasinilpotent_lift']
+           'Recut.quasinilpotent_lift', 'Recut.kernel_perturbation']
 
 
 def run(math):
@@ -50,6 +50,7 @@ def run(math):
     discover('CStarLift')
     lifting = sorted(sources)
     discover('CStarApprox')
+    discover('CStarPerturbation')
 
     def compile_one(name):
         text = sources[name].decode('utf8').replace('\r\n', '\n')
@@ -95,14 +96,16 @@ def run(math):
     names = [n for row in records.values() for n in row['checkedDeclarations']]
     require(set(TARGETS) <= set(names) and len(set(names)) == len(names), 'Target or duplicate')
     require('@quasinilpotent_lift :' in records['CStarLift']['stdout'], 'Missing final type')
+    require('@kernel_perturbation :' in records['CStarPerturbation']['stdout'], 'Missing kernel type')
     report = dict(command=['python', '-B', '-X', 'utf8', 'operator-powers/verify_cstar_lift.py',
                            '<mathlib>'], version=version, mathlibRevision=REVISION, exitCode=0,
                   cleanMathlib=True, freshProjectObjects=True, allowedAxioms=sorted(ALLOWED),
                   publicTheorems=len(names), targets=TARGETS, liftingImportClosure=lifting,
                   modules=dict(sorted(records.items())), unconditionalApproximation=True,
                   unconditionalIdealPath=True, unconditionalLifting=True,
-                  scope='Distance, continuous paths and norm-preserving quasinilpotent lifts '
-                        'for arbitrary complex C*-algebras. Exact simultaneous preservation of '
+                  scope='Distance, continuous paths, norm-preserving quasinilpotent lifts and '
+                        'a fixed kernel correction with simultaneous approximation of its '
+                        'representative and image. Exact simultaneous preservation of '
                         'higher power norms by a lift is not asserted.')
     (HERE / 'cstar-lifts-lean.json').write_bytes(
         (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode('utf8'))

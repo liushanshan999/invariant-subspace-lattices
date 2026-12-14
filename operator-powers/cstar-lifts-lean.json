@@ -17,7 +17,7 @@
     "Quot.sound",
     "propext"
   ],
-  "publicTheorems": 105,
+  "publicTheorems": 106,
   "targets": [
     "CStarRamp.distance_nilpotents",
     "CStarRamp.quasinilpotent_closure",
@@ -31,7 +31,8 @@
     "Recut.compress",
     "Recut.test_works",
     "Recut.ordinary",
-    "Recut.quasinilpotent_lift"
+    "Recut.quasinilpotent_lift",
+    "Recut.kernel_perturbation"
   ],
   "liftingImportClosure": [
     "CStarAdvance",
@@ -392,6 +393,27 @@
         "CStarPath.exact_powers"
       ],
       "stdout": "'CStarPath.controlled_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.small_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.uniform_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.controlled_quasinilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.segment_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.adaptive_mesh' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.geometric_selection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.path_limit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.path_radius' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.path_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CStarPath.exact_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    "CStarPerturbation": {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--root=operator-powers",
+        "-o",
+        "<fresh>/CStarPerturbation.olean",
+        "operator-powers/CStarPerturbation.lean"
+      ],
+      "imports": [
+        "CStarLift",
+        "CStarApprox"
+      ],
+      "sourceSHA256": "12918521ab34253d203d8de87171e5c4d869d24f006a7c325829d7aeff64fbea",
+      "exitCode": 0,
+      "checkedDeclarations": [
+        "Recut.kernel_perturbation"
+      ],
+      "stdout": "'Recut.kernel_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]\n@kernel_perturbation : ∀ {D : Type u_3} {E : Type u_4} [inst : NonUnitalCStarAlgebra D]\n  [inst_1 : NonUnitalCStarAlgebra E] (π : D →⋆ₙₐ[ℂ] E),\n  Function.Surjective ⇑π →\n    ∀ (x : D),\n      spectralRadius ℂ ↑(π x) = 0 →\n        ∃ y,\n          π y = 0 ∧\n            spectralRadius ℂ ↑(x + y) = spectralRadius ℂ ↑(π x) ∧\n              ‖x + y‖ = ‖π x‖ ∧\n                ∀ (ε : ℝ), 0 < ε → ∃ n, (∃ k, CStarRamp.positivePower n k = 0) ∧ ‖x + y - n‖ < ε ∧ ‖π x - π n‖ < ε\n",
       "stderr": ""
     },
     "CStarQuotient": {
@@ -845,5 +867,5 @@
   "unconditionalApproximation": true,
   "unconditionalIdealPath": true,
   "unconditionalLifting": true,
-  "scope": "Distance, continuous paths and norm-preserving quasinilpotent lifts for arbitrary complex C*-algebras. Exact simultaneous preservation of higher power norms by a lift is not asserted."
+  "scope": "Distance, continuous paths, norm-preserving quasinilpotent lifts and a fixed kernel correction with simultaneous approximation of its representative and image. Exact simultaneous preservation of higher power norms by a lift is not asserted."
 }
