@@ -2,6 +2,15 @@
 
 This repository contains research drafts. Public availability here does not establish priority, novelty, or correctness. The manuscripts were developed with substantial AI assistance and have not undergone external peer review.
 
+## Compact perturbations and matrix size · v0.6.0
+
+- Marcel Scherer, [*A Three-Dimensional Operator System without the Smith–Ward Property*](https://arxiv.org/pdf/2607.04274v2), Lemma 2.1, Theorem 3.2, Proposition 4.1 and Theorem 4.2. The general counterexample and the propagation argument for unique extension are prior work. The [cube-zero note](operator-powers/cubic-rigidity.md) studies a nilpotent restriction; it does not claim the general counterexample.
+- B. Collins and C. Male, [*The strong asymptotic freeness of Haar and deterministic matrices*](https://arxiv.org/pdf/1105.4345#page=3), Theorem 1.5. The [gap construction](operator-powers/cubic-gap.md) uses norm convergence of each fixed scalar noncommutative polynomial to embed the reduced free group algebra in the Calkin algebra. The tests of increasing size are chosen separately.
+- A. S. Kavruk, [*Nuclearity Related Properties in Operator Systems*](https://arxiv.org/pdf/1107.2133v4#page=38), Theorem 9.11. This supplies a unital positive lift up to each prescribed matrix level for a finite-dimensional operator system. It need not preserve multiplication or be positive at all levels simultaneously.
+- C. L. Olsen, *A structure theorem for polynomially compact operators*, American Journal of Mathematics 93 (1971), 686–698, as recalled by [Olsen (1977), p. 210](https://msp.org/pjm/1977/68-1/pjm-v68-n1-p22-s.pdf#page=3). If a specified polynomial of an operator is compact, a compact perturbation makes that polynomial vanish. This supplies the starting homomorphism in the polynomial application of [the finite-dimensional algebra note](operator-powers/finite-algebra-lifts.md).
+
+The proposed separation by a single sequence of affine tests, as well as the Gram matrix argument for similarities, require further independent review. The square-zero argument also uses Loring and Shulman's Theorem 2.2, listed below.
+
 ## Olsen's simultaneous question · v0.5.0
 
 - C. L. Olsen, [*Norms of Compact Perturbations of Operators*](https://msp.org/pjm/1977/68-1/pjm-v68-n1-p22-s.pdf#page=2), *Pacific Journal of Mathematics* 68 (1977), 209–228, p. 209. Olsen asks separately whether a compact perturbation can be chosen for one prescribed polynomial and whether one perturbation works for every polynomial.

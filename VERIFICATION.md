@@ -1,6 +1,22 @@
 # What has been checked
 
-The eleven Lean files have **66 declarations listed in axiom reports**: two metric lemmas in v0.5.0, eight for the reciprocal-weight shift in v0.4.0 and 56 local lemmas from v0.3.0. These counts refer to the selected declarations, not to independent results. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The geometry, choice of parameters, convergence, separation of arbitrary vectors and resulting classifications for those constructions remain mathematical arguments in the manuscripts.
+The twelve Lean files have **73 declarations listed in axiom reports**: seven estimates and implications in v0.6.0, two metric lemmas in v0.5.0, eight declarations for the reciprocal-weight shift in v0.4.0 and 56 local lemmas from v0.3.0. These counts refer to the selected declarations, not to independent results. No file proves that a bounded operator with the proposed invariant-subspace lattice exists. The geometry, choice of parameters, convergence, separation of arbitrary vectors and resulting classifications for those constructions remain mathematical arguments in the manuscripts.
+
+## v0.6.0 · Matrix size and compact perturbations
+
+[CubicGapArithmetic.lean](operator-powers/CubicGapArithmetic.lean) checks a Hilbert space column estimate, scalar propagation and conversion of error bounds, two numerical comparisons and a lower-limit implication **assuming** the block bounds. The [run record](operator-powers/cubic-gap-lean.json) has exit code 0; its seven declarations use only `propext`, `Classical.choice` and `Quot.sound`. With Lean **4.22.0** in a built [Mathlib checkout at 79e94a0](https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca), use:
+
+```sh
+lake env lean /absolute/path/to/operator-powers/CubicGapArithmetic.lean
+```
+
+Separately, run [the graph diagnostic](operator-powers/check_cubic_rigidity.py) in the repository root with assertions enabled and NumPy installed (recorded version **2.4.6**):
+
+```sh
+python operator-powers/check_cubic_rigidity.py
+```
+
+It prints JSON to standard output. The [recorded run](operator-powers/cubic-rigidity-checks.json) covers 63 graphs, 819 vertices, 378 coefficient compressions and 100 square-zero comparisons. The lifting and similarity arguments, dilation, free group norm estimate, strong asymptotic freeness and the passage to the Calkin algebra are not formally verified. The [finite-dimensional algebra theorem](operator-powers/finite-algebra-lifts.md) is a handwritten argument.
 
 ## v0.5.0 · A metric obstruction to lifting
 
@@ -57,7 +73,7 @@ lean operator-powers/IrrationalStrip.lean
 | [OrbitJoin](operator-powers/OrbitJoin.lean) | [5](operator-powers/orbit-join-lean.json) | Closed-set correspondences and finite covers under explicit hypotheses. |
 | [IrrationalStrip](operator-powers/IrrationalStrip.lean) | [10](operator-powers/irrational-strip-lean.json) | Chain compression, coefficient extraction, a finite natural-number budget, intertwining of powers and polynomials and a two-step entry identity. The matrix hypotheses, norm bounds, tail decay, tower limit and sign selection are not formalized. |
 
-## Finite diagnostics
+## Earlier finite diagnostics (through v0.5.0)
 
 Run the following commands from the repository root with Python 3.10 or later, assertions enabled, and `lean` on `PATH`. The scripts use the Python standard library and local helpers, including [matrix routines](operator-powers/check_distributive.py) and the [Lean runner](operator-powers/check_positive_kernel.py). Run in a writable checkout: these commands regenerate the JSON records next to the scripts. Nine also run the corresponding Lean files.
 

@@ -1,0 +1,27 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "/absolute/path/to/operator-powers/CubicGapArithmetic.lean"
+  ],
+  "workingDirectory": "Mathlib checkout at mathlibRevision",
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "sourceSHA256": "3bb3a966bc23975c00aa3939cf3ed758e6a3b62faf5e74e050663caf60645b63",
+  "exitCode": 0,
+  "portableCommand": "lake env lean /absolute/path/to/operator-powers/CubicGapArithmetic.lean (from pinned Mathlib)",
+  "checkedDeclarations": [
+    "column_error",
+    "next_tolerance",
+    "initial_tolerance",
+    "contraction_to_ucp",
+    "free_group_numeric_gap",
+    "propagation_contradiction",
+    "compression_liminf"
+  ],
+  "stdout": "'CubicGapArithmetic.column_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CubicGapArithmetic.next_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CubicGapArithmetic.initial_tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CubicGapArithmetic.contraction_to_ucp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CubicGapArithmetic.free_group_numeric_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CubicGapArithmetic.propagation_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CubicGapArithmetic.compression_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Column error on the real Hilbert space, propagation arithmetic, conversion of constants and liminf from assumed compression estimates. Does not verify dilation, graph operators, the free group spectral estimate, complete boundedness, or strong asymptotic freeness.",
+  "commandNote": "Portable reproduction command. The recorded run invoked Lean directly with Mathlib and its built dependencies on LEAN_PATH."
+}

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "operator-powers/check_cubic_rigidity.py"
+  ],
+  "sourceSHA256": "d14135a7cc4bb9e2c6ed32bf8a39d86c404a2c99e59adcf67520f1347ad56b10",
+  "numpy": "2.4.6",
+  "seed": 140126,
+  "graphs": 63,
+  "verticesLocated": 819,
+  "coefficientCompressions": 378,
+  "squareZeroCases": 100,
+  "scope": "Finite matrices only. No verification of the infinite-dimensional lifting obstruction or common compact similarity."
+}
