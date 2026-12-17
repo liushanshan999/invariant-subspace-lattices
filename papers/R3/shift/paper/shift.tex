@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=29mm,top=28mm,bottom=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=black,linkcolor=black]{hyperref}
+\hypersetup{pdftitle={Nilpotent approximation of a compact weighted shift}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\BH}{\mathcal B(H)}
+\newenvironment{thm}{\par\noindent\textbf{Theorem.}\ \itshape}{\par}
+\newenvironment{lem}{\par\noindent\textbf{Lemma.}\ \itshape}{\par}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\hypersetup{pdfauthor={Hantao Liu}}\begin{document}
+\begin{center}
+{\LARGE\bfseries Nilpotent approximation of a compact\\[3pt] weighted shift\par}
+\vspace{8pt}
+{\large Hantao Liu\par}
+{\small CNPC Chuanqing Drilling Engineering Company Limited, China\par}
+{\small\href{mailto:lshanht@foxmail.com}{\texttt{lshanht@foxmail.com}}\par}
+\vspace{4pt}
+{\small Manuscript for review \quad$\cdot$\quad 17 December 2026}
+\end{center}
+\begin{abstract}
+We give a negative answer to the converse question in Apostol and Salinas,
+Problem 1. The unilateral shift with weights $1,1/2,1/3,\ldots$ is a norm
+limit of nilpotents, yet the distance to operators with $m$-th power zero
+has $m$-th root tending to one. The key estimate uses $m$ equations on
+$m+1$ coordinates of a single initial vector. It applies to arbitrary
+bounded nilpotents. The accompanying Lean proof includes the
+infinite-dimensional construction.
+\end{abstract}
+
+\section{The question and the example}
+Let $H=\ell^2(\N;\C)$, with indices starting at zero. For a nilpotent
+$Q\in\BH$, let $\ord(Q)$ be the least positive integer $k$ such that
+$Q^k=0$. Apostol and Salinas \cite[pp.~327, 334]{as} proved that $A\in\BH$
+is quasinilpotent if there are nilpotents $Q_j$ for which
+\begin{equation}
+  \liminf_{j\to\infty}\norm{A-Q_j}^{1/\ord(Q_j)}=0.
+\end{equation}
+Their Problem 1 asks whether every quasinilpotent has this property.
+Define $d_m(A)=\inf\{\norm{A-N}:N\in\BH,\ N^m=0\}$ for $m\ge1$.
+
+\begin{thm}
+Put $w_i=1/(i+1)$ and $We_i=w_i e_{i+1}$ on the standard orthonormal
+basis. Then $W$ is compact, $\sigma(W)=\{0\}$ and $W$ is not nilpotent.
+It is a norm limit of nilpotents, but
+\begin{equation}
+ \frac{1}{4(m+1)(m+2)}\le d_m(W)\le \frac1m
+ \quad (m\ge1), \qquad \lim_{m\to\infty}d_m(W)^{1/m}=1.
+\end{equation}
+The finite-order bounds do not determine a matching asymptotic order for
+$d_m(W)$.
+For every sequence of positive integers $m_j$ and every sequence
+$N_j\in\BH$ with $N_j^{m_j}=0$,
+\begin{equation}
+  \liminf_j\norm{W-N_j}^{1/m_j}\ge 1/24.
+\end{equation}
+If $m_j\to\infty$, then
+$\liminf_j\norm{W-N_j}^{1/m_j}\ge1$.
+In particular $A=W$ cannot satisfy (1).
+\end{thm}
+
+The infimum defining $d_m(W)$ ranges over all bounded operators $N$
+with $N^m=0$. Truncating a shift gives
+an upper bound, but does not exclude much better approximants that mix
+the coordinates. Likewise, the weighted shift in \cite[Remark 4.5]{as},
+credited there to D.~A. Herrero, concerns the decay of the roots of
+power norms. The estimate here concerns roots of distances.
+
+\newpage
+\section{The operator and its approximants}
+For $x\in H$ we have $(Wx)_0=0$ and $(Wx)_{i+1}=w_ix_i$. Summing
+squares gives $\norm{Wx}\le\norm{x}$, so this formula defines a bounded
+linear operator on all of $H$. Write $T_k$ for the shift obtained by
+keeping only the weights with $i<k$. Its range is contained in the span
+of $e_0,\ldots,e_k$. Each application moves a surviving coordinate one
+place forward, so $T_k^{k+1}=0$. Moreover
+\[
+ \norm{(W-T_k)x}^2=\sum_{i\ge k}w_i^2|x_i|^2\le w_k^2\norm{x}^2.
+\]
+Thus $T_k\to W$ in operator norm. Each $T_k$ is compact, hence so is
+$W$. Taking $k=m-1$ gives the upper bound in (2).
+
+The first $a$ coordinates of every vector in the range of $W^a$ vanish.
+On this tail the norm of the restriction of $W$ is at most $w_a$. Thus
+for $a,k\ge0$ and $\lambda\in\sigma(W)$, spectral mapping gives
+\[
+  |\lambda|^{a+k}\le\norm{W^{a+k}}\le w_a^k\norm{W^a}.
+\]
+If $\lambda\ne0$, choose $a$ with $w_a<|\lambda|$. Division by
+$w_a^k$ gives a contradiction as $k\to\infty$. The spectrum is
+nonempty since $H$ is a nonzero complex Hilbert space. Hence
+$\sigma(W)=\{0\}$.
+
+\section{A bound uniform over all approximants}
+Fix $m\ge1$. Write $P$ for the orthogonal projection onto the first
+$m+1$ coordinates, $R=I-P$, $a=w_m$, $b=w_{m+1}$, and
+\[
+    \mathcal C=\{v\in H:\norm{Rv}<\norm{Pv}\}.
+\]
+The strict inequality excludes zero. The cut between coordinates $m$
+and $m+1$ is the only place where the shift carries a head coordinate
+into the tail. If $v_m=0$, this crossing disappears: the head stays
+in the head and the tail stays in the tail under $W$. The smallest
+weight on the remaining head coordinates is $w_{m-1}$. Even the
+weaker lower bound $a=w_m$ exceeds the largest tail weight $b$.
+This gap allows a small perturbation of $W$ even if it mixes the
+two parts.
+
+\begin{lem}
+Let $N\in\BH$ and $\delta=\norm{N-W}$. If $4\delta<a-b$, then
+$Nv\in\mathcal C$ whenever $v\in\mathcal C$ and $v_m=0$.
+\end{lem}
+\begin{proof}
+Since $v_m=0$, the weights in the head give
+$\norm{PWv}\ge a\norm{Pv}$ and those in the tail give
+$\norm{RWv}\le b\norm{Rv}$. Both projections are contractions, so
+\begin{align*}
+ \norm{PNv}-\norm{RNv}
+ &\ge a\norm{Pv}-b\norm{Rv}-2\delta\norm{v}\\
+ &\ge (a-b-4\delta)\norm{Pv}>0.
+\end{align*}
+Here $\norm{v}\le\norm{Pv}+\norm{Rv}\le2\norm{Pv}$ and $\norm{Pv}>0$.
+\end{proof}
+
+The lemma does not say that $N$ preserves the whole cone. To iterate
+it $m$ times we need the boundary coordinate to vanish at each of
+the first $m$ inputs. We can impose these conditions all at once on
+the \emph{initial} vector: each costs at most one dimension, and
+the head has one dimension to spare.
+
+\newpage
+\noindent\textit{Proof of the lower bound.}
+Suppose $N^m=0$ and $4\norm{N-W}<a-b$. Choose $x\ne0$ in $PH$
+satisfying
+\begin{equation}
+          (N^k x)_m=0\qquad(0\le k<m).
+\end{equation}
+Each equation takes coordinate $m$ after applying $N^k$. These are $m$ homogeneous linear equations on a space of
+dimension $m+1$. They have a common nonzero solution even when their
+coefficients depend on the entire operator $N$. Since $Rx=0$, we have
+$x\in\mathcal C$. At step $k<m$, (4) supplies precisely the zero
+coordinate required by the lemma. Induction gives $N^k x\in\mathcal C$
+for $0\le k\le m$. This contradicts $N^m x=0$.
+
+Consequently $4\norm{N-W}\ge a-b=1/((m+1)(m+2))$. Taking the infimum
+gives the lower bound in (2), and taking $N=W$ rules out $W^m=0$ for
+every positive $m$. No minimizer is needed. \hfill$\square$
+
+\subsection*{Taking roots}
+For $m\ge1$ we have $4(m+1)(m+2)\le24m^2$. For each $0<r<1$,
+$24m^2r^m\to0$, so $r^m<d_m(W)$ eventually. Since $d_m(W)\le1$,
+this proves the limit in (2). Comparison along $m_j\to\infty$ gives
+the asserted lower bound of one for the liminf.
+
+For arbitrary orders, $4(m+1)(m+2)\le24^m$: equality holds at $m=1$
+and the ratio of successive left sides is $(m+3)/(m+1)\le2$.
+Thus every error with $N^m=0$ has $m$-th root at least $1/24$.
+This proves (3) even for oscillating or bounded orders. Setting
+$m_j=\ord(Q_j)$ yields the negative answer to Problem 1.
+
+\section{Formal statement and scope}
+\small\setlength{\parskip}{1pt}\enlargethispage{8pt}
+In \texttt{NilpotentRates.lean}, \texttt{main\_result} gives the operator,
+its compactness, spectrum, non-nilpotence, norm approximation and (2).
+It also gives (3) for least orders. The general bound (3) is
+\texttt{liminf\_bound}; \texttt{growing\_orders} treats $m_j\to\infty$.
+The statement \texttt{problem\_one} negates the converse using
+\texttt{nilpotencyClass}, the least annihilating exponent (positive
+since $I\ne0$). The liminf in $[0,\infty]$ allows unbounded errors.
+
+Use Lean 4.22.0 and Mathlib commit
+{\small\texttt{79e94a093aff4a60fb1b1f92d9681e407124c2ca}}.
+From that built checkout run the following with the actual source path:
+\begin{center}
+\small\verb|lake env lean -DwarningAsError=true /path/to/NilpotentRates.lean|
+\end{center}
+No optimality of the finite-order bounds or historical priority is
+claimed.
+
+\paragraph{Data and methods.}
+The \href{https://github.com/liushanshan999/invariant-subspace-lattices/tree/3e18114d8d5091d58bd8a8c5a93e1d38b5d295ae}{archived project revision (3e18114)} contains the original preprints
+and formal proofs.
+
+\par\smallskip\noindent\textbf{AI use declaration.}
+This research used the generative AI tool OpenAI Codex to assist in
+analyzing mathematical problems, exploring proof strategies, developing
+mathematical constructions and proofs, carrying out formal verification
+in Lean, searching the literature, and drafting and revising the manuscript.
+The formal proofs and verification scripts are provided as supplementary
+materials to facilitate independent verification and reproduction.
+
+\smallskip\noindent\textbf{Author responsibility.}
+The author assumes full academic responsibility for the final content of
+this manuscript, including its mathematical conclusions, proofs, references,
+and related disclosures.
+\begin{thebibliography}{1}
+\bibitem{as} C. Apostol and N. Salinas,
+Nilpotent approximations and quasinilpotent operators,
+\emph{Pacific J. Math.} \textbf{61} (1975), 327--337.
+\href{https://doi.org/10.2140/pjm.1975.61.327}{doi:10.2140/pjm.1975.61.327}.
+\end{thebibliography}
+\end{document}

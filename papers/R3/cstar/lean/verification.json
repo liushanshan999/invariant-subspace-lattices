@@ -1,0 +1,755 @@
+{
+  "check": "R3: source hashes matched to the successful build recorded here. Lean was not rerun for the editorial revision.",
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exitCode": 0,
+  "moduleCount": 35,
+  "publicDeclarations": 106,
+  "modules": {
+    "CStarAdvance": {
+      "sourceSHA256": "a0e5d8eec0032d900ea0166eabd5d7b76b898aa42808fe454b10cc5bec9162b8",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.tiny": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.advance_of_finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.quotient_of_finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarAnchor": {
+      "sourceSHA256": "b43b8dff9b50bfe67fea22b8146b7f0e88b7b1dae09a1127a58e50743a33bc15",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.anchored": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarApprox": {
+      "sourceSHA256": "292b9edcdca218025366f909650ebb60a10666daf7513f092c7d9eacf711135f",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.unital_approx": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.approximation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.distance_nilpotents": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.quasinilpotent_closure": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarBridge": {
+      "sourceSHA256": "5eeffbd0e33b58f3c3135611a79b1e37a49dbfc30035b8df51e3cb262f5c43b2",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.ramp_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.bridge": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarCompress": {
+      "sourceSHA256": "d2015d77d0894adb42e7d7a35e50f6a9465c1a014c2dc97391df55121b49e5d6",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.compress": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarContinuous": {
+      "sourceSHA256": "668f20dde59e38ee0a7bd9248b186fa2cd3346dad00fbf7715428b57a44f115e",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.triangular_extend": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.rampMap_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.triangular_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.rampMap_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.raw_path": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarCut": {
+      "sourceSHA256": "5a824fcb71c8904eca7dcb9d23d372812328d77342b940a12b374077375ee299",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.similar_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.spectrum_row": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.error_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.prev_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.factor_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.finite_cut": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarHighPower": {
+      "sourceSHA256": "4b96c75bb8dece8ac6a822b82120ddbb342f76dc9a553155c2cae41c2659d002",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.open_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.square_powers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.compare_powers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarIdealPath": {
+      "sourceSHA256": "6df7acd089629f2fef849700f981252f9422b3f839f5b93a7d526e8ae45c3da5",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.power_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.ideal_path": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarInterpolate": {
+      "sourceSHA256": "f46692d3b5bebc5aa0e634c0d283b3e7d72fd86b2088de24b80e5e1310094e5f",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.continuous_weight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarLift": {
+      "sourceSHA256": "841756282ddfa2cb5ee2ef2f1ae2071665c7fa178b8d5770fd2f80260c573c06",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.quasinilpotent_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarMargins": {
+      "sourceSHA256": "fcc989225d62016528274434561a4c5782fe8fc8efc44148be9c612ca4b2c585",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.power_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.margin": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.buffer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarNormalize": {
+      "sourceSHA256": "962f51509f8c884d27719f1c09d04ed04e347bfd2350a972a34644d17316851b",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.power_path": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.lift_from_endpoints": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarPath": {
+      "sourceSHA256": "6246c2ff18c107f8aedfb92c5b99747f88c1503945d93d21ce1ee57b33537bbb",
+      "exitCode": 0,
+      "axioms": {
+        "CStarPath.controlled_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.small_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.uniform_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.controlled_quasinilpotent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.segment_order": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.adaptive_mesh": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.geometric_selection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.path_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.path_radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.path_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarPath.exact_powers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarPerturbation": {
+      "sourceSHA256": "12918521ab34253d203d8de87171e5c4d869d24f006a7c325829d7aeff64fbea",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.kernel_perturbation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarQuotient": {
+      "sourceSHA256": "55373ce0a58221aeb2b9b82380970e1bbe2a25312a51261136e92b490e055da5",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.lift_inr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.quotient_reduction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarRamp": {
+      "sourceSHA256": "64ab6955da1f09180fd8bb38452bd920684e196353107c4c7f7b3e66bedd1dd0",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.staircase": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.ramp_nil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.cut_continuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.cut_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.cut_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.cut_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.cut_squares": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.prev_squares": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.normalized": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarReach": {
+      "sourceSHA256": "d201e15687093f45ba319950e129f6ae4f9299b70c217da1b6a898aced421def",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.reach": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.works_list": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarRecut": {
+      "sourceSHA256": "2c4effcc77175b32d486abc359919e21c89f417a53e3020c62b188ca36bf6d61",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarRecutLimit": {
+      "sourceSHA256": "3861aae815446be4c2e015e1a4c8b5153193077eaaf058daa58745f3df8c5b98",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.scale_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.shrink": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarRecutMap": {
+      "sourceSHA256": "5ea65a10c6ef2bd46de50a99c1bc17e453b9409d559155099e7ba2a485afcf60",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.weight_map": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.rampMap_map": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarRecutStage": {
+      "sourceSHA256": "5eab1ae3a7c74d8dd25b959a720dda289cf9afaeeeee2acce6f91f9ad0f43324",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.gram_of_small": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.recut_stage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarRecutStart": {
+      "sourceSHA256": "c719caab0eb135046d4fb67ae2b02e49572b0c599e452e8fbfbdc8366d965987",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.radial_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.radial_radius": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.from_advance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.quotient_of_advance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarRepair": {
+      "sourceSHA256": "f7377cd1d48b70e710453b49510e73db49310e74791254bc956c49a90d8365af",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.defect_kernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.repair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarRow": {
+      "sourceSHA256": "559cbfb14d2756a3665d565196691742e27a1675481874786fd0d26190447908",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.row_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarSeries": {
+      "sourceSHA256": "bd34b658dd68b04b3d9ce3e92f9f9317ecd4b4fe6f51858824292f5fc35f107d",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.series": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.series_shift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.series_kernel": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarSimilarity": {
+      "sourceSHA256": "0d10c1f3a07b0683f617dc861ff34a22b4117fa513ddb2161c01d8ffe015c474",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.square_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.normalize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.norm_lift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.norm_of_advance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarStable": {
+      "sourceSHA256": "c1b8c2e171f9449318c3ad881b9962753cea992ceec6cfabadfa95c439622513",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarStrict": {
+      "sourceSHA256": "b9f367ea2e202bef9d749ef4fb2424ad6a332574c8e948384bc873ccea91f7d8",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.StrictLeft.mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.StrictLeft.pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.StrictLeft.sub_const": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.StrictLeft.smul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.StrictLeft.add_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarTest": {
+      "sourceSHA256": "0888febde633e8ffe71a9bcdac9d1ab5220e597d9bc2375274e96dd16c519512",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.square_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.test_lt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.map_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.square_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.test_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarTestStrict": {
+      "sourceSHA256": "2eaa26e9ef1ee1d6876b192ebe7abc5187f6ab7d83d393d0def4e330c6f92c57",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.strict_test": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.test_tolerance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarUniform": {
+      "sourceSHA256": "e21d8e471ea6fc983562fc07d22fca004f3b6c8944d63616fcbe81aafa7f967b",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.Works.and": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.test_works": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarUnit": {
+      "sourceSHA256": "419b9030f6e31720fbd38e2dcb7f98a2caa4fe24f12d69b53e43c63a77fdd5b5",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.positivePower_inr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.nilpotent_inr_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.nilpotent_pullback": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.from_unitization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarWalk": {
+      "sourceSHA256": "7a624b5c00c1e970f9369e66ad7da1d401ee2c20b0ac42beb2b5c2139f2bab1f",
+      "exitCode": 0,
+      "axioms": {
+        "Recut.walk": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Recut.ordinary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "CStarWeight": {
+      "sourceSHA256": "97f85bd52ecd0cdb96ebb9e5b573750d1437d11d1069e7fc50fade125fd9bfff",
+      "exitCode": 0,
+      "axioms": {
+        "CStarRamp.contractive_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.gram_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CStarRamp.weight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

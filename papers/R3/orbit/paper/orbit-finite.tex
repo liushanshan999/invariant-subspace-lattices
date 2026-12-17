@@ -1,0 +1,961 @@
+\section{Extending a finite system of chains}\label{sec:finite}
+
+Each nonzero element of the semilattice that has appeared by a given
+stage labels a chain; we call the label its \emph{colour}. The chains
+are linearly independent at every finite stage. To encode a relation
+$i\leq\bigvee S$, we bring vectors of colour $i$ close to the span of
+the colours in $S$ while retaining maps back to the old space that
+respect every ideal. These two requirements will give, respectively,
+the join relations and the absence of unintended inclusions in the limit.
+
+We use two row constructions of Reis~\cite{Reis}; compare also
+\cite[\S\S3--4]{BCNR}. The triangular
+array lets one polynomial with small coefficients approximate two
+independently chosen operators on two copies of the old space.
+The rectangular array makes a high power approximate an affine
+function of the old operator while keeping that power bounded on the
+enlarged space. We give both arguments in coordinates: the estimates
+must control absolute row and column sums even when the colour
+decomposition is far from orthogonal.
+
+\subsection{Coordinates and statement}
+
+Two operations will recur throughout the proof. We \emph{copy} an
+action when we apply it separately to two readings of the input.
+We \emph{write} a vector when we add a prescribed multiple of it to
+one of the two outputs. The multiplier depends on the input: if
+that input belongs to a subspace that must exclude the target colour,
+the multiplier must vanish. Otherwise writing could destroy the very
+invariance we are trying to construct.
+
+For a rectangular matrix $D$ use the norm
+\[
+ \|D\|_\#=\max\left\{\max_i\sum_j |D_{ij}|,\;
+                         \max_j\sum_i |D_{ij}|\right\}.
+\]
+This is submultiplicative, is the maximum on coordinate direct sums,
+and bounds the operator norm between the corresponding $\ell^p$
+spaces for $1\le p\le\infty$.  Indeed, for finite $p$, writing
+$s_i=\sum_j|D_{ij}|$, the nonzero rows satisfy
+$|(Dx)_i|^p\le s_i^{p-1}\sum_j |D_{ij}|\,|x_j|^p$ by convexity;
+sum over $i$ and use the column bound.  We use $p=\infty$ for the
+finite sections of $c_0$.
+
+Let $F$ be a nonempty finite subset of $P\setminus\{0\}$ and
+$K$ a finite complex coordinate space of dimension $m$, with basis
+\[
+ b_{i,h}\quad(i\in F,\;0\le h<d),\qquad
+ T b_{i,h}=b_{i,h+1},\qquad b_{i,d}=0 .
+\]
+Write $K_i$ for the span of chain $i$, $K_S=\bigoplus_{i\in S}K_i$
+for $S\subseteq F$, and $K(I)=K_{F\cap I}$ for an ideal $I$ of $P$.
+The direct sums by colour need not be coordinate sums.
+Put $T_i=T|_{K_i}$ and
+\[
+ B=2|F|,\qquad
+ \mathcal W=\bigoplus_{i\in F}T_i^B\mathbb C[T_i],\qquad d>B+2 .
+\]
+The window $\mathcal W$ allows a different polynomial on each
+colour.  For an invertible linear map $G$ on $K$ set
+$\|D\|_*=\max(\|D\|_\#,\|GDG^{-1}\|_\#)$ for operators on $K$, and
+write $A=GTG^{-1}$.  On the new space we use the same convention with
+$G'$ in place of $G$.
+
+For $0<a\le1$, the enlargement, up to a permutation of coordinates,
+has the following form, with $Z$ a new coordinate space:
+\begin{equation}\label{eq:of-pair}
+\begin{aligned}
+ K'&=K\oplus K\oplus Z, &
+ Jx&=(x,0,0),\\
+ \Pi(u,v)&=(v,aG(u-v),0), &
+ G'(x,h,z)&=(Gx,h+aGx,z),\\
+ F_0(x,h,z)&=x+a^{-1}G^{-1}h, &
+ F_1(x,h,z)&=x .
+\end{aligned}
+\end{equation}
+Thus $\Pi(x,x)=Jx$ and $G'\Pi(u,v)=(Gv,aGu,0)$.
+The physical and auxiliary coordinates are respectively those of
+$y$ and $G'y$. In physical coordinates the old vector is simply
+extended by zero. In auxiliary coordinates the two readings of
+$\Pi(u,v)$ appear in separate blocks, so taking norms there separates
+the costs of acting on them. This is the reason for carrying the
+second coordinate system through every extension. In particular
+\begin{equation}\label{eq:of-copy}
+\begin{aligned}
+ \Delta(U,V)y&=\Pi(UF_0y,VF_1y),\\
+ G'\Delta(U,V)(G')^{-1}
+   &=\operatorname{diag}(GVG^{-1},GUG^{-1},0).
+\end{aligned}
+\end{equation}
+Also $\Delta(U,U)=\operatorname{diag}(U,GUG^{-1},0)$.
+The norms $\|G'\|_\#,\|(G')^{-1}\|_\#$ and the norms of the readings
+$F_\nu$ on the sup norm spaces can be bounded before choosing $Z$:
+the only operations on $Z$ are the identity and the zero map.
+
+For a field $b$ on a metric space with values in a normed space put
+\[
+ \|b\|_{\mathrm{BL}}=\max\{\sup_x\|b(x)\|,\operatorname{Lip}(b)\}.
+\]
+Unless indicated otherwise the coordinate spaces in this notation
+carry the sup norm, and operator values use its induced operator norm.
+For a vector field from a space to itself the subscript
+$\mathrm{BL}(\nu)$ uses the norm $\nu$ on both sides.
+For $R>0$ put
+\[
+ \chi_R(t)=\max(0,\min(1,2-|t|/R)),\qquad
+ f(t)=1-\chi_{1/2}(t) \qquad(t\in\mathbb R).
+\]
+For a polynomial $q$, let $|q|_1$ be the sum of the moduli of its
+coefficients.
+
+\begin{theorem}[Finite extension]\label{thm:finite}
+Suppose $\|T\|_*\le r$, where $1<r<3/2$.  Fix $a$ as above and
+$\zeta,\delta,\beta>0$. Choose either the ordinary step or the writing
+step below, with its prescribed data. There is an enlargement
+\eqref{eq:of-pair} with a chain basis for $T'$,
+colours $F'\supseteq F$ and common length
+$d'>\max(d,B'+2)$, where $B'=2|F'|$.  Primes on $K_i,K_S,K(I)$
+and $\mathcal W$ refer to these new chains. The enlargement satisfies
+all three conditions \textup{(i)--(iii)} and, in addition, the
+conclusions of the chosen step.
+
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item There is a direct sum $L$ of weighted truncated shifts and
+zero blocks on the standard coordinates of $Z$, with
+$\|L\|_\#\le r$ and $\|L^j\|_\#\le2$ for $0<j<d$.  With
+$D=\operatorname{diag}(T,A,L)$ we have
+\begin{equation}\label{eq:of-low}
+ \|T'\|_*\le r+\zeta,\qquad
+ \|q(T')-q(D)\|_*\le\zeta |q|_1\qquad(\deg q<d).
+\end{equation}
+In auxiliary coordinates the reference is
+$\operatorname{diag}(A,A,L)$.
+
+\item There is a complex linear assignment $(U,V)\mapsto p_{U,V}$
+on $\mathcal W\times\mathcal W$ with coefficients supported in
+$B'<j<d'$ such that
+\begin{equation}\label{eq:of-lift}
+ \|p_{U,V}(T')-\Delta(U,V)\|_*+|p_{U,V}|_1
+ \le\delta\max(\|U\|_\#,\|V\|_\#).
+\end{equation}
+
+\item We have $JK_i\subseteq K'_i$ for every $i\in F$.  For each
+ideal $I$ and $\nu\in\{0,1\}$ there is a linear map
+$E_{I,\nu}:K'\to K$, depending on $I$ only through $F'\cap I$,
+such that, with $E=E_{I,\nu}$,
+\begin{equation}\label{eq:of-retract}
+\begin{gathered}
+ EJ=0,\qquad E(G')^{-1}=E,\qquad
+ \max(\|E\|_\#,\|GE\|_\#)\le\beta/2,\\
+ (F_\nu+E)K'(I)=K(I).
+\end{gathered}
+\end{equation}
+\end{enumerate}
+
+\noindent\emph{Ordinary step.}
+Prescribe any finite $F'\supseteq F$ in $P\setminus\{0\}$, an
+integer $M>0$, $\alpha,\omega\in\mathbb C$ with
+$|\alpha|+|\omega|\le2$, and $\varepsilon>0$.
+There is an integer $0<k<d'$ divisible by $M$, with
+\begin{equation}\label{eq:of-affine}
+ \|(T')^k\|_*\le20,\qquad
+ \|(T')^kJ-J(\alpha\,\mathrm{Id}+\omega T)\|_\#\le\zeta .
+\end{equation}
+The second estimate also holds with $T',T$ replaced by
+$G'T'(G')^{-1},A$, with the same coordinate inclusion $J$.
+For each $i\in F$ and nonempty $S\subseteq F'$ with $i\le\bigvee S$,
+there is a linear map $E:K\to K'$ with
+\begin{equation}\label{eq:of-join}
+ \|E\|_\#\le\varepsilon,\qquad (J+E)K_i\subseteq K'_S.
+\end{equation}
+
+\noindent\emph{Writing step.}
+Keep $F'=F$.  Prescribe $R,\lambda,\tau>0$ and a finite list of
+pairs $(i,v)$ with $v\in K_i$.  There is a common $N\ge0$ with
+the following property.  For any pair on the list, any
+$1\le p\le\infty$, any $w\in[-1,1]$, and any nonnegative
+$\lambda$-Lipschitz function $g$ on $(K,\|\cdot\|_\infty)$
+vanishing on $K(I)$ whenever $i\notin I$, there exists
+$V:K'\to\mathcal W'$ with $\|V\|_{\mathrm{BL}}\le N$ and
+$V(y)=0$ if $\|y\|_\infty>2R$.  The error
+\begin{equation}\label{eq:of-write}
+ e(y)=\chi_R(\|y\|_p)\,w f(g(F_0y))\,\Pi(0,v)-V(y)y
+\end{equation}
+satisfies $\|e\|_{\mathrm{BL}(\nu)}\le\tau$ for both
+$\nu(y)=\|y\|_p$ and $\nu(y)=\|G'y\|_p$.
+In particular $T'$ and $N$ are chosen before $p,w,g$.
+\end{theorem}
+
+\paragraph{How the estimates will be used.}
+The low powers in \eqref{eq:of-low} preserve approximations already
+made. The new polynomials in \eqref{eq:of-lift} do the copying; the
+small coefficient sum controls what those polynomials do on blocks
+added much later. The retractions in \eqref{eq:of-retract} preserve
+the information in each ideal. Only ordinary steps must also arrange
+an affine return and introduce new colours. A writing step keeps the
+colours fixed and uses the extra freedom to reach a prescribed vector.
+Here \eqref{eq:of-write} permits an operator $V(y)$ that depends on
+the input $y$; it does not ask a single fixed linear map to produce
+the nonlinear expression on the left.
+
+\subsection{Two triangular arrays per colour}
+
+We begin the proof of Theorem~\ref{thm:finite}.  At intermediate
+stages $G'$ denotes the same change on the first two blocks, extended
+by the identity on the coordinates added so far.  Likewise we pad
+$\Delta$ by zero.  Two elementary estimates will be useful.  If
+$S_1,S_2$ have norm at most $C\ge1$ in either matrix norm, the
+telescoping identity for powers gives
+\begin{equation}\label{eq:of-powers}
+ \|S_1^h-S_2^h\|\le hC^{h-1}\|S_1-S_2\|\qquad(h\ge1).
+\end{equation}
+If a matrix $E$ is specified by its values on an oblique basis
+$(u_b)$ with dual functionals $(u_b^*)$, then
+\begin{equation}\label{eq:of-price}
+ \|E\|_\#\le\sum_b\|Eu_b\|_1\,\|u_b^*\|_1 .
+\end{equation}
+Indeed $E=\sum_b(Eu_b)u_b^*$ and each summand has total absolute
+entry sum equal to the corresponding product.  Appending standard
+coordinates preserves the old costs and gives cost one for each
+new functional.  We will use \eqref{eq:of-price} only for errors;
+long stretches of shift columns are estimated as partial
+permutations.
+
+Choose $1<\rho\le r$ so close to one that $\rho^d\le2$.
+Index the $B$ ends by $\gamma=(i,\nu)\in F\times\{0,1\}$ and
+assign them the distinct nodes $w_\gamma=1,1/2,\ldots,1/B$ in
+any order.  The endpoint basis is
+\[
+ u_{(i,0),h}=\Pi(b_{i,h},0),\qquad
+ u_{(i,1),h}=\Pi(0,b_{i,h}).
+\]
+It is a basis on the first two blocks and is shifted there by
+$\operatorname{diag}(T,A)$.  Fix a gain $\Lambda>2$ and put
+$b=\Lambda w_\gamma$ for the moment, suppressing $\gamma$.
+Use $d$ rows of length $c>d+2$ at this end.  For positions other
+than the first $d$ positions of row zero take distinct standard
+vectors $\phi_{j,h}$, also distinct across ends.  With positive
+parameters $g,u$ set, for $0\le j<d$, $0\le h<c$,
+\begin{equation}\label{eq:of-triangle}
+ H_{j,h}=
+ \begin{cases}
+ u_{\gamma,h},&j=0,\ h<d,\\
+ b H_{j-1,h+1}+g\phi_{j,h},&j>0,\ j+h<d,\\
+ u\rho^h\phi_{j,h},&j+h\ge d .
+ \end{cases}
+\end{equation}
+Call the initial $d-j$ positions the head of row $j$, and the
+remaining positions its gap.  By triangularity in the row index
+these vectors over all ends form a basis.  Let $W$ shift each array
+in row order, sending its last vector to zero.  Put $n=dc$; thus
+$W^n=0$.  The reference $D_0$ is $\operatorname{diag}(T,A)$ on
+the two old blocks, and on the fresh standard coordinates it shifts
+each new head with weight one and each gap with weight $\rho$,
+terminating each segment separately.  Define $Z_0$ on the old
+endpoint basis by $u_{\gamma,h}\mapsto w_\gamma u_{\gamma,h+1}$
+(zero at $h=d-1$) and set it to zero on all fresh coordinates.
+
+We claim that for every $0<\xi\le1$, using common parameters at all
+ends, with $c$ as large as required,
+\begin{equation}\label{eq:of-cross}
+ \|W-D_0\|_*\le\xi,\qquad
+ \|\Lambda^{-1}W^c-Z_0\|_*\le 2/\Lambda .
+\end{equation}
+For the first inequality the endpoint errors vanish except at
+$h=d-1$, where the error is $H_{0,d}$.  For a fresh head use
+$g\phi_{j,h}=H_{j,h}-bH_{j-1,h+1}$.
+The shift agrees with $D_0$ in its interior; when $j+h=d-1$ the
+error is
+\[
+ g^{-1}(H_{j,h+1}-bH_{j-1,h+2}).
+\]
+Both terms in parentheses are gap vectors with column index at
+most $d$.  Within each gap the weight is exactly $\rho$; its last
+column contributes $H_{j+1,0}/(u\rho^{c-1})$ if there is a next
+row, and zero otherwise.
+
+For the second inequality, set $H_{d,h}=0$.  Then
+$W^cH_{j,h}=H_{j+1,h}$.  On the endpoint basis the difference
+from $\Lambda Z_0$ is $g\phi_{1,h}$ for $h<d-1$ and
+$H_{1,d-1}$ for $h=d-1$.  On a fresh head we have
+\[
+ W^c\phi_{j,h}=g^{-1}(H_{j+1,h}-bH_{j,h+1}).
+\]
+This equals $\phi_{j+1,h}$ if $j+h+1<d$; otherwise the two terms
+are gaps or zero.  Each gap coordinate moves to the same column in
+the next row or to zero.  The exact moves of fresh coordinates
+together form a partial permutation, of norm at most one in both
+coordinates.
+
+In both calculations the remaining errors involve only a bounded
+number of columns per array, independently of $c$.  In auxiliary
+coordinates the same calculations hold verbatim with $G'u_{\gamma,h}$
+in place of $u_{\gamma,h}$: $G'$ fixes all fresh vectors.  Use
+\eqref{eq:of-price} with the larger of the two fixed sets of
+endpoint costs. More explicitly, once $\Lambda$ and $\rho$ are fixed,
+the residual columns have the following bounds in either chart, up
+to constants independent of $c$ and $0<g,u\le1$:
+\[
+\begin{array}{c|cc}
+ \text{source} & W-D_0 & W^c-\Lambda Z_0\ \text{(residual only)}\\ \hline
+ \text{old ends} & u & g+u\\
+ \text{fresh heads} & u/g & u/g\\
+ \text{gap ends} & 1/(u\rho^{c-1}) & 0
+\end{array}
+\]
+Indeed, the gap vectors in the head errors have column index at
+most $d$, while the finite recursion \eqref{eq:of-triangle} bounds
+the $\ell^1$ norms of $H_{j+1,0}$ independently of $c$ and $g\le1$.
+First take $g$ small, then $u$ small with $g$ fixed, and finally
+$c$ large with $u$ fixed. The residuals then cost at most $\xi$ in
+each calculation. Restoring the partial permutation costs at most
+one, so the second bound in \eqref{eq:of-cross} follows from
+$(1+\xi)/\Lambda\le2/\Lambda$.
+
+\subsection{A sparse polynomial and the first concatenation}
+
+For $U_0=U$, $U_1=V$ in $\mathcal W$, read $t_{\gamma,l}$ as
+the $b_{i,l}$ coordinate of $U_\nu b_{i,0}$.  Thus
+$U_\nu|_{K_i}=\sum_{l=B}^{d-1}t_{(i,\nu),l}T_i^l$.
+For each $B\le l<d$ solve
+\[
+ \sum_{s=1}^B c_{l,s}w_\gamma^s=t_{\gamma,l}\quad
+ (\gamma\in F\times\{0,1\}).
+\]
+The coefficient matrix is a Vandermonde matrix with rows multiplied
+by nonzero scalars.  In particular the solution is linear and
+$\sum_{l,s}|c_{l,s}|\le C_0 m_0$, where
+$m_0=\max(\|U\|_\#,\|V\|_\#)$ and $C_0$ depends only on the old
+basis and the nodes.  This follows also by composing the fixed
+inverse matrix with the displayed coordinate readings.
+Use
+\begin{equation}\label{eq:of-sparse}
+ p_{U,V}(z)=\sum_{l=B}^{d-1}\sum_{s=1}^B
+           c_{l,s}\Lambda^{-s}z^{sc+l-s}.
+\end{equation}
+Since $1\le s\le B\le l<d$, every exponent lies in $[c,dc)$
+and $|p_{U,V}|_1\le C_0 m_0/\Lambda$.  Moreover
+\[
+ \sum_{l,s} c_{l,s} Z_0^s D_0^{\,l-s}=\Delta(U,V).
+\]
+Indeed each summand acts on an end by the prescribed weighted
+shift power and kills the additional coordinates since $s\ge1$.
+
+To estimate \eqref{eq:of-sparse}, choose $\xi\le2/\Lambda$.
+The norms $\|D_0\|_*,\|Z_0\|_*$ are bounded independently of
+$c,\Lambda$: only the fixed endpoint matrices and disjoint shifts
+occur.  By \eqref{eq:of-cross} we can fix $C\ge1$ independent of
+$c,\Lambda$ bounding these two norms and those of $W$ and
+$\Lambda^{-1}W^c$.  Replacing one factor at a time gives
+\[
+ \|(\Lambda^{-1}W^c)^s W^{l-s}-Z_0^s D_0^{\,l-s}\|_*
+ \le 2l C^{l-1}/\Lambda .
+\]
+Thus we can make \emph{both} the coefficient sum and
+$\|p_{U,V}(W)-\Delta(U,V)\|_*$ at most $\kappa m_0$,
+simultaneously for every $U,V$, where we take
+\[
+ \kappa=\delta/32\quad\text{in an ordinary step},\qquad
+ \kappa=\delta/8\quad\text{in a writing step}.
+\]
+Choose $\Lambda$ first; we are still free to decrease $\xi$ and
+increase $c$.  In particular take $c>b_*$, where
+$b_*=B'+1$ in an ordinary step and $b_*=B'=B$ in a writing step.
+
+We describe explicitly how small links will be used.  In any fixed
+ordered basis partitioned into chains, suppose the shift has some
+zero weights before the terminal positions.  Replacing all such
+weights by $\theta>0$ changes the operator by $\theta$ times a
+fixed matrix, also in the auxiliary chart.  At every position
+multiply the basis vector by the product of the preceding weights
+in its chain.  The resulting basis has unit shift weights, and the
+span of each suffix is unchanged.  For any fixed integer $n$ and
+$\mu>0$, \eqref{eq:of-powers} lets us require the change in each
+power of degree $<n$ to have norm at most $\mu$ in both charts.
+The parameter $\theta$ can depend on the basis.  If extra zero
+coordinates have just been appended, the reference before linking
+is the previous matrix padded by zero; its positive powers are
+likewise padded by zero.
+
+For each colour concatenate the array for end zero, $n+b_*$
+individual zero coordinates, and the array for end one, in that
+order.  The preceding operation gives a chain of length
+\[
+ l_0=3n+b_* .
+\]
+Both endpoint copies of $K_i$ lie in this chain's span.  Each
+reading sends that span into $K_i$, since the original recursion
+uses only one endpoint colour and fresh coordinates.  The reading
+$F_0$ annihilates all positions from $n$ onwards, and
+$\Pi(0,K_i)$ is contained in the suffix starting at $2n+b_*$,
+numbering from zero.  For an ordinary step now add, for each
+$i\in F'\setminus F$, a separate standard block of length $l_0$,
+initially zero.  Link its positions using the same small-link
+argument, so that these new chains are killed by both readings.
+Denote the current chains in unit shift form by $(u_{i,h})$ and
+their operator by $C_0'$.
+
+\subsection{Relations and corrected readings}
+
+In the diamond, consider the relation $c\le a\vee b$ for the three
+atoms. We would like two new columns of colours $a$ and $b$ to add
+up to an old vector of colour $c$. Exact equality would contradict
+independence of the colours. Instead we arrange cancellation up to a
+small new coordinate. A reading for an ideal containing $a$ but not
+$b$ can use the missing $b$-coordinate to cancel the old $c$-component.
+An ideal containing both atoms already contains $c$, so there is then
+nothing to correct. The following construction does this for every
+finite join at once.
+
+List all pairs $r_0=(i,S)$ with $i\in F'$, $\varnothing\ne S\subseteq
+F'$ and $i\le\bigvee S$.  This last condition says precisely that
+every ideal containing $S$ contains $i$: for the converse use the
+principal ideal generated by $\bigvee S$.  Let $h_0$ be the number
+of pairs, and choose a distinguished $j_0\in S$ for each pair.
+The two constructions use different suffixes:
+\[
+\begin{array}{c|cc}
+ &H&l=l_0-H\\ \hline
+ \text{ordinary}&0&l_0\\
+ \text{writing}&B+2(n-1)&n+2 .
+\end{array}
+\]
+For each pair and each colour $j\in F'$ take a separate length $l$
+block of standard vectors $e_{j,r_0,h}$ with shift weight $t>0$,
+including blocks for $j\notin S$.  For $s>0$ define a map from the
+standard length $l$ block by
+\[
+ X_i e_h=s t^{-h}u_{i,H+h},\qquad 0\le h<l.
+\]
+It intertwines the weight $t$ shift with $C_0'$ since
+$C_0'X_i e_h=tX_i e_{h+1}$ up to the last vector, sent to zero.
+For $\eta>0$ use the following columns, assigned to colour $j$:
+\begin{equation}\label{eq:of-star}
+ c_{j,r_0,h}=
+ \begin{cases}
+ X_i e_h+\eta e_{j_0,r_0,h}
+      -\displaystyle\sum_{j'\in S\setminus\{j_0\}} e_{j',r_0,h},
+      &j=j_0,\\
+ e_{j,r_0,h},&j\ne j_0 .
+ \end{cases}
+\end{equation}
+Together with the preceding basis they form a basis: the sum of
+the participating columns is
+\begin{equation}\label{eq:of-cancel}
+ \sum_{j\in S}c_{j,r_0,h}=X_i e_h+\eta e_{j_0,r_0,h},
+\end{equation}
+which recovers the only missing standard vector.  The direct sum
+of $C_0'$ and all the weight $t$ shifts sends each new column to
+$t$ times its successor or to zero at the end.  Thus the change of
+columns has \emph{not changed this matrix}.  In the auxiliary chart
+the same formulas hold with $u_{i,h}$ replaced by $G'u_{i,h}$.
+For each colour link its preceding chain to its new blocks, in the
+order of the list, and normalize the chains as above.  Denote the
+resulting operator by $C$, on a space $K^o$, with chain length
+$e=l_0+h_0l$.  The reference on the added blocks is zero.  For
+any fixed $\mu>0$ choose $0<t<\min(1,\mu/2)$, so the change from
+zero to the independent shifts in each positive power is at most
+$\mu/2$.  After fixing $s,\eta$ we can choose the final links so
+small that the change of every power of degree $<n$ in this whole
+attachment is at most $\mu$.  In particular no inverse of the
+tilted basis multiplies the error already made in the preceding
+steps.
+
+Let $K^o_j$ be the colour spaces at this point. Fix a total ordering
+of the finite set $F'$ for making choices. For an ideal $I$ put
+$A_0=I\cap F'$. Define a linear map $Q$ from the new relation
+blocks into the space preceding their attachment.  For each
+$r_0=(i,S)$ for which some member of $S\setminus\{j_0\}$ is absent
+from $A_0$, take the first such member $j_*$ in this ordering and send
+$e_{j_*,r_0,h}$ to $X_i e_h$.  Send all other standard vectors
+to zero.  Add $Q$ to the projection discarding these blocks.
+On selected non-distinguished columns the resulting map is zero.
+If $j_0\in A_0$ but $S\not\subseteq A_0$, the negative coefficient
+of the missing member cancels $X_i e_h$ exactly.  If
+$S\subseteq A_0$, the image of the distinguished column is
+$X_i e_h$, in colour $i\in A_0$.  These cases cover all selected
+columns, and the projection is unchanged on the preceding space.
+Composing with $F_\nu$ now gives \eqref{eq:of-retract} on $K^o$:
+inclusion follows from the preceding colour readings, and the
+reverse inclusion follows from $JK_i\subseteq K_i^o$ and
+$F_\nu J=\mathrm{Id}$.  More explicitly $E$ consists of $F_\nu Q$
+on the relation blocks and zero elsewhere.  Hence $EJ=0$ and
+$E(G')^{-1}=E$.  All $F_\nu Q$ and $GF_\nu Q$ are $s$ times fixed
+matrices once $t$ is chosen.  There are only finitely many traces,
+so choose $s>0$ making every such norm at most $\beta/8$.
+This bound is independent of $\eta$.
+
+We next prescribe an arbitrary error $\gamma_0>0$.  Put
+$P_0x=Jx$ in the ordinary case and $P_0x=\Pi(0,x)$ in the writing
+case.  For $i\in F$, $P_0K_i$ lies in the suffix starting at $H$
+of the preceding chain $i$; this uses $2n+B=H+2$ in the writing
+case.  For $r_0=(i,S)$ with $i\in F$, let $R_i:K\to\mathbb C^l$
+read the coordinates of $P_0x$ along $u_{i,H+h}$, dividing the
+$h$th one by $st^{-h}$.  In particular $X_iR_ix=P_0x$ on $K_i$.
+Multiply \eqref{eq:of-cancel} by these coordinates and sum over
+$h$.  The extra term is
+\[
+ E_{r_0}x=\eta\sum_{h<l}(R_ix)_h e_{j_0,r_0,h}.
+\]
+All the $R_i$ are now fixed, so we may take $\eta>0$ small enough
+that $\|E_{r_0}\|_\#\le\gamma_0$ for every pair.  Every column
+$c_{j,r_0,h}$ is in the suffix starting at $H$ of the final chain
+$j$, because its position is at least $l_0$ and normalization
+preserves suffix spans.  On a unit shift chain this suffix is
+precisely $C^H K^o_j$.  Choose a preimage in $K^o_j$ under $C^H$
+for each column and combine the preimages with coefficients $R_ix$.
+This gives linear maps $D_{j,r_0}:K\to K^o_j$ satisfying
+\begin{equation}\label{eq:of-deep}
+ C^H\sum_{j\in S} D_{j,r_0}x
+       =P_0x+E_{r_0}x\qquad(x\in K_i).
+\end{equation}
+No bound on these preimages is required.
+
+In the ordinary case take $\gamma_0=\varepsilon$.  Equation
+\eqref{eq:of-deep} with $H=0$ proves \eqref{eq:of-join} at this
+stage.  In the writing case the tolerance $\gamma_0$ will be chosen
+below.  The dimension of $K^o$, its coordinate change and its
+readings were fixed \emph{before} this choice. In the writing step
+only, we also have
+\begin{equation}\label{eq:of-erase}
+ F_0 C^n=0,\qquad F_0 K_j^o\subseteq K_j
+                   \quad(j\in F).
+\end{equation}
+Indeed $H=B+2(n-1)\ge n$ and all columns added in
+\eqref{eq:of-star} have their preceding component in that suffix,
+where $F_0$ vanishes.  Thus the entire suffix from position $n$
+is killed, and the earlier columns have the original colour reading.
+
+Here are the budgets through this stage.  Let
+$D^o$ be $D_0$ with zero on every additional block and put
+\[
+ \sigma=\begin{cases}
+ \min(\zeta/4,3/2-r)&\text{in an ordinary step},\\
+ \zeta&\text{in a writing step}.
+ \end{cases}
+\]
+We can arrange
+\begin{equation}\label{eq:of-stage}
+\begin{aligned}
+ \|q(C)-q(D^o)\|_*&\le \sigma |q|_1\quad(\deg q<d),\\
+ \|p_{U,V}(C)-\Delta(U,V)\|_*&\le
+ \begin{cases}
+ \delta m_0/4&\text{ordinary},\\
+ \delta m_0/2&\text{writing}.
+ \end{cases}
+\end{aligned}
+\end{equation}
+In fact there are at most three changes after the arrays: the first
+concatenation, the addition of new colours when needed, and the
+attachment of the relation columns.  Take $0<\mu\le1$ so small
+that $4\mu\le1$ and
+$4\mu j(r+1)^{j-1}\le\sigma$ for $1\le j<d$.
+Use $\xi\le\mu$ for the arrays and a budget $\mu$ per change for
+all powers below $n$.  The one-step error relative to $D^o$ is
+at most $4\mu$ and $\|D^o\|_*\le r$, so
+\eqref{eq:of-powers} gives the low-degree bound.  For the sparse
+polynomial each change costs at most $\mu |p_{U,V}|_1$ because its
+degrees are positive and below $n$.  Adding the initial error gives
+at most $(1+3\mu)\kappa m_0$, sufficient for \eqref{eq:of-stage}.
+This proves the common matrix estimates for a writing step with
+$K'=K^o$, $T'=C$, $d'=e$: the coefficient sum still costs only
+$\delta m_0/8$.  The shift blocks have powers of norm at most
+$\rho^j\le2$ for $0<j<d$.  The chain length $e\ge3dc+b_*$
+gives the required strict inequalities.
+
+\subsection{The affine return in an ordinary step}
+
+In this subsection $\|C\|_*\le r+\sigma\le3/2$.  We use a second
+array, this time rectangular, with one copy per colour rather than
+per endpoint.  Denote the chain basis of $C$ by $(v_{i,h})$.
+Choose $1<\rho_1\le r$ with $\rho_1^e\le2$.  The row indices are
+$0,\ldots,m_1$, with $m_1\ge1$, and the common length is $k>e+2$,
+a multiple of $M$.  Suppressing the colour index and using distinct
+fresh standard vectors $\psi_{j,h}$ at all positions except the
+old head, define
+\begin{equation}\label{eq:of-rectangle}
+\begin{aligned}
+ H_{0,h}&=v_{i,h} &&(h<e),\\
+ H_{j,h}&=\alpha H_{j-1,h}+\omega H_{j-1,h+1}+g_j\psi_{j,h}
+                    &&(1\le j\le m_1,\ h<e),\\
+ H_{j,h}&=u_1\rho_1^h\psi_{j,h} &&(e\le h<k).
+\end{aligned}
+\end{equation}
+Here $g_1,u_1>0$ and $g_j=g_1 4^{j-1}$ for $j\ge1$.
+Again the basis is triangular by rows.  Denote
+its shift in row order by $Y$ and let $D_1=C\oplus L_1$ be the
+reference, where $L_1$ is a direct sum of independent shifts on
+fresh heads of weight one and gaps of weight $\rho_1$.
+The new length is $d'=(m_1+1)k$.  Denote the coordinate inclusion
+of $K^o$ by $J_o$.
+
+We show, in the physical and auxiliary coordinates separately with
+the same parameters, that
+\begin{equation}\label{eq:of-return}
+\begin{aligned}
+ \|q(Y)-q(D_1)\|_\#&\le\sigma |q|_1\qquad(\deg q<e),\\
+ \|Y^kJ_o-J_o(\alpha\,\mathrm{Id}+\omega C)\|_\#&\le\sigma,
+ \qquad\|Y^k\|_\#\le20 .
+\end{aligned}
+\end{equation}
+Here $C,Y$ in the auxiliary calculation are the conjugate
+matrices, and $v_{i,h}$ are replaced by their auxiliary images.
+The extension of the intermediate change by the identity on the
+new coordinates sends the full physical array to this auxiliary
+array by \eqref{eq:of-rectangle}.
+
+On the old head the $k$th power sends $H_{0,h}$ to $H_{1,h}$;
+its error from the indicated affine operator is
+$g_1\psi_{1,h}$ plus, only for $h=e-1$, the term
+$\omega H_{0,e}$.  As soon as $u_1\rho_1^e\le g_1$, the
+$\ell^1$ norm of each such error is at most $(1+|\omega|)g_1$.
+By \eqref{eq:of-price} choose $g_1$ small enough to give an error
+at most $\min(1,\sigma)$ for the old columns in both charts.
+The number of rows can still be chosen arbitrarily large.
+
+On gap coordinates $Y^k$ moves down one row or gives zero.  On
+fresh head coordinates subtract the preceding row terms in
+\eqref{eq:of-rectangle} and apply $Y^k$.  For $1\le j<m_1$ this
+yields $Y^k\psi_{j,h}=4\psi_{j+1,h}$, including at $h=e-1$.
+The moves just described have disjoint destinations and together
+cost at most four.  In the last head we obtain instead
+\begin{equation}\label{eq:of-last}
+ Y^k\psi_{m_1,h}
+   =-(\alpha H_{m_1,h}+\omega H_{m_1,h+1})/g_{m_1}\qquad(h<e).
+\end{equation}
+To control this boundary include the first gap column in each
+row.  Let $\mathcal H_j$ be the rectangular matrix with columns
+$H_{j,h}$ over all colours and $0\le h\le e$.  Let $b_j$ be the
+larger of the two $\#$ norms, using the same standard input
+coordinates for the two matrices.  Under
+$u_1\rho_1^e\le\min(1,g_1)$ we have $b_0\le C_1$ for a constant
+depending only on the intermediate bases.  In passing from row
+$j-1$ to row $j$ the two old terms are obtained by selecting
+columns without repetitions, filling the last column with zero.
+The new part occupies distinct standard coordinates with weights
+$g_j$ or $u_1\rho_1^e$.  Hence
+\[
+ b_j\le 2b_{j-1}+g_j,\qquad
+ b_{m_1}\le 2^{m_1} C_1+
+     g_{m_1}\sum_{h=0}^{m_1-1}2^{-h}
+ \le 2^{m_1} C_1+2g_{m_1}.
+\]
+Choose $m_1$ so large that $2^{m_1}C_1\le g_{m_1}$, possible
+since $g_{m_1}=4^{m_1-1}g_1$.  Equation \eqref{eq:of-last}
+then costs at most $2b_{m_1}/g_{m_1}\le6$, for all colours
+together.  Adding the embedded affine matrix, its error, the
+coordinate moves and this boundary gives
+\[
+ \|Y^k\|_\#\le |\alpha|+\tfrac32|\omega|+1+4+6\le20 .
+\]
+
+It remains to meet the low-power budget without changing these
+decisions.  The old head contributes only $H_{0,e}$ at its last
+column to $Y-D_1$.  Inside a new head the preceding row terms
+cancel after one shift, except at the last column, where the error
+is
+\[
+ \frac{H_{j,e}-\alpha H_{j-1,e}-\omega H_{j-1,e+1}}{g_j}.
+\]
+These are gap vectors, so with $g_1,m_1$ fixed all these costs
+can be made arbitrarily small by decreasing $u_1$.
+The remaining errors are $H_{j+1,0}/(u_1\rho_1^{k-1})$ at gap
+ends preceding another row.  For fixed parameters other than $k$
+the numerators have bounded $\ell^1$ norms in either chart, by
+\eqref{eq:of-rectangle} restricted to columns $0,\ldots,e$.
+There are only $|F'|m_1$ such ends.  Thus \eqref{eq:of-price}
+allows $k$ to be any sufficiently large multiple of $M$.
+Since $\|D_1\|_\#\le3/2$, the one-step error can be made small
+enough for \eqref{eq:of-powers} to give the first line of
+\eqref{eq:of-return}.  This proves all the estimates there.
+
+Set $T'=Y$.  To verify \eqref{eq:of-low}, compare successively
+with $C\oplus L_1$ and $D^o\oplus L_1$.  The cost is at most
+$2\sigma |q|_1$ for degrees below $d\le e$.  The new block $L_1$
+has powers of norm at most two up to degree $e$.
+The reference $D^o$ acts on the embedded original coordinates by
+$T$ in physical coordinates and by $A$ in auxiliary coordinates.
+Restricting the second line of \eqref{eq:of-return} to these
+coordinates and using \eqref{eq:of-stage} at degree one costs at
+most $(1+|\omega|)\sigma\le\zeta$.  This gives
+\eqref{eq:of-affine} because restriction to coordinate columns
+does not increase the $\#$ norm.  Finally the degree of
+$p=p_{U,V}$ is below $n\le e$.  In either chart,
+\[
+ \|p(Y)-\Delta(U,V)\|_\# + |p|_1
+ \le \delta m_0/4+(\sigma+2+1)|p|_1\le\delta m_0 .
+\]
+The term $2|p|_1$ bounds $p(L_1)$; the coefficient sum from the
+arrays was at most $\delta m_0/32$.
+The old head of each array contains the entire intermediate chain.
+Conversely, discarding the fresh coordinates sends each array
+into the intermediate colour by \eqref{eq:of-rectangle}.
+Consequently the old inclusions and \eqref{eq:of-join} persist
+by padding the witnesses with zeros, and \eqref{eq:of-retract}
+persists by first discarding the fresh coordinates.  This finishes
+the ordinary step.
+
+\subsection{Lipschitz interpolation in a nilpotent algebra}
+
+The writing step will use the following form of division by a
+vector on a chain.  The first nonzero coefficient need not have a
+locally constant index.  In particular, pointwise division alone
+would give no estimate on differences of errors. The device in the
+proof is to write $Z=w+v$, where $w$ is the short initial part and
+$v$ the remaining part. Multiplying by $v-w$ leaves $v^2-w^2$.
+On the region where $w$ is small the quadratic error $w^2$ is small
+even in Lipschitz norm after applying a cutoff. Off that region we
+can start again with a shorter initial part.
+
+\begin{lemma}\label{lem:of-interp}
+Let $\mathcal A$ be a commutative unital complex normed algebra
+with $\|1\|=1$, and let $s\in\mathcal A$ satisfy $s^e=0$.
+On a metric space let $z_0,\ldots,z_{e-1}$ be bounded Lipschitz
+complex functions, and $D$ a bounded Lipschitz $\mathcal A$-valued
+field.  Write
+\[
+ w_j=\sum_{h<j} z_h s^h,\qquad Z=w_e.
+\]
+Suppose $0\le k_0<e$, $H\ge B+2k_0$, and for some $b>0$ we have
+$\|w_{k_0+1}(x)\|\ge b$ wherever $D(x)\ne0$.  For any $\epsilon>0$
+there is a bounded Lipschitz $\mathcal A$-valued field $P_1$,
+zero wherever $D$ is zero, with
+\[
+ \|s^H D-s^B P_1 Z\|_{\mathrm{BL}}\le\epsilon .
+\]
+\end{lemma}
+
+\begin{proof}
+We prove the conclusion by induction on $j=k_0$, allowing $D,b$
+and $\epsilon$ to change.  At the current index write
+\[
+ w=w_j,\quad Z=w+v,\quad
+ v=s^j u,\quad
+ u=z_j+s\,u_1,\quad
+ u_1=\sum_{j<h<e} z_h s^{h-j-1}.
+\]
+Where $D\ne0$ and $\|w\|\le b/2$, the next coefficient satisfies
+$|z_j|\,\|s^j\|\ge b/2$.  Put $b_1=b/(4(1+\|s^j\|))$.
+Define
+\[
+ r(z)=\begin{cases}
+       (1-\chi_{b_1}(|z|))/z,&z\ne0,\\
+       0,&z=0,
+      \end{cases}
+ \qquad
+ a=r(z_j),\qquad G_1=a\sum_{h=0}^{e-1}(-s u_1 a)^h .
+\]
+The function $r$ is bounded by $1/b_1$ and is
+$2/b_1^2$-Lipschitz.  Indeed, if both arguments are in the inner
+disk the difference vanishes.  Otherwise expand the difference
+using the reciprocal of an argument outside that disk in the term
+with the cutoff difference.  This term costs at most
+$|z-z'|/b_1^2$; the reciprocal difference occurs only if both
+moduli exceed $b_1$, when it has the same bound.  Hence $G_1$ is
+bounded Lipschitz, since products of bounded Lipschitz fields are
+bounded Lipschitz.  On the indicated region $|z_j|\ge2b_1$, so
+$az_j=1$, and the finite geometric sum gives $G_1u=1$.
+It follows that for
+\[
+ F_* =s^{H-B-2j}D G_1^2,\qquad L_*=s^B F_*,
+\]
+we have $L_*v^2=s^H D$ whenever $\|w\|\le b/2$, also at the
+zeros of $D$.
+
+For $0<t<b/4$ let $\chi=\chi_t(\|w\|)$ pointwise.  Then
+\begin{equation}\label{eq:of-square}
+ s^H D-s^B\chi F_*(v-w)Z
+    = L_* \chi w^2+s^H(1-\chi)D .
+\end{equation}
+The square is crucial here.  The map
+$x\mapsto\chi_t(\|x\|)x^2$ has sup norm at most $4t^2$ and
+Lipschitz constant at most $8t$.  To see this, if one argument has
+norm at most $2t$, use its square in the term with the cutoff
+difference, giving $4t\|x-y\|$.  The second term is zero unless
+the other argument also has norm at most $2t$, in which case
+$\|x^2-y^2\|\le4t\|x-y\|$.  Outside the two balls both values
+are zero.  Consequently
+\[
+ \operatorname{Lip}(L_* \chi w^2)
+ \le4t^2\operatorname{Lip}(L_*)+
+    8t\sup_x\|L_*(x)\|\operatorname{Lip}(w).
+\]
+Choose $t$ so small that the first term on the right of
+\eqref{eq:of-square} has $\mathrm{BL}$ norm at most $\epsilon/2$.
+This is possible because $G_1$ was chosen using $b$, independently
+of $t$.
+
+The new target $D'=(1-\chi)D$ is bounded Lipschitz and vanishes
+unless $\|w_j\|>t$ and $D\ne0$.  If $j=0$, then $w_0=0$ and this
+target is zero.  Otherwise the inductive hypothesis at $j-1$ with
+threshold $t$ and tolerance $\epsilon/2$ supplies a multiplier
+$Q$ for $D'$; take $Q=0$ in the base case.
+Now $P_1=\chi F_*(v-w)+Q$ has the required zero set and the
+claimed estimate by \eqref{eq:of-square}.
+\end{proof}
+
+We record the resulting statement on a chain of the actual
+writing operator $C$.  Let $z,y$ be bounded Lipschitz vector
+fields with values in $K^o_j$, and suppose $\|F_0 z(x)\|_\infty$
+is bounded below by a positive constant wherever $y(x)\ne0$.
+Then for every $\epsilon>0$ there is a bounded Lipschitz
+operator field $U$ with values in $C^B\mathbb C[C]$, zero wherever
+$y$ is zero, such that
+\begin{equation}\label{eq:of-lane}
+ \|C^H y-Uz\|_{\mathrm{BL}}\le\epsilon .
+\end{equation}
+To see this use $\mathcal A=\mathbb C[C]$ with the induced
+operator norm, $s=C$ and $k_0=n-1$.  For the initial chain vector
+$v_j$ write
+$z(x)=Z(x)v_j$, $y(x)=D(x)v_j$ using the coefficients in this
+chain of length $e$.  These coefficients are bounded Lipschitz
+by finite-dimensional linearity, and vanish for a zero vector.
+By \eqref{eq:of-erase}, $F_0 z(x)=F_0 w_n(x)v_j$.  A lower bound
+$b$ for the left hand side in norm thus gives the lower bound
+$b/(1+\|F_0\|\|v_j\|_\infty)$ for $\|w_n(x)\|$ wherever
+$D(x)\ne0$.  Since $H=B+2(n-1)$, Lemma~\ref{lem:of-interp}
+applies.  Evaluate its error at $v_j$, first dividing the requested
+tolerance by $1+\|v_j\|_\infty$, and put $U=C^B P_1$.  This gives
+\eqref{eq:of-lane}.
+
+\subsection{Writing from a finite collection of targets}
+
+We return to $K'=K^o$, $T'=C$ in the writing case.  It remains
+to choose the tolerance $\gamma_0$ in \eqref{eq:of-deep} and
+produce the fields in \eqref{eq:of-write}.  First consider a
+bounded Lipschitz field $v_*:K'\to K_i$ vanishing off a compact
+set $\mathcal K$ on which
+\begin{equation}\label{eq:of-avoid}
+ F_0 x\notin K(I)\quad\text{for every ideal }I\text{ with }i\notin I .
+\end{equation}
+The claim is that we can prescribe any tolerance $\epsilon>0$
+and obtain $V_*:K'\to\mathcal W'$ bounded Lipschitz, zero
+wherever $v_*$ is zero, with
+\begin{equation}\label{eq:of-target}
+ \|x\mapsto\Pi(0,v_*(x))-V_*(x)x\|_{\mathrm{BL}}\le\epsilon.
+\end{equation}
+Only finitely many such requests will be made, and their tolerances
+will depend on the dimension but not on the final chains.
+
+Write $P_j$ for the old projection onto $K_j$ along the other
+colours.  For $x\in\mathcal K$ let $S_x$ consist of the colours
+with $P_j F_0 x\ne0$.  This set is nonempty by
+\eqref{eq:of-avoid} with $I=\{0\}$.  Since $F_0x$ belongs to the
+space of the principal ideal generated by $\bigvee S_x$, we have
+$i\le\bigvee S_x$.  Thus at every point there is a listed pair
+$(i,S)$ for which all involved projections are nonzero.
+By compactness choose $b>0$ such that at every point of $\mathcal K$
+some such pair satisfies $\|P_j F_0 x\|_\infty\ge2b$ for all
+$j\in S$.  Indeed the maximum over these pairs of the minimum of
+their participating norms is continuous and strictly positive
+there; an empty $\mathcal K$ gives the zero request.
+Order the pairs with first entry $i$, and set
+\[
+\begin{aligned}
+ a_{r_0}(x)&=\prod_{j\in S}
+       (1-\chi_b(\|P_j F_0 x\|_\infty)),\\
+ \theta_{r_0}&=a_{r_0}\prod_{r_1<r_0}(1-a_{r_1}),\qquad
+ v_{r_0}=\theta_{r_0}v_* .
+\end{aligned}
+\]
+All the weights $\theta_{r_0}$ are bounded Lipschitz.  Their sum
+$1-\prod_{r_0}(1-a_{r_0})$ equals one on $\mathcal K$, so
+$\sum_{r_0}v_{r_0}=v_*$ everywhere.  Moreover, where
+$v_{r_0}\ne0$ all its participating norms are at least $b$.
+The number
+$A_*=\sum_{r_0}\|v_{r_0}\|_{\mathrm{BL}}$ is independent of the
+final chains.  Require
+\[
+ 0<\gamma_0\le\frac{\epsilon}{2(1+A_*)}.
+\]
+For finitely many requests take the minimum of the positive bounds
+(or any positive value if there are none).  We may now complete
+the geometry and fix $C$, including the final links.
+
+Let $P'_j$ denote the resulting colour projections.  We have
+$F_0P'_j=P_jF_0$ by \eqref{eq:of-erase} and the two direct sums.
+To use bounded input fields on all of $K'$, choose $b_2>0$ so
+that $\mathcal K$ is contained in the closed sup norm ball of
+radius $b_2$ and put
+$x^\flat=\chi_{b_2}(\|x\|_\infty)x$.
+This map is bounded and $3$-Lipschitz: if one argument is within
+radius $2b_2$ use that argument in the cutoff difference term,
+and if neither is, both images vanish.
+For each $r_0=(i,S)$ and $j\in S$ apply \eqref{eq:of-lane} to
+\[
+ z(x)=P'_j x^\flat,\qquad y(x)=D_{j,r_0}v_{r_0}(x).
+\]
+If $y(x)\ne0$ then $x^\flat=x$ and
+$\|F_0z(x)\|_\infty=\|P_jF_0x\|_\infty\ge b$, as required.
+Choose individual tolerances with sum at most $\epsilon/2$, and
+call the resulting fields $U_{j,r_0}$.  Put
+\[
+ V_*(x)=\sum_{r_0=(i,S)}\sum_{j\in S} U_{j,r_0}(x)P'_j.
+\]
+Each summand acts on one colour by a polynomial with no powers
+below $B$ and acts as zero on the others.  Powers at or above
+$e$ can be discarded by nilpotence.  Hence $V_*$ has values in
+$\mathcal W'$ and is bounded Lipschitz; the fixed projections
+may have large norms, but they do not multiply the errors in
+\eqref{eq:of-lane}.  Each summand vanishes wherever $v_*$ does,
+so $V_*(x)x^\flat=V_*(x)x$ everywhere.  Summing
+\eqref{eq:of-lane} and using \eqref{eq:of-deep} leaves, in
+addition to the interpolation errors, the field
+$\sum_{r_0}E_{r_0}v_{r_0}$ of $\mathrm{BL}$ norm at most
+$\gamma_0 A_*$.  This proves \eqref{eq:of-target}.
+
+\subsection{A single choice for all exponents and signals}
+
+For a listed $(i,v)$ define
+\[
+ \mathcal M_i=\bigcup_{I:\,i\notin I} K(I),\qquad
+ d_i(x)=\operatorname{dist}_\infty(F_0 x,\mathcal M_i).
+\]
+This is distance to a nonempty finite union of closed subspaces,
+since only the traces on $F$ matter and the ideal $\{0\}$ is
+allowed.  The distance is Lipschitz as a function of $x$.
+Every permitted $g$ satisfies $0\le g(F_0 x)\le\lambda d_i(x)$
+by taking the infimum of its Lipschitz estimates against
+$\mathcal M_i$.  Take the following single target for this pair:
+\[
+ v_*(x)=\chi_{2R}(\|x\|_\infty)
+       (1-\chi_{1/(4\lambda)}(d_i(x)))\,v .
+\]
+It is bounded Lipschitz and vanishes off the compact set
+$\{\|x\|_\infty\le4R,\ d_i(x)\ge1/(4\lambda)\}$, which satisfies
+\eqref{eq:of-avoid}.  Whenever
+\[
+ \phi(x)=\chi_R(\|x\|_p)\,w f(g(F_0 x))
+\]
+is nonzero we have $\|x\|_\infty\le2R$ and
+$d_i(x)\ge1/(2\lambda)$, hence $v_*(x)=v$.
+
+Put $m'=\dim K'$ and choose
+$C_2\ge\max(1,\|G'\|_\#,\|(G')^{-1}\|_\#)$.  In the sup norm
+the scalar fields $\phi$ all have $\mathrm{BL}$ norm at most
+\[
+ K_*=1+m'/R+2\lambda\|F_0\|_{\infty\to\infty},
+\]
+since $f$ is $2$-Lipschitz and $\|x\|_p\le m'\|x\|_\infty$.
+For either norm $\nu$ in the writing assertion,
+$\nu(x)\le C_2 m'\|x\|_\infty$ and
+$\|x\|_\infty\le C_2\nu(x)$.  Thus for a vector field $h$,
+\[
+ \|h\|_{\mathrm{BL}(\nu)}
+ \le C_2^2 m'\|h\|_{\mathrm{BL}} .
+\]
+Use \eqref{eq:of-target} for the finite list with
+$\epsilon=\tau/(2K_* C_2^2 m')$.  All constants in this request
+are available before the last choice of geometry.  In particular the chain length, coordinates, readings and $G'$ precede
+the cutoff targets and their tolerances. The resulting projection and
+field norms enter later estimates only. Given $p,w,g$
+afterwards, set $V(x)=\phi(x)V_*(x)$.  The error in
+\eqref{eq:of-write} is identically
+$\phi(x)(\Pi(0,v_*(x))-V_*(x)x)$, including where $\phi=0$.
+The product rule for differences bounds its sup norm and
+Lipschitz constant by $2K_*\epsilon$ in the default norms, hence
+by $\tau$ in both requested norms.  The same rule gives
+$\|V\|_{\mathrm{BL}}\le2K_*\|V_*\|_{\mathrm{BL}}$.  Taking the
+maximum over the finite list and zero gives $N$.  The radial
+cutoff supplies the support bound.  This completes the proof of
+Theorem~\ref{thm:finite}.

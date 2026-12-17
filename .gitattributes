@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.pdf binary
+# Preserve the byte-level checksums of the manuscript supplements.
+papers/R3/** -text
+papers/*.zip binary

@@ -1,3 +1,29 @@
+# Invariant subspaces and nilpotent approximation
+
+**Hantao Liu · Four preprints · 17 December 2026 · R3**
+
+[Download all four papers with LaTeX, Lean proofs and verification scripts](papers/Hantao-Liu-Four-Papers-Author-R3.zip) · [SHA-256](papers/Hantao-Liu-Four-Papers-Author-R3.zip.sha256) · [Reproduction guide and theorem index](papers/R3/README.md)
+
+| Preprint | Pages | Sources | Formal supplement |
+|---|---:|---|---|
+| [Orbit closures and closed invariant sets for one matrix on sequence spaces](papers/R3/orbit/paper/orbit-classification.pdf) | 30 | [LaTeX](papers/R3/orbit/paper) | [Lean](papers/R3/orbit/lean) |
+| [Finite lattices of invariant subspaces of a single quasinilpotent operator](papers/R3/finite/paper/finite.pdf) | 12 | [LaTeX](papers/R3/finite/paper) | [Lean](papers/R3/finite/lean) |
+| [Nilpotent approximation and quasinilpotent lifting in C*-algebras](papers/R3/cstar/paper/cstar-merged.pdf) | 9 | [LaTeX](papers/R3/cstar/paper) | [Lean](papers/R3/cstar/lean) |
+| [Nilpotent approximation of a compact weighted shift](papers/R3/shift/paper/shift.pdf) | 3 | [LaTeX](papers/R3/shift/paper) | [Lean](papers/R3/shift/lean) |
+
+The first two papers realize prescribed lattices with different dynamics. In the orbit construction, a subsequence of powers converges strongly to the identity. In the finite-lattice construction, the powers converge to zero in norm. The third paper brings the approximation and lifting arguments together. The fourth studies how the order of nilpotence constrains approximation of a compact shift.
+
+The [R3 directory](papers/R3) contains the current manuscripts and their matching supplements. The orbit paper now includes the order-theoretic converses in Section 8. The C*-algebra paper supersedes the two separate drafts. For the earlier versions, see the [archived snapshot](https://github.com/liushanshan999/invariant-subspace-lattices/tree/3e18114d8d5091d58bd8a8c5a93e1d38b5d295ae).
+
+These are AI-assisted preprints. Each paper includes a disclosure and describes the scope of its formalization. For R3 the Lean sources were matched by SHA-256 to earlier successful builds; Lean was not rerun for this editorial revision. The records concern the formal statements and do not establish priority or external peer review.
+
+## Earlier manuscripts and research notes
+
+The material below describes previous versions. Use the table above for the current papers and reproduction instructions.
+
+<details>
+<summary>Previous repository overview</summary>
+
 # Orbit closures and closed invariant sets for one matrix on sequence spaces
 
 **15 December 2026 · Complex sequence spaces · Lean 4.22.0**
@@ -117,3 +143,5 @@ The [family version](operator-powers/reflexive-finite.md) uses several operators
 The [weighted interval construction, §7](operator-powers/lp-join.md) and [endpoint argument](operator-powers/interpolation-join.md) study compatible actions on the same nonatomic unit interval. For $L^p(0,1)$ with $1\le p<\infty$, the proposed classification concerns norm-closed subspaces. For $L^\infty(0,1)$ it concerns **weak-star closed** subspaces only. The general function-lattice hypotheses and the topology used there are in §1 of the endpoint argument. This is a different construction from a prescribed operator on the scalar sequence space $\ell^1$.
 
 The [supplementary derivations](notes/) are AI-assisted cross-checks, not external reviews. See [references and scope](references.md) for related work and [verification notes](VERIFICATION.md) for the checks. The separate finite-lattice theorem does not imply the countable, analytic or function-space extensions. The orbit classification has its own theorem and verification section above.
+
+</details>
