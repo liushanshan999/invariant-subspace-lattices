@@ -1,0 +1,181 @@
+{
+  "check": "R3: source hashes matched to the successful build recorded here. Lean was not rerun for the editorial revision.",
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exitCode": 0,
+  "moduleCount": 1,
+  "publicDeclarations": 32,
+  "modules": {
+    "NilpotentRates": {
+      "sourceSHA256": "204612642e98a8df6ce689f2cf7201e7cd548ef712f792f6d33084a78b7a4180",
+      "exitCode": 0,
+      "axioms": {
+        "NilpotentRates.hilbert_setting": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.W_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.W_succ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.W_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.wt_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.wt_anti": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.front_est": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.back_est": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.truncation_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.truncation_compact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.truncation_error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.truncation_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.truncation_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.compact_W": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.not_nilpotent_W": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.spectrum_W": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.cone_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.find_vector": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.gap_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.zeros": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.tail_power": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.quasi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.explicit_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.root_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.liminf_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.apostol_salinas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.distance_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.distance_root_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.growing_orders": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.original_order_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.problem_one": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "NilpotentRates.main_result": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

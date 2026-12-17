@@ -1,3 +1,26 @@
+# Invariant-subspace and nilpotent-approximation preprints
+
+**Hantao Liu and Qing Guo · 17 December 2026 · R4**
+
+[Download the four author-approved papers with LaTeX and Lean supplements](papers/Hantao-Liu-Qing-Guo-Four-Papers-Author-R4.zip) · [SHA-256](papers/Hantao-Liu-Qing-Guo-Four-Papers-Author-R4.zip.sha256) · [Reproduction guide](papers/R4/README.md)
+
+Both authors contributed equally and share first authorship on all four manuscripts.
+
+| Preprint | Pages | PDF | LaTeX and Lean sources |
+|---|---:|---|---|
+| Orbit closures and closed invariant sets for one matrix on sequence spaces | 30 | [PDF](papers/R4/orbit/paper/orbit-classification.pdf) | [sources](papers/R4/orbit) |
+| Finite lattices of invariant subspaces of a single quasinilpotent operator | 12 | [PDF](papers/R4/finite/paper/finite.pdf) | [sources](papers/R4/finite) |
+| Nilpotent approximation and quasinilpotent lifting in C*-algebras | 9 | [PDF](papers/R4/cstar/paper/cstar-merged.pdf) | [sources](papers/R4/cstar) · [arXiv upload ZIP](papers/R4/arXiv-cstar-upload.zip) · [arXiv preview](papers/R4/arXiv-cstar-preview.pdf) |
+| Nilpotent approximation of a compact weighted shift | 3 | [PDF](papers/R4/shift/paper/shift.pdf) | [sources](papers/R4/shift) |
+
+R4 updates the author list and first-authorship note. The mathematical statements and AI-use disclosures are unchanged from R3. Lean source hashes and prior build records are included; the formal projects were not rerun for this authorship-only revision.
+
+These are AI-assisted preprints. Formal verification applies to the recorded Lean statements; it does not establish publication priority or external peer review. See the [previous R3 version](https://github.com/liushanshan999/invariant-subspace-lattices/tree/00f4fceee76e05bce6d76c043e1057c9dbe4d5f8/papers/R3).
+
+---
+
+## Earlier repository notes
+
 # Invariant subspaces and nilpotent approximation
 
 **Hantao Liu · Four preprints · 17 December 2026 · R3**

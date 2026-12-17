@@ -1,0 +1,236 @@
+\section{A countability obstruction for compact generators}
+\label{sec:thin}
+
+Theorem~\ref{thm:main} uses a countable semilattice, although its
+ideal lattice may be uncountable. We now ask when countability of
+the compact generators is forced by separability. This is a question
+about \emph{all} representations of the lattice, including operators
+whose orbit closures need not be linear. In particular, the countable
+list of colours in our construction gives no necessity argument.
+The obstruction
+follows from a theorem of Harrington, Marker and Shelah
+\cite[Theorem~5.1]{HMS}. We give a direct proof as well, since the
+construction of the limiting subspaces is useful for the formalization.
+
+\begin{definition}
+An element $k$ of a complete lattice is compact if, whenever
+$k\leq\sup A$, there is a finite $A_0\subseteq A$ with
+$k\leq\sup A_0$. The lattice is algebraic if every element is the
+supremum of the compact elements below it. Write $K(L)$ for the set of
+compact elements. An \emph{attainable} lattice is one order-isomorphic
+to the full lattice of closed invariant linear subspaces of a bounded
+linear operator on some separable complex Banach space.
+\end{definition}
+
+\begin{theorem}[Countability dichotomy]
+\label{thm:compact-dichotomy}
+Let $L$ be a complete lattice represented, as an ordered set, by all
+closed invariant linear subspaces of one bounded operator on a
+separable complex Banach space. Then either
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item the compact elements of $L$ form a countable set, or
+\item $L$ contains an antichain of cardinality $2^{\aleph_0}$.
+\end{enumerate}
+The alternatives need not be exclusive.
+\end{theorem}
+
+\begin{proof}
+Let $E$ be the Banach space and $F:L\to\operatorname{Lat}T$ the
+order isomorphism. First,
+every chain $C\subseteq K(L)$ is countable. For $a\in C$, let
+$C_a=\{b\in C:b<a\}$. If this set is nonempty, compactness gives
+$s_a=\sup C_a<a$: otherwise a finite subfamily would dominate $a$,
+and the largest member of that finite family would do so. The empty
+finite family cannot suffice since $a$ is then above some $b<a$.
+Choose a basic open set meeting $F(a)$ and missing the closed subspace
+$F(s_a)$. If $C_a$ is empty choose any basic open set meeting $F(a)$.
+For $a<b$ in $C$, the set for $b$ misses $F(a)$, so the choices are
+distinct. This gives an injection into a countable base.
+
+At this point one can apply the chain-covering theorem
+\cite[Theorem~5.1]{HMS}; see also \cite[Theorem~1.1(ii) in the preprint]{Kanovei}.
+Indeed, code closed subspaces of $E$ by sequences $x\in E^\N$ via
+$H_x=\overline{\operatorname{span}}\{x_n:n\in\N\}$. Membership
+$u\in H_x$ is Borel in $(u,x)$, by approximation with finite
+$\mathbb Q(i)$-linear combinations. The codes satisfying
+$Tx_n\in H_x$ for all $n$ form a Borel set and represent all closed
+invariant subspaces by separability. On this set, $H_x\subseteq H_y$
+is the Borel quasi-order given by $x_n\in H_y$ for all $n$.
+If (ii) fails, it has no perfect antichain: pairwise incomparable
+codes represent distinct subspaces. The cited theorem covers the
+codes by countably many chains. Their images, pulled back by $F$ and
+intersected with $K(L)$, are countable by the first paragraph.
+No definability of $K(L)$ is required.
+
+Here is a direct argument in place of the chain-covering theorem.
+Fix a countable basis $\mathcal B$ of nonempty open subsets of the
+Banach space $E$. To each closed invariant subspace $M$ assign the code
+$c(M)\in E^{\mathcal B}\times\{0,1\}^{\mathcal B}$ as follows. At
+coordinate $U\in\mathcal B$, the first entry is one chosen point of
+$M\cap U$ if this intersection is nonempty, and is $0$ otherwise. The
+second entry is $1$ exactly when $M\cap U=\varnothing$. The space of
+codes is Polish: it is a countable product of Polish spaces.
+
+For codes $z,w$, let $D(z,w)$ mean that some first coordinate of $z$
+lies in the corresponding basic open set whose second coordinate in
+$w$ is $1$. This is an open relation. On codes of closed subspaces,
+\[
+              D(c(M),c(N))\quad\Longleftrightarrow\quad M\nsubseteq N.
+\]
+The forward direction uses the marked empty open set. Conversely, if
+$x\in M\setminus N$, closedness of $N$ gives a basic open neighborhood
+of $x$ disjoint from $N$, and that open set contains a point of $M$.
+Consequently the symmetric relation
+$R(z,w)=D(z,w)\land D(w,z)$ is open and detects incomparability.
+
+We must ensure limit codes produce actual invariant subspaces. Let $X$
+be the closure of the range of $c$ in the code space. For $z\in X$,
+let $V_z$ consist of values $f(z)$, where $f$ is continuous from the
+ambient product into $E$ and
+respects every original subspace: $f(c(F(a)))\in F(a)$ for each $a\in L$.
+Set $M_z=\overline{V_z}$. The admissible functions are closed under
+linear combinations and under composition with the operator. Thus $M_z$
+is a closed invariant linear subspace. Coordinate projections show that
+the selected point in each first coordinate belongs to $M_z$.
+
+If the second coordinate of $z$ marks a basic open set $U$ as missed,
+then every admissible $f$ satisfies $f(z)\notin U$. Indeed, the set
+\[
+ \{w:f(w)\in U\text{ and the }U\text{-bit of }w\text{ is }1\}
+\]
+is open and misses every original code, hence misses their closure.
+Since $U$ is open, the closure defining $M_z$ still misses $U$.
+It follows that $D(z,w)$ implies $M_z\nsubseteq M_w$.
+
+Suppose $K(L)$ is uncountable. Then
+$S=\{c(F(a)):a\in K(L)\}$ is uncountable since the codes distinguish
+subspaces. Every $R$-independent subset of $S$ comes from a chain of
+compact elements, hence is countable. Equip $X$ with a compatible
+complete metric. Begin with $X$ and recursively construct open regions
+indexed by finite binary strings, each meeting $S$ uncountably.
+In a region $W$, discard from $W\cap S$ the points having a neighborhood
+that meets $W\cap S$ countably. Only countably many points are discarded:
+take the union over the corresponding members of a countable base.
+Two remaining points must be $R$-related. By openness, choose small open
+neighborhoods of the two points with product contained in $R$, closures
+inside $W$, and diameters at most $2^{-n}$ at level $n$. Both still meet
+$S$ uncountably.
+
+Each infinite branch has a unique limit in all its open regions, by
+completeness and the nesting of the closures. Two distinct branches
+yield related limits by the product condition at their first split.
+We do not pass an open relation to a limit, nor require the limits to
+belong to $S$. The spaces $M_z$ at the branch limits are pairwise
+incomparable. Surjectivity of $F$ now gives the required antichain in $L$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:countable-compact-characterization}
+Let $L$ be a nontrivial algebraic complete lattice with no antichain of
+cardinality $2^{\aleph_0}$. Then $L$ is isomorphic as an ordered complete lattice to
+the full closed invariant-subspace lattice of one bounded operator on
+a separable complex Banach space if and only if its compact elements
+are countable. In the positive direction, one matrix realizes $L$ on
+every complex $\ell^p$, $1\leq p<\infty$, and on $c_0$; it classifies
+all closed invariant linear subspaces, orbit closures, and closed
+forward-invariant sets of every positive power.
+\end{corollary}
+
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:compact-dichotomy}. For
+sufficiency we use the ideal representation of an algebraic lattice
+\cite[Ch.~I, \S4, Exercises~8--9]{BS}. Finite joins of compact elements are compact by taking
+the union of their finite witnesses. This includes the empty join.
+Hence $K(L)$ is a countable join-semilattice with bottom, nontrivial
+since $L$ is algebraic and nontrivial. The map
+\[
+       x\longmapsto\{k:k\text{ compact and }k\leq x\}
+\]
+has inverse $I\mapsto\sup I$. Indeed, algebraicity recovers each $x$,
+and a compact $k\leq\sup I$ is bounded by a finite join in $I$, so
+$k\in I$. Apply Theorem~\ref{thm:main} with $P=K(L)$. Thus a closed
+invariant set is indexed by a unique closed lower family in $\F(K(L))$,
+with its product-coordinate topology. Conversely, simultaneous
+realization in particular supplies one operator on $c_0$.
+\end{proof}
+
+\begin{remark}
+The hypothesis on antichains in the corollary cannot simply
+be dropped: for the identity on $\C^2$ every subspace is compact in
+the lattice sense, since a basis of a sum uses only finitely many
+summands. The lines $\C(1,z)$, $z\in\C$, are pairwise incomparable.
+\end{remark}
+
+\subsection{Chains and lattices of lower sets}
+
+\begin{corollary}\label{cor:chains}
+Every nontrivial countable complete chain is attainable with the
+simultaneous conclusions of Theorem~\ref{thm:main}.
+\end{corollary}
+\begin{proof}
+An element $v$ with immediate predecessor $u$ is compact: if a family
+has supremum at least $v$, some member exceeds $u$, hence dominates $v$.
+Fix $a<b$. If $(a,b]$ contains no such $v$, any two distinct points of
+$[a,b]$ have a point strictly between them. Enumerate the chain, allowing
+repetitions. Starting with $[a,b]$, at step $n$ choose a nondegenerate
+closed subinterval that excludes the $n$th listed point. This is possible
+by choosing two distinct interior points and retaining the left or right
+outer interval. The supremum of the left endpoints belongs to every
+interval, a contradiction. Thus a compact element separates every
+$a<b$. Each $b$ is consequently the supremum of the compact elements
+below it, and Corollary~\ref{cor:countable-compact-characterization}
+applies.
+\end{proof}
+
+This prescribes the order type, not the position of a given nest or
+the dimensions of its intervals. For earlier constructions of
+unicellular operators with prescribed order types, including ordinal
+chains, see Barr\'{\i}a and Davidson \cite{BD}. Here every strict
+interval has infinite-dimensional quotient by Theorem~\ref{thm:main}(ii).
+
+For distributive lattices there is a related representation problem.
+Arveson \cite[\S3.4, p.~527]{Arveson} characterizes the complete
+distributive lattices representable by commuting projections on a
+separable Hilbert space; see also Froelich \cite{Froelich}.
+In the next theorem we require the full lattice of a \emph{single}
+operator, without imposing commutativity of the subspace projections.
+
+\begin{theorem}\label{thm:lower}
+Let $Q$ be any nonempty partially ordered set and let $\mathcal O(Q)$
+denote the complete lattice of all lower sets, including the empty set.
+The following are equivalent:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item $\mathcal O(Q)$ is attainable;
+\item $Q$ is countable;
+\item $\mathcal O(Q)$ admits the simultaneous realization of
+Theorem~\ref{thm:main}, indexed by ideals of $K(\mathcal O(Q))$.
+\end{enumerate}
+No antichain assumption is imposed on $Q$ or $\mathcal O(Q)$.
+\end{theorem}
+\begin{proof}
+Suppose $F$ represents $\mathcal O(Q)$ as $\operatorname{Lat}T$.
+For $i\in Q$ write $A_i=\downarrow i$ and $B_i=Q\setminus{\uparrow i}$.
+These are the smallest lower set containing $i$ and the largest one
+omitting $i$. Choose a basic open set $W_i$ meeting $F(A_i)$ and
+missing $F(B_i)$. This is possible since $F(A_i)\nsubseteq F(B_i)$
+and $F(B_i)$ is closed. If $W_i=W_j$ then $A_j\nsubseteq B_i$, which
+forces $i\le j$. Interchanging $i$ and $j$ gives $i=j$. The base is
+countable, proving (ii).
+
+Conversely, each $A_i$ is compact because a union of lower sets
+containing $i$ has a member containing $i$. Every lower set is the
+union of its principal lower sets. Thus every compact lower set is
+a finite union of principal ones. When $Q$ is countable there are
+only countably many such finite unions. The sufficiency argument of
+Corollary~\ref{cor:countable-compact-characterization} applies without
+any antichain restriction. Finally (iii) implies (i) by taking $c_0$.
+\end{proof}
+
+For example, $\mathcal O(\mathbb Q)$ and $\mathcal O(\mathbb R)$
+are both chains of cardinality $2^{\aleph_0}$. Indeed, real cuts
+give the lower bound for the former; a nonempty proper real lower
+set is determined by its supremum and whether it contains it.
+Only $\mathcal O(\mathbb Q)$ is attainable. For a countably infinite
+antichain $Q$, the theorem gives the full power set of $Q$, which
+itself has an antichain of cardinality $2^{\aleph_0}$: partition $Q$
+into pairs and select one element from each pair.

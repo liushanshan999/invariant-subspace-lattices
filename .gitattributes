@@ -2,4 +2,6 @@
 *.pdf binary
 # Preserve the byte-level checksums of the manuscript supplements.
 papers/R3/** -text
+papers/R4/** -text
 papers/*.zip binary
+*.zip binary
