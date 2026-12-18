@@ -1,6 +1,16 @@
 # Invariant-subspace and nilpotent-approximation preprints
 
-**Hantao Liu and Qing Guo · 17 December 2026 · R5**
+## Orbit closures and closed invariant sets for one matrix on sequence spaces
+
+**Hantao Liu, Qing Guo and Ke Deng · 18 December 2026 · R6**
+
+[PDF, 30 pages](papers/R6/orbit/paper/orbit-classification.pdf) · [LaTeX](papers/R6/orbit/paper) · [Source archive with Lean proofs and verification scripts](papers/R6/orbit/orbit-upload.zip) · [Reproduction guide](papers/R5/README.md)
+
+Hantao Liu and Qing Guo contributed equally and share first authorship. Ke Deng assisted with drafting and reviewing the manuscript. This revision adds Ke Deng to the byline and describes the research process and AI assistance in the Introduction. The mathematical results, proofs and Lean supplement are unchanged from R5.
+
+## Four-paper archive · R5 · 17 December 2026
+
+**Hantao Liu and Qing Guo**
 
 **C*-algebras:** [arXiv:2612.28857](https://arxiv.org/abs/2612.28857) (math.OA) · [v1 PDF](https://arxiv.org/pdf/2612.28857v1) · [BibTeX](papers/2612.28857.bib)
 

@@ -1,0 +1,745 @@
+\section{The sequence of extensions}\label{sec:infinite}
+
+The finite extension theorem leaves us with two choices of very
+different kinds. The matrices, the chain bases and the tolerances
+must be fixed once for all spaces. The fields that act on a given
+vector can be chosen much later, after both $p$ and the vector are
+known. To keep these choices separate we prescribe bounds on whole
+families of fields, not a list of the fields themselves.
+
+The length of a run of writing steps needed for a given $p$ will
+be chosen only when we analyse a vector in $X_p$. We therefore
+build a long interval of steps in advance and use an initial part
+of that interval for each finite $p$. A second interval deals with
+the sup norm.
+
+We arrange the physical coordinates in consecutive initial segments
+$K_m$ of $c_{00}$, using the first block in \eqref{eq:of-pair} for the
+inclusion $J_m$. Write $P_m$ for truncation to $K_m$, and identify a
+vector with its extension by zero. The symbols of
+Theorem~\ref{thm:finite} acquire a subscript $m$ at level $m$; thus
+$F_m$ is the set of colours, whereas $F_{0,m},F_{1,m}$ are readings
+from $K_{m+1}$ to $K_m$. Put $A_m=G_mT_mG_m^{-1}$. For $y\in K_{m+1}$
+we often use the notation
+\[
+ u=F_{0,m}y,\quad v=F_{1,m}y,\quad
+ y=(v,a_mG_m(u-v),z),\quad G_{m+1}y=(G_mv,a_mG_mu,z).
+\]
+The part $a_mG_m(u-v)$ is called the difference block. In particular
+the successive difference blocks of any fixed vector have disjoint
+physical supports.
+
+\subsection{Schedule and error bounds}
+
+Start with one nonzero colour, $d_0=5$, $G_0=\Id$ and the truncated
+shift of weight $1/8$ (rescale its basis for the chain notation).
+Enumerate the nonzero elements of $P$, allowing repetitions. For each
+round $r=1,2,\ldots$ perform the following steps in order.
+\begin{enumerate}[leftmargin=*]
+\item Perform one ordinary step with $a_m=1$, adjoining the next
+colour if absent. In \eqref{eq:of-affine} take $M=r!$ and take
+$(\xi_r,\omega_r)$ from a sequence in $|\xi|+|\omega|\le2$ every tail
+of which is dense there. Such a sequence is obtained by repeating
+each point of a countable dense set infinitely often. Denote the power
+at this step by $c_m$.
+\item With $N$ the level now reached, take $a=2^{-r-N}$ and perform
+$\lceil a^{-r}\rceil$ writing steps with $a_m=a$.
+\item Perform $r$ writing steps with $a_m=1$.
+\end{enumerate}
+Each round is finite. The second and third parts will be used for
+finite exponents and for the sup norm, respectively. All the steps are
+performed on the same matrices.
+
+Set
+\[
+ \gamma=\min(\varepsilon/2,1/4),\quad
+ w_m=(\gamma/2)2^{-m},\quad r_m=1+\gamma-w_m,\quad
+ \zeta_m=w_m-w_{m+1}.
+\]
+We have $1<r_m<3/2$ and $r_m+\zeta_m=r_{m+1}$. Use $r_m,\zeta_m$
+in \eqref{eq:of-low} and $w_m$ as the tolerance in
+\eqref{eq:of-join}. This maintains $\|T_m\|_*\le r_m$.
+For the oblique projections onto each $K_{i,m}$ along the other
+colours let $\Lambda_m\ge1$ bound all their $\#$-norms. Once $K_m$
+is given, set
+\begin{equation}\label{eq:debit}
+ h_m=\min_{0\le j\le m}\frac1{1+|F_j|\Lambda_j},\qquad
+ \beta_m=2^{-m-5}\min(h_m,a_m),\qquad b_n=\sum_{j\ge n}\beta_j .
+\end{equation}
+Use $\beta_m$ in \eqref{eq:of-retract}. In particular
+$b_n\le 2^{-n-4}h_n$, so $|F_n|\Lambda_n b_n\to0$. On an interval
+$[N,m)$ of constant weight $a$ the stronger local estimate
+$\sum_{j=N}^{m-1}\beta_j\le a$ holds. No uniform bound on the oblique
+projections is needed. Although $b_n$ depends on future choices, only
+$\beta_n$ enters the construction at stage $n$.
+
+\subsection{Uniform continuation of fields}\label{sec:carry}
+
+At each level keep a finite list of pairs $(i,v)$ including the
+current chain basis vectors and all earlier entries, carried forward by
+$J$. This is possible by the colour inclusions. Keep two finite bounds
+$A^{\rm fld}_m,R^{\rm fld}_m\ge0$, initially zero. Call an operator
+field $U:K_m\to\mathcal W_m$ admissible if its $\mathrm{BL}$ norm
+is at most $A^{\rm fld}_m$ and it vanishes for
+$\|x\|_\infty>R^{\rm fld}_m$. Put $f_U(x)=U(x)x$. The next construction
+works simultaneously for \emph{all} admissible fields; we do not need
+to enumerate the exponents or the fields.
+
+For any such $U$ and any $p$, the desired evaluation at the next
+level has the form
+\begin{equation}\label{eq:proposal}
+ H(y)=\Pi_m(f_U(u),f_U(v))+W(y),\qquad
+ W(y)=w f(g(u))\Pi_m(0,t).
+\end{equation}
+Here $f=1-\chi_{1/2}$ as in Section~\ref{sec:finite}. Either $W=0$,
+or this is a writing step, $(i,t)$ is on the list, $|w|\le1$ is real,
+and $g$ satisfies the signal conditions of Theorem~\ref{thm:finite}
+with $\lambda_m=1+2(\dim K_m)\|G_m\|_\#$. For the choice $W=0$
+we use no added field.
+
+\begin{lemma}\label{lem:carry}
+The remaining parameters of each extension and the next two field
+bounds can be chosen so that there exists an admissible $U'$ for each
+of the above requests, with
+\begin{equation}\label{eq:stepfield}
+\begin{aligned}
+ \|f_{U'}(y)-H(y)\|_p&\le\beta_m &&(\|y\|_p\le m+2),\\
+ \|G_{m+1}(f_{U'}(y)-f_{U'}(y'))\|_p
+ &\le\|G_{m+1}(H(y)-H(y'))\|_p\\
+ &\quad+\beta_m\|G_{m+1}(y-y')\|_p &&(y,y'\in K_{m+1}).
+\end{aligned}
+\end{equation}
+When $W=0$ we may require
+\begin{equation}\label{eq:auxcarry}
+ \sup_y\|G_{m+1}U'(y)G_{m+1}^{-1}\|_\#
+ \le\sup_x\|G_mU(x)G_m^{-1}\|_\#+\beta_m.
+\end{equation}
+Also $\delta_m\sup_x\|U(x)\|_\#\le\beta_m$ for every admissible $U$.
+\end{lemma}
+
+\begin{proof}
+Suppress the level index. The two readings have sup norm bounded
+by a constant depending only on $G,a$. Fix $D\ge1$ bounding
+$\|G'\|_\#,\|(G')^{-1}\|_\#$ independently of $Z$. Write
+$\nu(y)=\|G'y\|_p$. There is a common bound $H_0$ for $\nu(H(y))$:
+in auxiliary coordinates its two nonzero blocks are
+$G(f_U(v)+w f(g(u))t)$ and $aGf_U(u)$, with the term involving $t$
+omitted for a continuation. Indeed $\|f_U(x)\|_\infty\le
+A^{\rm fld}_mR^{\rm fld}_m$, and the old dimension bounds conversion
+from the sup norm to every $p$-norm. Choose $R\ge m+2$ so that
+$DH_0/R\le\beta_m/3$, and write $\psi(y)=\chi_R(\|y\|_p)$. Then
+\[
+ \nu(\psi(y)H(y)-\psi(y')H(y'))
+ \le \nu(H(y)-H(y'))+(\beta_m/3)\nu(y-y').
+\]
+
+For $U_0=U(u),U_1=U(v)$, set
+$E(y)=p_{U_0,U_1}(T')-\Delta(U_0,U_1)$. By linearity and
+\eqref{eq:of-lift}, in either norm $\sigma=\|\cdot\|_p$ or $\nu$,
+\[
+ \|E(y)\|_*\le\delta_m C,\qquad
+ \|E(y)-E(y')\|_*\le\delta_m C\,\sigma(y-y').
+\]
+Here $C$ may be fixed before the extension: the old $\#$-norm is
+at most $\dim K_m$ times the induced sup operator norm; the readings
+have the stated bounds and $\|y\|_\infty\le D\sigma(y)$.
+Increase $C$ to bound $\sup_x\|U(x)\|_\#$ as well.
+On the ball $\|y\|_p\le2R$ we have $\sigma(y)\le2DR$.
+Taking differences in the three factors of $\psi(y)E(y)y$ gives a
+supremum bound $2DR\delta_m C$ and a Lipschitz bound
+$\delta_m C(2D^2+2DR+1)$. The latter is global since the product
+vanishes on the boundary and outside the ball: for a segment leaving
+the ball insert its boundary point. Choose $\delta_m>0$ so both
+bounds and $\delta_m C$ are at most $\beta_m/3$.
+
+Now apply Theorem~\ref{thm:finite}, using $\tau=\beta_m/3$ and the
+chosen $R,\lambda_m$ on writing steps. Put
+\[
+ U'(y)=\psi(y)p_{U_0,U_1}(T')+V(y),
+\]
+where $V$ is from \eqref{eq:of-write}, or zero for continuation.
+The degree support places the first term in $\mathcal W'$. Its
+evaluation differs from the cut-off copy by $\psi(y)E(y)y$.
+Adding the writing error and using the displayed cutoff estimate
+proves \eqref{eq:stepfield}, since $\psi=1$ on the test ball.
+For $V=0$, \eqref{eq:of-copy} and the bound on $E$ give
+\eqref{eq:auxcarry}. Finally, the map taking $(U_0,U_1)$ to
+$p_{U_0,U_1}(T')$ is now a fixed linear map in finite dimensions.
+The bound on $V$, the old field bounds, and
+$\Lip_{\infty}\psi\le(\dim K')/R$ give one finite new field bound.
+Take $R^{\rm fld}_{m+1}=2R$. Only this last choice of the field
+bound pays for the new dimension.
+\end{proof}
+
+This proves by recursion the existence of all stages, with the
+ordinary powers and writing properties simultaneously. In particular
+the construction does not presume a sequence of extensions with
+compatible future parameters.
+
+\section{The limit matrix and its powers}\label{sec:powers}
+
+For a polynomial $h$ of degree less than $d_m$,
+\eqref{eq:of-low} gives
+\begin{equation}\label{eq:propagate}
+\begin{aligned}
+ \|h(T_{m+1})\|_*&\le\max(\|h(T_m)\|_*,2|h|_1)+\zeta_m|h|_1,\\
+ \|h(T_{m+1})J_m-J_m h(T_m)\|_\#&\le\zeta_m|h|_1 .
+\end{aligned}
+\end{equation}
+Indeed the two copies are controlled in their respective coordinates,
+and $\|h(L_m)\|_\#\le2|h|_1$, including the constant term.
+For $h(z)=z$, each old column extended by zero is Cauchy in $\ell^1$.
+Use these limits as the columns of $B$. Every finite partial absolute
+row or column sum is at most $1+\gamma$ by passage to the limit.
+In particular both bounds hold with
+$K=1+\gamma+w_0<1+\varepsilon$. Each row acts by an absolutely
+convergent series on bounded sequences. The row convexity estimate
+of Section~\ref{sec:finite} and summation of nonnegative terms give
+$\|T_p\|\le K$ for $p<\infty$. On $c_0$ the row bound suffices for
+the norm and the columns belong to $\ell^1\subset c_0$, so density
+of $c_{00}$ gives an operator into $c_0$.
+
+The zero extensions of $T_m$ converge strongly to $T_p$ on each
+$X_p$: they converge on $c_{00}$ by column convergence and are
+uniformly bounded. For fixed $h$ we also have
+$h(T_m)P_m x\to h(T_p)x$ by induction on powers, using $P_mx\to x$
+for the constant term. This argument uses no operator norm convergence
+of the zero extensions.
+
+\subsection{From affine returns to arbitrary polynomials}
+
+For an ordinary step $m$ in round $r$, $c_m<d_{m+1}$. Thus for
+$h(z)=z^{c_m}$ we use \eqref{eq:propagate} starting at $m+1$,
+not at $m$. The bound $20$ in \eqref{eq:of-affine} increases by
+at most $w_{m+1}$. On the old head the error for $T^{c_m}$ is bounded
+by $\zeta_m+w_{m+1}$, and replacing $T_m$ by $T_p$ costs at most
+$|\omega_r|w_m$. Consequently, for every $p$,
+\begin{equation}\label{eq:affine-limit}
+ \|T_p^{c_m}\|\le21,\qquad
+ \|(T_p^{c_m}-\xi_r\Id-\omega_r T_p)|_{K_m}\|\le3w_m .
+\end{equation}
+Fix $q\ge1$ and $|\xi|+|\omega|\le2$. Choose rounds tending to
+infinity along which the scheduled pairs tend to $(\xi,\omega)$.
+After discarding an initial segment, $q\mid r!$ and $c_m/q\ge r!/q$.
+It follows by \eqref{eq:affine-limit} and density that
+$(T_p^q)^{c_m/q}\to\xi\Id+\omega T_p$ strongly on every $X_p$,
+with a single choice of indices.
+
+Every complex polynomial $h$ is a product of $k\ge1$ affine factors
+of this kind. Indeed, factor over $\C$, rewrite $z-\lambda$ as
+$-\lambda(1-z/\lambda)$ for $|\lambda|>1$, and write any scalar $c$
+as $(c/2^l)2^l$ with $|c/2^l|\le2$, using $l$ factors equal to $2$.
+This includes zero and constants. Multiply the approximating sequences
+at matching indices. For two factors the estimate is
+\[
+ \|(A_j B_j-AB)x\|\le\|A_j\|\,\|(B_j-B)x\|+\|(A_j-A)Bx\|.
+\]
+Induction proves the assertion in Theorem~\ref{thm:main}(i), with
+exponents added and bound $21^k$. The choices of $k$ and the
+sequence of exponents are made for the given $q$ and $h$. They
+work for all $p$ and all $x\in X_p$ simultaneously.
+In particular, for all $q\ge1$,
+$N\ge0$ and $x\in X_p$,
+\begin{equation}\label{eq:orbit-poly}
+ \cl{\{(T_p^q)^n x:n\ge N\}}
+ =\mathcal C_p(x):=\cl{\{h(T_p)x:h\in\C[z]\}}.
+\end{equation}
+The forward inclusion is immediate. For the reverse inclusion use
+the sequence for $h$ after its indices have reached $N$.
+The right side is a closed linear space invariant under $T_p$.
+
+\subsection{Controlling the tail of a lifted field}
+
+\begin{lemma}\label{lem:tail-fit}
+For $U$ a value of an admissible field at level $m$, put
+$b=\|G_mUG_m^{-1}\|_\#$ and take $h=p_{U,U}$ from the next extension.
+Then
+\begin{equation}\label{eq:fit}
+ \|h(T_p)x-U P_mx\|_p
+ \le2\beta_m\|x\|_p+\max(b,2\beta_m)\|x-P_mx\|_p.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:carry} and \eqref{eq:of-lift},
+$|h|_1\le\beta_m$ and
+$\|h(T_{m+1})-\Delta_m(U,U)\|_*\le\beta_m$.
+Set $H_{m+1}=\Delta_m(U,U)$ and for $j\ge m+1$ define
+\[
+ H_{j+1}=\operatorname{diag}(H_j,G_jH_jG_j^{-1},h(L_j)).
+\]
+The auxiliary form has first two blocks $G_jH_jG_j^{-1}$.
+Since $\deg h<d_{m+1}$, subtracting these references in
+\eqref{eq:of-low} gives
+\[
+ \|h(T_l)-H_l\|_*\le\beta_m+|h|_1\sum_{j=m+1}^{l-1}\zeta_j
+ \le 2\beta_m,\qquad
+ \|G_lH_lG_l^{-1}\|_\#\le\max(b,2\beta_m)
+\]
+by induction. The second inequality starts with \eqref{eq:of-copy}
+and uses $\|h(L_j)\|_\#\le2|h|_1$. Physically $H_l$ has first
+block $U$ and all remaining blocks bounded by the second estimate.
+Apply this to $P_lx$ and take $l\to\infty$ for this fixed polynomial.
+No uniform bound on the physical norm of $U$ enters the tail.
+\end{proof}
+
+\section{Ideal traces and detection}\label{sec:traces}
+
+We now know that orbit closures are linear. To identify them we need
+a test for membership in the subspace associated with an ideal.
+Plain coordinate truncation is not such a test: the new relation
+columns may project onto colours outside the ideal. We first correct
+the truncations and then use them to find a single missing colour
+that stays detectable at all sufficiently late levels.
+
+For fixed $p$ write $M_I=M_{I,p}$. Put
+$D_I=\bigcup_m K_m(I)$ and $M_I=\cl{D_I}^{\,X_p}$.
+The union is increasing and does not depend on $p$. Each $M_I$ is
+invariant under $T_p$: for $y\in K_n(I)$, $T_m y\in K_m(I)$ for
+$m\ge n$, and we pass to the strong limit and then to the closure.
+The least ideal gives $\{0\}$ and the largest gives $X_p$.
+
+For $i\ne\bot$ let $Y_i$ be the closure of the union of the pure
+spaces $K_{i,m}$ once $i$ has appeared. Then
+\begin{equation}\label{eq:ideal-joins}
+ Y_i=M_{\downarrow i},\qquad
+ \cl{\sum_{i\in S} M_{\downarrow i}}=M_{\downarrow\bigvee S}
+ \quad(\varnothing\ne S\subset P\text{ finite}).
+\end{equation}
+In fact, if $j\ne\bot$ and $j\le\bigvee S$, omit $\bot$ from $S$
+and view any fixed $y\in K_{j,n}$ at arbitrarily late ordinary steps
+containing all these colours. By \eqref{eq:of-join} its distance to
+the sum of the corresponding new pure spaces is at most $w_m\|y\|_p$.
+Use first $S=\{i\}$, then general $S$, and take closed spans.
+The other inclusions follow from ideal inclusion, and the case
+$S=\{\bot\}$ is immediate.
+
+\subsection{Corrected restrictions}
+
+Let $\pi_{n,m}$ be physical restriction from $K_m$ to $K_n$, $n\le m$.
+Put $L_j^I=F_{1,j}+E_{I,1,j}$ using \eqref{eq:of-retract}, and
+$Q^I_{n,m}=L_n^I\cdots L_{m-1}^I$, with empty product the identity.
+Ordinary restriction is contractive in both physical and unnormalised
+auxiliary norms, since $G_n\pi_{n,m}y$ is the initial part of $G_my$.
+Each correction $E$ at level $j$ satisfies
+\[
+ \max(\|Ey\|_p,\|G_jEy\|_p)
+ \le(\beta_j/2)\min(\|y\|_p,\|G_{j+1}y\|_p),
+\]
+by $EG_{j+1}^{-1}=E$. Thus the products have norm at most
+$\prod_{j\ge n}(1+\beta_j/2)<2$ in either system. The identity
+\begin{equation}\label{eq:correct}
+ Q^I_{n,m}-\pi_{n,m}
+ =\sum_{j=n}^{m-1}Q^I_{n,j}E_{I,1,j}\pi_{j+1,m}
+\end{equation}
+retains the corrected prefixes, hence also all products of corrections.
+Writing $s_{n,m}=\sum_{j=n}^{m-1}\beta_j$ and $D=Q^I_{n,m}-\pi_{n,m}$,
+we obtain
+\begin{equation}\label{eq:correct-bound}
+ \|Dy\|_p\le s_{n,m}\|y\|_p,\qquad
+ \|G_nDy\|_p\le s_{n,m}\min(\|G_my\|_p,\|y\|_p).
+\end{equation}
+
+Compose \eqref{eq:correct} on the right with $P_m$. Each summand
+becomes $Q^I_{n,j}E_{I,1,j}P_{j+1}$ independently of $m$, and its
+physical operator norm is at most $\beta_j$. Hence
+$Q_{I,n}=\lim_{m\to\infty} Q^I_{n,m}P_m$ exists in operator norm
+uniformly in $I$, with $\|Q_{I,n}-P_n\|\le b_n$. It fixes $K_n$ and
+carries $M_I$ into $K_n(I)$, first on the increasing union by
+\eqref{eq:of-retract}, then by continuity. Since $Q_{I,n}x\to x$,
+\begin{equation}\label{eq:exact}
+ M_I\cap K_n=K_n(I),\qquad
+ x\in M_I\ \Longleftrightarrow\
+ \bigl(\forall n,\ Q_{I,n}x\in K_n(I)\bigr).
+\end{equation}
+If $i\in I\setminus J$, every $K_{i,n}$ after its appearance has
+trivial intersection with $M_J$. This proves order reflection.
+For $J\subsetneq I$ these spaces inject into $M_I/M_J$ and their
+dimensions tend to infinity.
+
+The ideal space is closed in $\{0,1\}^P$, as each possible violation
+is witnessed by finitely many coordinates. It is compact and metrizable.
+For fixed $n,m$ the finite products depend only on the trace on $F_m$,
+so $I\mapsto Q_{I,n}$ is continuous by uniform convergence. Since
+$K_n(I)$ is locally constant in $I$, \eqref{eq:exact} gives
+\begin{equation}\label{eq:incidence}
+ \{(x,I)\in X_p\times\F(P):x\in M_I\}\quad\text{is closed}.
+\end{equation}
+
+\subsection{A colour detected at every sufficiently late level}
+
+For finite $p$ put $C_0=1$, $C_{m+1}=C_m(1+a_m^p)^{1/p}$;
+for $p=\infty$ put $C_m=1$. Write $|y|_m=\|G_my\|_p/C_m$.
+Then $J_m$ is isometric for these normalised norms. Indeed, for finite
+$p$ and $\theta_m=a_m^p/(1+a_m^p)$,
+\begin{equation}\label{eq:mean}
+ |y|_{m+1}^p=\theta_m |u|_m^p+(1-\theta_m)|v|_m^p+
+                    \|z\|_p^p/C_{m+1}^p .
+\end{equation}
+For $p=\infty$ take $\max(a_m|u|_m,|v|_m,\|z\|_\infty)$.
+For $x\in X_p$ write $u_m=F_{0,m}P_{m+1}x$ and set
+\[
+ D_m=\|a_mG_m(u_m-P_mx)\|_p,\qquad
+ t_N=\|(D_j)_{j\ge N}\|_p .
+\]
+These difference blocks give $t_N\to0$ by disjointness and, in
+the sup case, by $x\in c_0$.
+
+\begin{lemma}\label{lem:detect}
+If $x\notin M_{I_0}$, there exist $i\notin I_0$, $\eta>0$ and $m_0$
+such that for every $m\ge m_0$ and every $I$ omitting $i$,
+\[
+ \dist_{|\cdot|_m}(P_mx,K_m(I))\ge\eta .
+\]
+\end{lemma}
+\begin{proof}
+Let $d=\dist(x,M_{I_0})>0$. Choose $n$ with
+$\|x-P_nx\|_p<d/2$ and
+$|F_n|\Lambda_n b_n\|x\|_p<d/4$. Dropping the components outside
+$I_0$ leaves a vector of $K_n(I_0)$, so at least one colour
+$i\in F_n\setminus I_0$ has component in $P_nx$ of norm at least
+$d/(2|F_n|)$. Fix any ideal $I$ omitting this $i$. For every
+$m\ge n$, the same component
+of $Q^I_{n,m}P_mx$ has norm at least $d/(4|F_n|)$ by
+\eqref{eq:correct-bound}, and that of $Q^I_{n,m}y$ is zero for
+$y\in K_m(I)$. Applying the projection, $G_n^{-1}$ and the auxiliary
+bound on $Q^I_{n,m}$ gives
+\begin{equation}\label{eq:raw-gap}
+ \rho_m:=\inf_{y\in K_m(I)}\|G_m(P_mx-y)\|_p
+ \ge c:=\frac{d}{8|F_n|\Lambda_n\|G_n^{-1}\|_\#}>0 .
+\end{equation}
+The distances $\rho_m$ depend on $I$, but $c$ does not. This suffices
+for $p=\infty$. For finite $p$ put $s_m=\rho_m/C_m$.
+
+The uncorrected readings $u_m,P_mx$ have distances in the old
+unnormalised auxiliary norm at least $\rho_m-D_m/a_m,\rho_m$
+from $K_m(I)$. Endow pairs $(u,v)$ with norm
+$(a_m^p\|G_mu\|_p^p+\|G_mv\|_p^p)^{1/p}$. In this norm the two
+corrected readings together have operator norm at most $1+\beta_m$
+on the new auxiliary space, and the corrections on $P_{m+1}x$
+cost at most $\beta_m\|x\|_p$ by \eqref{eq:of-retract}.
+For $y\in K_{m+1}(I)$ subtract its corrected readings, both in
+$K_m(I)$. The norm of this pair of differences, before correcting
+the readings of $x$, is bounded below by the weighted arithmetic
+mean of the two distance bounds times $(1+a_m^p)^{1/p}$.
+Explicitly, let $z=P_{m+1}x$ and $A=(1+a_m^p)^{1/p}$. Before the
+correction on $z$, the lower bound just obtained is
+$A[\theta_m(\rho_m-D_m/a_m)+(1-\theta_m)\rho_m]$.
+Subtracting the cost of that correction and using the operator norm
+bound for the corrected readings on $z-y$ gives
+\[
+ (1+\beta_m)\|G_{m+1}(z-y)\|_p
+ \ge A\bigl(\rho_m-\theta_m D_m/a_m\bigr)-\beta_m\|x\|_p .
+\]
+Taking the infimum over $y\in K_{m+1}(I)$ and dividing by
+$C_{m+1}=A C_m$ yields
+\begin{equation}\label{eq:gap-step}
+ (1+\beta_m)s_{m+1}\ge s_m-
+ \frac{\theta_m D_m}{a_m C_m}-\frac{\beta_m\|x\|_p}{C_{m+1}}.
+\end{equation}
+
+For $p=1$ the coefficient of $D_m$ is at most $1/C_m$. For
+$p>1$, $q=p/(p-1)$ gives
+\[
+ \left(\frac{\theta_m}{a_m C_m}\right)^q
+ =\frac{a_m^p}{(1+a_m^p)^q C_m^q}
+ \le K_p(C_m^{-q}-C_{m+1}^{-q}),
+\]
+since $(1-(1+t)^{-q/p})/t$ extends to a strictly positive continuous
+function on $[0,1]$. Thus by summation for $p=1$ and H\"older
+for $p>1$, the sum of the two losses from index $l$ onward is at
+most $(K'_p t_l+b_l\|x\|_p)/C_l=o(1/C_l)$ uniformly in $I$.
+More explicitly, put
+\[
+ \ell_j=\frac{\theta_jD_j}{a_jC_j}
+             +\frac{\beta_j\|x\|_p}{C_{j+1}},
+ \qquad A_{l,m}=\prod_{j=l}^{m-1}(1+\beta_j).
+\]
+Iterating \eqref{eq:gap-step} gives
+\[
+ A_{l,m}s_m\ge s_l-\sum_{j=l}^{m-1}A_{l,j}\ell_j .
+\]
+All $A_{l,j}<2$. Choose $l\ge n$ so that the unmultiplied tail loss
+is at most $c/(4C_l)$. Since $s_l\ge c/C_l$ by \eqref{eq:raw-gap},
+the displayed recurrence yields $s_m\ge c/(4C_l)$ for all $m\ge l$.
+The choice of $l$ and this bound are uniform in $I$.
+\end{proof}
+
+\section{Writing a prescribed vector into a polynomial orbit}
+\label{sec:write}
+
+Fix $p$, $x\notin M_{I_0}$ and the colour $i$ from
+Lemma~\ref{lem:detect}. Multiply $x$ once by a nonzero scalar so the
+lower bound is at least $4$. This does not change $\mathcal C_p(x)$.
+Let $b$ be any chain basis vector of colour $i$ at any fixed old
+level. Use only sufficiently late rounds, so $b$ remains on every
+list. The quantity $B=|b|_j$ is independent of $j$ once $b$ is
+present, by the isometry of the inclusions.
+
+\subsection{The signal for one occurrence}
+
+For finite $p$ choose the second part of round $r\ge p$, with start
+$N$ and weight $a$. Use its first $L=\lceil a^{-p}\rceil$ steps.
+For $p=\infty$ choose the third part, with its own start $N$,
+$a=1$ and $L=r$. Start an independent field sequence at $U_N=0$
+for this occurrence of $b$. For $N\le j<N+L$ use the signal
+\begin{equation}\label{eq:signal}
+ R_j(v)=\min_{I:\,i\notin I}
+  \dist_{|\cdot|_N}\big(Q^I_{N,j}v,K_N(I)\big).
+\end{equation}
+The minimum is over finitely many distinct traces on $F_j$ and
+is nonempty because the least ideal omits $i$. If $v\in K_j(I)$
+for one such ideal, the corresponding term vanishes. Each term is
+Lipschitz with difference bounded by
+$2\|G_j(v-v')\|_p/C_N$, by the product bound. This is at most
+$\lambda_j\|v-v'\|_\infty$. The minimum has the same bound.
+Thus the signal is eligible for Lemma~\ref{lem:carry} with
+$t=b$, $w=1/L$. Use that lemma at every subsequent step, with
+$W=0$ from $N+L$ onward, regardless of other occurrences of $b$.
+Write $f_j=f_{U_j}$. By finite dimensionality up to $N+L$ and
+\eqref{eq:auxcarry} thereafter,
+\begin{equation}\label{eq:one-batch}
+ B_r:=\sup_{j\ge N,v}\|G_jU_j(v)G_j^{-1}\|_\#<\infty .
+\end{equation}
+This bound may depend on the occurrence. The next bound must not.
+
+\subsection{A bound independent of the occurrence}
+We adapt the weighted reading estimate of \cite{Komorebi} to the active
+levels of a single colour.
+
+\begin{lemma}\label{lem:energy}
+For every $m\ge N$ and every occurrence of the same $b$,
+\[
+ |f_m(y)-f_m(y')|_m\le C_b |y-y'|_m,\qquad
+ C_b=(12\mathrm e^2+1)(1+B).
+\]
+\end{lemma}
+\begin{proof}
+Here $B=|b|_j$ is the fixed normalized size of the target basis vector
+from above, independent of the occurrence; it is not the
+occurrence-dependent field bound $B_r$ in \eqref{eq:one-batch}.
+First take $p<\infty$. We have $1\le La^p\le2$ and
+$C_{N+L}/C_N=(1+a^p)^{L/p}\le\mathrm e^2$. Put
+\[
+ \nu_j=(1+a^p)^{-(j-N)},\qquad
+ \mu_j=\nu_j\,a^p/(1+a^p)\quad(N\le j<N+L).
+\]
+In particular $\mu_j\ge\mathrm e^{-2}/(2L)$. We track the cost of
+each new reading under all subsequent copies. For $w\in K_{j+1}$
+start with
+$r_{j,j+1}(w)=|\pi_{N,j}F_{0,j}w|_N$. For $m>j$ define
+\[
+ r_{j,m+1}(w)^p=\theta_m r_{j,m}(F_{0,m}w)^p+
+                 (1-\theta_m)r_{j,m}(F_{1,m}w)^p .
+\]
+For $N\le m\le N+L$, with $\nu_{N+L}$ defined by the same formula,
+\begin{equation}\label{eq:energy}
+ \sum_{j=N}^{m-1}\mu_j r_{j,m}(w)^p+
+       \nu_m|\pi_{N,m}w|_N^p\le |w|_m^p .
+\end{equation}
+At $N$ this is equality. Apply the preceding inequality to both
+readings and use \eqref{eq:mean}: the remaining term splits into
+the new reading with coefficient $\nu_m\theta_m=\mu_m$ and the new
+remainder with coefficient $\nu_m(1-\theta_m)=\nu_{m+1}$.
+After the active interval discard the remainder and propagate just
+the sum by the same recursion. Thus for all $m$, with sums only
+over active $j<m$, the power mean inequality gives
+\begin{equation}\label{eq:average}
+ L^{-1}\sum_j r_{j,m}(w)\le(2\mathrm e^2)^{1/p}|w|_m.
+\end{equation}
+
+At an active step $j$ write $w=y-y'$ and $u-u'=F_{0,j}w$.
+By \eqref{eq:correct-bound} and the interval estimate in
+\eqref{eq:debit},
+\begin{align}
+ |R_j(u)-R_j(u')|
+ &\le r_{j,j+1}(w)+ a\|G_j(u-u')\|_p/C_N \notag\\
+ &\le r_{j,j+1}(w)+\mathrm e^2 |w|_{j+1}.\label{eq:signal-diff}
+\end{align}
+Only the corrections between $N$ and $j$ occur here. Their factor
+$a$ cancels the cost of reading the first endpoint.
+As $f$ is $2$-Lipschitz and $|\Pi_j(0,b)|_{j+1}\le B$, the
+contribution of $W$ to the difference is bounded by
+$2B/L$ times the right side.
+
+For clarity, propagation of a bound on two inputs consists in taking
+the weighted $p$-mean of its values on their two pairs of readings:
+this follows from \eqref{eq:of-copy} or the formula for $G_{m+1}\Pi_m$.
+Minkowski's inequality permits propagation of the summands separately.
+A bound proportional to $|w|_m$ propagates with the same coefficient
+by \eqref{eq:mean}. Write $A_m^*=\{j:N\le j<\min(m,N+L)\}$.
+Starting at $f_N=0$ and applying the second inequality in
+\eqref{eq:stepfield} inductively gives the bound
+\[
+ \frac{2B}{L}\sum_{j\in A_m^*} r_{j,m}(w)
+       +\left(2B\mathrm e^2\frac{|A_m^*|}{L}+
+                    \sum_{j=N}^{m-1}\beta_j\right)|w|_m.
+\]
+Now $|A_m^*|\le L$, so \eqref{eq:average} proves the claim.
+
+For $p=\infty$ the active weight is $1$, so the product estimate
+gives $|R_j(u)-R_j(u')|\le2|w|_{j+1}$ directly. Each active
+contribution is at most $(4B/L)|w|_{j+1}$. At every step the
+copy acts on differences by the maximum of the two bounds with
+weights $a_m,1$, which again preserves a bound proportional to
+$|w|_m$. Summing over $L$ contributions and all the errors proves
+the assertion also in this case.
+\end{proof}
+
+\subsection{The two limits}
+
+There are two potential sources of error. During one run of writing
+steps, the target $b$ is added in $L$ small contributions. Some of
+each contribution lies in a new difference block, and the signal
+need not be fully on at every step. The first estimate below controls
+these losses uniformly in the level $m$ at which we stop copying.
+To turn the resulting field value into a polynomial approximation we
+must then control the tail of $x$. This second estimate involves
+$B_r$, so we let $m$ tend to infinity with the round $r$ fixed.
+
+\begin{proposition}\label{prop:write}
+For the fixed colour from Lemma~\ref{lem:detect} we have
+$M_{\downarrow i}\subseteq\mathcal C_p(x)$.
+\end{proposition}
+\begin{proof}
+At an active step $j$, put $v_j=P_jx$. The mixed part of
+\eqref{eq:correct-bound} gives
+\[
+ |Q^I_{N,j}v_j-P_Nx|_N\le b_N\|x\|_p/C_N.
+\]
+Thus $R_j(v_j)\ge1$ for every sufficiently late occurrence. Put
+$\alpha_j=f(R_j(u_j))$. Since $f(R_j(v_j))=1$, the Lipschitz
+constant $2$ of $f$ and the bound $2$ on the unnormalised auxiliary
+norm of $Q^I_{N,j}$ in \eqref{eq:signal} give
+\[
+ 0\le1-\alpha_j\le2|R_j(u_j)-R_j(v_j)|\le 4D_j/(a C_N).
+\]
+For finite $p$ the mean of these losses is at most
+$4t_N/(a C_N L^{1/p})\le4t_N$, by H\"older and $La^p\ge1$.
+For $p=\infty$ the same bound holds since $a=C_N=1$.
+
+Take $N$ large enough that $\|x\|_p\le N+2$. At $P_{j+1}x$ the
+physical estimate in \eqref{eq:stepfield} applies for every $j\ge N$.
+Subtract the embedded $f_j(P_jx)$. The copy contributes only a
+difference block
+\[
+ a_jG_j(f_j(u_j)-f_j(P_jx)),
+\]
+of norm at most $C_b D_j$ by Lemma~\ref{lem:energy}.
+The active target contributes $\alpha_j b/L$ in the old head and
+$-a\alpha_j G_jb/L$ in the new difference block. Sum up to level
+$m\ge N+L$. The errors cost at most $b_N$ by the triangle inequality.
+The copy differences cost at most $C_b t_N$ by disjointness. The
+target difference blocks, also disjoint, together cost at most
+\[
+ B a C_{N+L} L^{1/p-1}\le B\mathrm e^2 a C_N
+ \le B\mathrm e^2 2^{-r}\quad(p<\infty),
+\]
+since $C_N\le2^N$; in the sup case they cost at most $B/r$. As the
+old head contributions sum to $(L^{-1}\sum_j\alpha_j)b$, we get
+\begin{equation}\label{eq:write-result}
+ \sup_{m\ge N+L}\|f_m(P_mx)-b\|_p
+ \le b_N+(C_b+4\|b\|_p)t_N+B\max(\mathrm e^2 2^{-r},1/r).
+\end{equation}
+
+The estimate is uniform in the continuation level $m$. Its constant
+$C_b$ is independent of $r$, whereas the operator bound $B_r$ in
+\eqref{eq:one-batch} may grow with $r$.
+We therefore fix the occurrence $r$ first. Take $U=U_m(P_mx)$ in
+Lemma~\ref{lem:tail-fit}. By \eqref{eq:one-batch},
+\[
+ \dist(f_m(P_mx),\mathcal C_p(x))
+ \le2\beta_m\|x\|_p+\max(B_r,2\beta_m)\|x-P_mx\|_p
+ \longrightarrow0\qquad(m\to\infty).
+\]
+Hence the right side of \eqref{eq:write-result} bounds
+$\dist(b,\mathcal C_p(x))$. Only now let $r\to\infty$, so $N\to\infty$.
+Since $t_N,b_N\to0$ and $C_b$ is fixed, the bound tends to zero, with
+no uniformity requirement on $B_r$.
+Every old chain basis vector of the fixed colour $i$ therefore belongs
+to $\mathcal C_p(x)$. Apply \eqref{eq:ideal-joins} and linearity.
+\end{proof}
+
+\section{Classification}\label{sec:classification}
+
+For a linear invariant subspace we can collect all the labels it
+contains and take their finite joins. For a general invariant set
+this last operation is unavailable. Instead we will use a generator
+of each orbit closure to tell whether the whole subspace is contained
+in a given union.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Fix $p$ and let $Y$ be a closed linear $T_p$-invariant subspace.
+Define $I_Y=\{i\in P:M_{\downarrow i}\subseteq Y\}$. It contains
+$\bot$, is lower, and is closed under finite joins by
+\eqref{eq:ideal-joins}. Thus $M_{I_Y}\subseteq Y$, by considering
+its finite colour spans. If $x\in Y\setminus M_{I_Y}$, then
+Lemma~\ref{lem:detect} and Proposition~\ref{prop:write} give some
+$i\notin I_Y$ with $M_{\downarrow i}\subseteq\mathcal C_p(x)\subseteq Y$,
+a contradiction. This proves the linear classification. By
+\eqref{eq:orbit-poly}, a closed $T_p^q$-invariant subspace contains
+$T_px$ whenever it contains $x$, so it is on the same list.
+Conversely every $M_I$ is invariant under every positive power.
+
+For the stronger quotient assertion let $U\subsetneq V$ be invariant
+under $T_p^q$ with $U$ closed. The quotient $V/U$ is normed even if
+$V$ is not closed. Were it finite dimensional, the induced complex
+operator would have an eigenvector $v\ne0$ with eigenvalue $\lambda$.
+Apply the common power approximation to a representative of $v$,
+first with the zero polynomial and then with the constant $2$.
+For a representative $x\in V$, both limits $0$ and $2x$ lie in $V$.
+Thus the convergence takes place in $V$ with its relative norm, even
+if $V$ is incomplete. Continuity of the quotient map implies that
+$\lambda^n v$ approaches both $0$ and $2v$ along subsequences.
+If $|\lambda|\le1$ it cannot approach $2v$, and if $|\lambda|\ge1$
+it cannot approach $0$. This proves the assertion.
+
+In particular $\mathcal C_p(x)$ is some $M_{I_x}$, and order
+reflection gives uniqueness. This proves the orbit assertion including
+all tails. It also shows that $I_x$ is contained in every ideal $J$
+for which $x\in M_J$.
+
+For fixed $I$ and $i\in I\setminus\{\bot\}$ consider
+\[
+ Z_i=M_I\cap\bigcup_{J:\,i\notin J}M_J .
+\]
+This is closed in $M_I$ by \eqref{eq:incidence} and compactness of
+the set of ideals omitting $i$. It has empty relative interior:
+approximate an arbitrary point by a vector in $K_n(I)$ with $i\in F_n$
+and perturb it arbitrarily little within $K_{i,n}$ to make its
+$i$-component nonzero. By \eqref{eq:exact} it belongs to none of
+the indicated $M_J$. The space $M_I$ is complete, and the colours
+are countable. By Baire,
+$G_{I,p}=M_I\setminus\bigcup_{i\in I\setminus\{\bot\}} Z_i$ is a
+dense $G_\delta$. For $x\in M_I$, $I_x\subseteq I$ and avoiding all
+$Z_i$ is equivalent to $I_x=I$. Thus for each $q\ge1$ this is
+exactly the set of generators for $T_p^q$. This includes the least
+ideal, for which the only vector is zero.
+
+Finally, if $\mathcal D\subseteq\F(P)$ is closed and lower, projection
+of \eqref{eq:incidence} restricted to the compact factor $\mathcal D$
+shows that $C_{\mathcal D}=\bigcup_{I\in\mathcal D}M_I$ is closed.
+It is forward invariant. Conversely, for any closed forward-invariant
+set $C$ of $T_p^q$, put $\mathcal D_C=\{I:M_I\subseteq C\}$.
+This is lower. If $I_j\to I$ with $I_j\in\mathcal D_C$, each fixed
+$K_n(I)$ eventually equals $K_n(I_j)$, hence lies in $C$.
+Taking the union and closure gives $I\in\mathcal D_C$.
+Every $x\in C$ has $M_{I_x}\subseteq C$ by its orbit, so
+$C_{\mathcal D_C}=C$. If $M_J\subseteq C_{\mathcal D}$, a generator
+of $M_J$ lies in some $M_I$ with $I\in\mathcal D$. Its orbit closure
+is then contained in $M_I$, giving $J\subseteq I$ by order reflection.
+Thus $J\in\mathcal D$ and $\mathcal D_{C_{\mathcal D}}=\mathcal D$.
+The empty family corresponds to the empty set.
+\end{proof}
+
+\subsection{Two examples}
+
+For the two-element lattice the only orbit closures are $\{0\}$ and
+$X_p$; every nonzero vector generates $X_p$ for each positive power.
+For the five-element diamond $M_3$ the ideals are $\{\bot\}$, the
+three principal atom ideals and the whole lattice. The lower families
+are the empty family, the bottom ideal together with any subfamily
+of the three atom ideals, and the full family. Hence there are five
+distinct orbit closures and $1+2^3+1=10$ closed forward-invariant
+sets, including the empty set. For example the union of two different
+middle subspaces is closed and invariant but not linear: neither
+subspace contains the other.
