@@ -1,0 +1,879 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,65,75}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Finite lattices of invariant subspaces of a single quasinilpotent operator}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Lat}{\operatorname{Lat}}
+\newcommand{\Alg}{\operatorname{Alg}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cst}{\mathfrak c}
+\newcommand{\sco}{\mathcal S}
+\newcommand{\en}{\mathcal E}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\mathrm{id}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\color{ink}Finite invariant-subspace lattices}
+\hypersetup{pdfauthor={Hantao Liu; Qing Guo}}\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Finite lattices of invariant subspaces\\[4pt]
+of a single quasinilpotent operator\par}
+\vspace{9pt}
+% AUTHOR DETAILS BEGIN
+{\large Hantao Liu\textsuperscript{1,*}\quad Qing Guo\textsuperscript{2,*}\par}
+{\small\textsuperscript{1} CNPC Chuanqing Drilling Engineering Company Limited, China\par}
+{\small\textsuperscript{2} College of Energy Engineering, Zhejiang University, Hangzhou, China\par}
+{\small Hantao Liu: \href{mailto:lshanht@foxmail.com}{\texttt{lshanht@foxmail.com}}\quad Qing Guo: \href{mailto:12627079@zju.edu.cn}{\texttt{12627079@zju.edu.cn}}\par}
+{\small *These authors contributed equally and share first authorship.\par}
+% AUTHOR DETAILS END
+\vspace{4pt}
+{\small Manuscript for review \quad$\cdot$\quad 17 December 2026}
+\end{center}
+\begin{abstract}
+Every finite lattice with at least two elements is isomorphic to the full
+lattice of closed invariant subspaces of one quasinilpotent strict
+contraction on complex $\ell^2$. Every strict inclusion in the lattice
+has infinite-dimensional quotient. In particular, the five-element
+diamond occurs. We build finite-dimensional models in which the
+summands remain independent, yet their prescribed sums become dense
+in the required subspaces in the limit. The key step is to approximate
+two admissible end actions by one polynomial on all summands to a
+prescribed accuracy before perturbing the geometry of the model.
+This allows us to propagate a positive pairing from a single finite
+stage and rule out all further invariant subspaces.
+The accompanying Lean formalization includes the
+construction and the passage to the limit.
+\end{abstract}
+
+\section{The realization problem}
+Write $H=\ell^2(\N;\C)$ and let $\Lat T$ consist of all closed complex
+linear subspaces $N$ of $H$ with $TN\subseteq N$, ordered by inclusion.
+Meet is intersection and join is closed linear sum. Inner products are
+linear in the second variable. All operator norms below refer to the
+Hilbert norms on the indicated spaces.
+
+\begin{theorem}\label{main}
+For a finite lattice $L$ with at least two elements there exist
+$T\in\B(H)$ and an order isomorphism $a\mapsto M_a$ of $L$ onto
+$\Lat T$ such that
+\[
+ \norm{T}<1,\qquad r(T)=0,\qquad
+ \dim_{\C}(M_b/M_a)=\infty\quad(a<b).
+\]
+Conversely, a lattice realized on $H$ must have at least two elements.
+\end{theorem}
+
+The converse follows from $0,H\in\Lat T$ and $H\ne0$. For the forward
+direction it is essential to realize the \emph{entire} lattice: an
+embedding into the lattice of closed subspaces would not exclude any
+additional invariant subspaces.
+
+\begin{corollary}\label{diamond}
+There is a $T$ as above with $\Lat T=\{0,A,B,C,H\}$, where the three
+middle members are pairwise incomparable, any two intersect in zero,
+and any two have dense sum.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} to the diamond $M_3$. An order isomorphism
+preserves greatest lower bounds and least upper bounds.
+\end{proof}
+
+In particular the resulting double triangle $\mathcal L$ is reflexive:
+if $\Alg\mathcal L$ denotes the algebra preserving all its members, then
+$T\in\Alg\mathcal L$ gives
+$\mathcal L\subseteq\Lat(\Alg\mathcal L)\subseteq\Lat T=\mathcal L$.
+This is an immediate consequence, with no assertion that $T$ is itself
+a reflexive operator.
+
+\paragraph{What the diamond requires.}
+Write $a,b,c$ for its atoms. Imagine starting with four independent
+blocks, one for each of $a,b,c,1$. The sum of the $a$- and $b$-blocks
+misses both the $c$-block and the top block. Yet $a\vee b=1$ requires
+the corresponding closed sum to contain both. For example, every
+vector in the original $c$-block must eventually be approximated by
+sums of vectors from the enlarged $a$- and $b$-blocks. At the same
+time no nonzero vector of that original block may enter the closure
+of the $a$-blocks alone. The construction has to allow approximation
+by a pair while preventing approximation by either member separately.
+
+\paragraph{Relation to the orbit problem.}
+The companion construction \cite{orbit} also realizes every nontrivial
+finite lattice with infinite-dimensional strict gaps, using related
+interpolation and join relations. The additional constraint here is
+quasinilpotence; rescaling any bounded operator by a nonzero scalar
+preserves its invariant subspaces and can make its norm less than one.
+In \cite{orbit} a subsequence of powers converges strongly to the identity.
+Here $\norm{T^n}\le\norm T^n\to0$, so the two requirements are incompatible.
+
+\paragraph{Context.}
+Tomar \cite[Question 8.4]{tomar} asks about $M_3$ and, more generally,
+all finite lattices on $\ell^2$. His constructions include finite
+products of chains and a pentagon with a one-dimensional middle gap
+on its long side \cite[Theorems A and B]{tomar}. Theorem~\ref{main}
+allows arbitrary joins and makes every strict gap infinite. The
+realization of a lattice by a family of operators, as in work on
+attainable distributive lattices \cite{froelich}, is a different
+requirement. For background on reflexive double triangles see
+Bra\v{c}i\v{c} \cite[p.~26]{bracic}.
+
+We use the cyclic nilpotent extension and averaging over two end
+coordinates inspired by \cite{claude}. We prove the versions needed
+here, without assuming existence of a transitive operator. A difficulty
+is that the finite-dimensional decompositions realizing the order
+become very far from orthogonal. Interpolation is therefore performed
+\emph{before} the next graph perturbation; its error depends on the
+old decomposition only. A separate retraction for each lattice element
+controls unwanted inclusions. At the last step we propagate a lower
+bound with a quadratic penalty, so no uniform lower bound over all
+stages is needed.
+
+\section{Finite models and two end coordinates}\label{models}
+For the use of slots in the one-operator construction compare
+\cite{claude,badea}. Here the colour projections within a slot need
+not be orthogonal.
+Fix $L$ as in the theorem. Set $I=L\setminus\{0\}$, $p=|I|$ and
+$B=2p$. We call the elements of $I$ colours; in particular $1$ is a
+colour. A model comprises a finite-dimensional Hilbert space $K$, a
+direct sum and a strict contraction $S$ with
+\begin{equation}\label{model}
+ K=\mathop{\dot\sum}_{i\in I} A_i,\qquad
+ \dim A_i=d>B,\qquad S A_i\subseteq A_i,\qquad T_i=S|_{A_i}.
+\end{equation}
+We further require each $T_i$ to be a single nilpotent chain:
+$T_i^d=0$ and
+$T_i^{d-1}b_i\ne0$ for some $b_i\in A_i$. Indeed the $d$ successive
+iterates of $b_i$ are independent, by applying a power that isolates
+the first nonzero coefficient in any proposed relation. We use the
+inherited norm on $A_i$. The sum in \eqref{model} is algebraic. Write
+$E_i:A_i\to K$ and $P_i:K\to A_i$ for inclusion and coordinate
+projection. For a cut $a\in L$, put $M_a(K)=\sum_{i\le a}A_i$.
+Thus a cut collects the colours below a lattice element. For the
+diamond, $M_a(K)=A_a$ at an atom, whereas $M_1(K)=K$ includes all
+four colours. The individual colour $A_1$ is only one summand.
+The allowed operators form the set
+\[
+ \W(K)=\{U\in\B(K):\norm U\le1,\ \relax
+       \forall i\in I\ \exists q_i\in z^B\C[z],\ U E_i=E_i q_i(T_i)\}.
+\]
+Here and below the $q_i$ may be different; the norm bound is on the
+whole operator. Since $T_i^d=0$ one can use just the degrees $B\le e<d$.
+For any fixed model the coefficients in these expansions are uniformly
+bounded over $\W(K)$. To see this, apply each restriction to $b_i$ and
+use the continuous coordinate functionals of the chain basis. There
+are only finitely many colours.
+
+For $D\ge2$ the replicated space $K^D$ is an \emph{orthogonal} sum of
+slots indexed from $0$ to $D-1$. Denote by $[x]_s$ the vector with
+$x$ in slot $s$ and zero elsewhere. A new model will live on
+$K'=K^D\oplus R$, with $R=0$ at every other step. Define
+\[
+ Jx=2^{-1/2}([x]_0+[x]_{D-1}),\qquad
+ \rho(U)=U^{\oplus D}\oplus0_R,\qquad
+ \Delta(U,V)=\diag(U,0,\ldots,0,V)\oplus0_R .
+\]
+We suppress the zero $R$-coordinate when writing elements of $K^D$.
+Then $J$ is an isometry and $\rho$ is linear, isometric and
+multiplicative, with $\rho(U)J=JU$. Define $L_-x=\sqrt2\,x_0$ and
+$L_+x=\sqrt2\,x_{D-1}$, ignoring $R$. For $x,y\in K'$ we have
+\begin{align}
+ L_-J=L_+J&=\id_K,\qquad
+ \norm{L_-x}^2+\norm{L_+x}^2\le2\norm x^2,\label{energy}\\
+ \ip{\Delta(U,V)x}{y}
+ &=\tfrac12\big(\ip{UL_-x}{L_-y}+\ip{VL_+x}{L_+y}\big).\label{average}
+\end{align}
+These equalities use only the orthogonality of the slots. In general
+even the operators $P_i$ within a single slot are oblique.
+
+\section{A long chain with prescribed ends}\label{long}
+The two end slots serve different purposes. At a test step a vector
+with a nonzero first slot must be able to reach any target in the
+last slot within its colour. At later steps we need to act on the
+two ends independently. The last assertion of the lemma gives the
+first property. The identity $W^d=\epsilon Y$ gives the second one
+after interpolation: the two end multipliers of $Y$ will distinguish
+both the colour and the end.
+
+\begin{lemma}\label{cyclic}
+Let $F$ have dimension $d$, let $A$ be a single nilpotent chain on $F$,
+and let $\norm A+\tau<1$ with $\tau>0$. Fix $u,v\in\C$ of modulus
+at most one. For every sufficiently large $D$ set
+$X=A^{\oplus D}$ and $Z=\diag(uA,0,\ldots,0,vA)$. There is a $Y$ on
+$F^D$ such that for every sufficiently small $\epsilon>0$ there is a
+single nilpotent chain $W$ of length $dD$ with
+\begin{equation}\label{block}
+ W^d=\epsilon Y,\quad \norm{W-X}<\tau,\quad
+ \norm Y\le\norm A+\tau,\quad \norm{Y-Z}\le2\tau .
+\end{equation}
+If $dD\ge2d^2+B$ and $\xi_0\ne0$, then every $[z]_{D-1}$ belongs to
+$\{q(W)\xi:q\in z^B\C[z]\}$.
+\end{lemma}
+\begin{proof}
+Choose multipliers $a_0=u$, $a_{D-1}=v$ and $|a_j|\le\tau$ in between,
+such that
+\begin{equation}\label{cancel}
+ \prod_{j=0}^{D-1}(1-a_j z)\equiv 1\pmod {z^d}.
+\end{equation}
+Starting with $(1-uz)(1-vz)$, suppose the current polynomial $P$ has
+constant term one and coefficients $1,\ldots,k-1$ equal to zero.
+Choose a positive integer $N>|[z^k]P|/\tau^k$, put $c=([z^k]P)/N$,
+and multiply by $(1-cz^k)^N$. The coefficient of degree $k$ changes
+by $-Nc$ and the lower ones do not change. The factors of $1-cz^k$
+are $1-az$ for the $k$ roots of $a^k=c$, counted with multiplicity;
+all satisfy $|a|\le\tau$. After $k=1,\ldots,d-1$ we can pad with zero
+multipliers to obtain any larger number of slots.
+
+Put $(Y\xi)_j=a_j A\xi_j+\tau\xi_{j-1}$, with $\xi_{-1}=0$. This
+commutes with $X$. The diagonal and the shift give the two bounds on
+$Y$ in \eqref{block}. Applying $Y-a_jX$ in order of increasing $j$
+successively clears slots $0,\ldots,j$ and leaves earlier zeros intact.
+Thus $\prod_j(Y-a_jX)=0$. Its homogeneous expansion equals $Y^D$:
+the terms with $X$-degree from $1$ to $d-1$ vanish by \eqref{cancel},
+and $X^d=0$. In particular $Y^D=0$.
+
+For a cyclic vector $b$ of $A$, set
+\[
+ e_{rs}=X^rY^s[b]_0,\qquad 0\le r<d,\quad 0\le s<D .
+\]
+Slot $s$ is $\tau^s A^r b$ and all later slots vanish. Elimination from
+the last slot proves that these vectors form a basis. Define $W$ by
+moving from $e_{rs}$ to $e_{r+1,s}$ for $r<d-1$, and from $e_{d-1,s}$
+to $\epsilon e_{0,s+1}$, with zero at the final end. This gives one
+chain. In $d$ steps one crosses exactly one boundary, so $W^d=\epsilon Y$
+on the basis, including the last column. The basis is fixed before
+choosing $\epsilon$, and at $\epsilon=0$ the rule gives $X$.
+This proves the approximation in \eqref{block}.
+
+Finally $W^{d^2}=\epsilon^dY^d$ has range with zero first slot and kills
+the last slot, by the formulas for $Y$ on these coordinates.
+Write $m=dD$ and use a chain basis ordered in the forward direction.
+The first nonzero coefficient of $\xi$ has index $j<d^2$ (starting at
+zero), since otherwise $\xi\in\ran W^{d^2}$. If $b_W$ generates
+this chain, write $\xi=W^j p(W)b_W$ with $p(0)\ne0$. The inverse
+of $p(W)$ is a polynomial in $W$ by nilpotence, so
+$\C[W]\xi=\ran W^j$. Hence
+\[
+ W^B\C[W]\xi=\ran W^{j+B}\supseteq
+ \ran W^{m-d^2}=\ker W^{d^2}.
+\]
+Here $j+B\le m-d^2$ by the size assumption. This contains the full last
+slot, as required.
+\end{proof}
+
+\section{One polynomial for all colours}\label{interpolation}
+For $q(z)=\sum_j c_j z^j$ put $\cst(q)=\sum_j j|c_j|$. Telescoping
+the difference of powers of two contractions gives
+\begin{equation}\label{price}
+ \norm{q(A)-q(A')}\le\cst(q)\norm{A-A'} .
+\end{equation}
+In particular we will keep track of a representative polynomial even
+when several polynomials have the same value on a nilpotent.
+
+\begin{proposition}\label{lift}
+Given a model and $\gamma,\delta>0$, one can choose $D\ge2$,
+$dD\ge2d^2+B$, and a model $W$ on $K^D$ with colours $A_i^D$ such that
+$\norm{W-S^{\oplus D}}<\gamma$. Each restriction is a chain as in
+Lemma~\ref{cyclic}. Moreover there exist $\theta>0$, a finite degree
+set $F_0\subset\{B,B+1,\ldots\}$ and $C\ge0$ with the following
+property. For every finite-dimensional $R$, every model $S'$ on
+$K^D\oplus R$ with $\norm{S'-(W\oplus0_R)}<\theta$, and every
+$U,V\in\W(K)$, there is a single $q$ supported in $F_0$ such that
+\begin{equation}\label{fit}
+ \cst(q)\le C,\qquad q(S')\in\W(K^D\oplus R),\qquad
+ \norm{q(S')-\Delta(U,V)}<\delta .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use the distinct numbers $1,1/2,\ldots,1/B$ to label the $B$ ends
+$(i,-),(i,+)$ by $u_{i,-},u_{i,+}$ respectively. For each
+$B\le e<d$, let $t_{e,h}$ be the coefficient of $T_i^e$ in $U$ or $V$
+according to the end $h$. There are uniformly bounded coefficients
+$a_{er}$ given by
+\[
+ \sum_{r=1}^B a_{er}z^r
+ =\sum_h t_{e,h}\,\frac{z}{u_h}
+                \prod_{g\ne h}\frac{z-u_g}{u_h-u_g}.
+\]
+Indeed the interpolation nodes are fixed and the old coefficients are
+bounded by Section~\ref{models}. This polynomial vanishes at zero.
+
+Apply Lemma~\ref{cyclic} to $T_i$ with its prescribed pair of ends.
+For any sufficiently small $\tau$ the finitely many colours allow a
+common $D$ and then a common $\epsilon>0$. Denote the resulting
+operators by $X_i,Y_i,Z_i,W_i$ and let $W$ act by $W_i$ on $A_i^D$.
+For maps acting on these summands, the norm of the assembled map is at
+most the largest block norm times
+\[
+ \kappa=\sum_i\norm{E_i}\norm{P_i}.
+\]
+Indeed the assembly is the sum of the blocks composed with replicated
+inclusions and projections, whose norms do not change with $D$.
+Consequently $\norm{W-S^{\oplus D}}\le\kappa\tau$.
+
+Consider the polynomial
+\[
+ q_0(z)=\sum_{e=B}^{d-1}\sum_{r=1}^B
+ a_{er}\epsilon^{-r}z^{e+(d-1)r}.
+\]
+The apparent loss from $\epsilon^{-r}$ disappears on the chosen model:
+\[
+ \epsilon^{-r}W_i^{e+(d-1)r}=W_i^{e-r}Y_i^r,\qquad
+ \norm{W_i^{e-r}Y_i^r-X_i^{e-r}Z_i^r}\le(e+r)\tau .
+\]
+This uses $e\ge r$, \eqref{block} and telescoping for contractions.
+The ideal term is zero in every interior slot and equals
+$u_{i,\pm}^r T_i^e$ at the corresponding end. Hence its weighted sum
+is exactly the required action. With $\Delta_0$ denoting $\Delta$
+before adjoining $R$, the error is at most
+$\kappa\tau\sum_{e,r}|a_{er}|(e+r)$. Its coefficient of $\tau$ has a
+uniform bound independent of $D,\epsilon$. Choose $\tau$ at the outset
+so this is less than $\delta/8$, and so
+$\kappa\tau<\min(\gamma,1-\norm S)$ and $\norm S+\tau<1$.
+
+If $\norm{D_0}\le1$ and $\norm{Q-D_0}<s/2$, then $Q/(1+s/2)$ is a
+contraction at distance less than $s$ from $D_0$. Apply this first
+with $s=\delta/4$ to $q_0(W)$ and $\Delta_0(U,V)$. Call the rescaled
+polynomial $q_1$. Now that $\epsilon$ is fixed, the displayed finite
+sum for $q_0$ gives a common finite bound $C$ on $\cst(q_1)$ and a
+common degree set $F_0$, all degrees at least $B$. Choose $\theta>0$
+with $C\theta<\delta/4$. Since $q_1(0)=0$, adjoining a zero block
+preserves the estimate. By \eqref{price}, $q_1(S')$ is within
+$\delta/2$ of $\Delta(U,V)$. Rescaling a second time with $s=\delta$
+gives \eqref{fit}. Neither rescaling increases the coefficient bound.
+On each new colour one may discard powers past nilpotence to check
+membership in $\W$; the bound in \eqref{price} still refers to the
+chosen polynomial itself.
+\end{proof}
+
+\paragraph{Order of choices and uniformity.}
+The old model, its coordinate maps, the interpolation nodes, and the
+coefficient bound for $\W(K)$ are fixed first. Choose $\tau$ small enough
+for the error estimate above and for the strict contraction margin; then
+the cyclic lemma supplies a common $D$ and a common $\epsilon$ for the
+finitely many colours. This fixes a common degree set $F_0$ and
+a uniform bound $C$ on $\cst(q_1)$, not the coefficients of $q_1$.
+Choose $\theta>0$ with $C\theta<\delta/4$. These choices precede
+$R,S',U,V$. For each pair $U,V$ the interpolation data $t_{e,h}$
+then determine $q_1$ and its final rescaling $q$.
+
+\section{Adding the join relations}\label{joins}
+We next enlarge the model $W$ of Proposition~\ref{lift}. Whenever
+$i\le b\vee c$ for nonzero $i,b,c$, each vector of $A_i^D$ will
+be approximated by a vector in $A'_b+A'_c$ as in \eqref{column}.
+Retractions prevent these approximations from collapsing the order.
+
+To see why interpolation comes first, consider two nearly parallel
+columns in different colours. Their difference may be small even when
+each column is large. An error estimate made separately on the two
+colours could then be useless on their difference. Proposition~\ref{lift}
+has already estimated the error on the whole replicated space. The new
+geometry has only to keep the change of the whole operator below
+$\theta$ for that estimate to persist within the stated tolerance.
+
+\begin{lemma}\label{splice}
+On a nonzero finite-dimensional space every nilpotent is arbitrarily
+close to a single nilpotent chain of full length.
+\end{lemma}
+\begin{proof}
+Suppose $A$ has nilpotence index $m<\dim F$ and $A^{m-1}b\ne0$.
+Then $\ran A+\C b$ is proper: equality would give, by successive
+substitution, $F=\operatorname{span}\{b,Ab,\ldots,A^{m-1}b\}$.
+Choose a nonzero linear functional $f$ annihilating this proper space.
+For $A'x=Ax+s f(x)b$ with $s\ne0$, we have $fA'=0$ and
+$(A')^{j+1}=A^j A'$ for $j\ge0$. Thus $(A')^{m+1}=0$, while
+$(A')^m x=s f(x)A^{m-1}b$ is not identically zero. Take $|s|$
+arbitrarily small and iterate this finite procedure, using less than
+half of the remaining error allowance each time.
+\end{proof}
+
+\begin{proposition}\label{graph}
+Let $\xi,\beta,\lambda>0$ be given. There exist a finite-dimensional
+Hilbert space $R$ and a model $S'$ on $K'=K^D\oplus R$ with
+$\norm{S'-(W\oplus0_R)}<\xi$, whose colours
+$A'_i\supseteq A_i^D$ have dimension $(1+2p^2)dD$. For each $a\in L$
+there exists $R_a:K'\to K$ with
+\begin{equation}\label{retract}
+ R_a J=\id_K,\qquad \norm{R_a}\le1+\beta,\qquad
+ R_a M_a(K')\subseteq M_a(K).
+\end{equation}
+For $i,b,c\in I$ with $i\le b\vee c$, and $x\in A_i^D$, there exist
+$u\in A'_b$ and $v\in A'_c$ with
+\begin{equation}\label{column}
+ \norm{x-(u-v)}\le\lambda\norm x .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $m=dD$ and $F=\C^m$ with its Euclidean norm. Give each triple
+$t=(i,b,c)\in I^3$ two orthogonal copies of $F$ in $R$, all such
+copies mutually orthogonal. Call the row active when $i\le b\vee c$.
+Choose $0<2\alpha<\min(\xi,1)$. For each $i$ there is an isomorphism
+$D_i:F\to A_i^D$ and a nilpotent $Z_i'$ such that
+\[
+ W D_i=D_i Z_i',\quad \norm{Z_i'}<\alpha,\quad
+ \norm{D_i}<\beta/p^3,\quad \eta_i\norm{D_i^{-1}}\le\lambda
+\]
+for a suitable $\eta_i>0$. Indeed, send the standard basis to
+$s^{-j}W_i^j b'_i$ for a cyclic vector $b'_i$ and $0<s<\alpha$.
+In these coordinates the shift has weight $s$. Rescale the whole
+isomorphism by a small positive scalar and then choose $\eta_i$.
+Set $X_t=D_i$ in active rows, viewed as mapping into $K^D$,
+and $X_t=0$ otherwise.
+
+Keep all $A_i^D$ and add the following columns, in the coordinates of
+row $t$, to colours $b$ and $c$ respectively:
+\[
+ U_t(f)=(X_t f,f,0),\qquad V_t(f)=(0,f,\eta_i f).
+\]
+The associated linear change of coordinates is
+\[
+ (k,(f_t),(g_t))\longmapsto
+ \left(k+\sum_t X_t f_t,\ (f_t+g_t)_t,\ (\eta_i g_t)_t\right).
+\]
+The final coordinates recover $g_t$, the middle ones then recover
+$f_t$, and the first recovers $k$. Thus the new colours are a direct
+sum spanning $K'$. Each acquires $p^2$ first and $p^2$ second columns,
+including those in inactive rows. This gives the asserted dimensions.
+When $b=c$, the two columns lie in the same colour but remain independent:
+they use the two separate copies in the displayed coordinate change.
+The lattice-bottom cases need no added columns, since $M_0=\{0\}$ and
+the corresponding join identity is immediate.
+In an active row take $f=D_i^{-1}x$. Then $U_t(f)-V_t(f)$ differs from
+$x$ only by $-\eta_i f$ in the last coordinate, proving \eqref{column}.
+
+For the cut at $a$, define a map in the \emph{ambient} coordinates by
+\[
+ B_a(k,h,l)=k-\sum_{t=(i,b,c):\, b\le a,\ c\not\le a} X_t h_t .
+\]
+It fixes $K^D$ and has norm at most $1+\sum_t\norm{X_t}\le1+\beta$.
+On a first column belonging to the cut it cancels the old component
+if $c\not\le a$. If $c\le a$ too, the old component either vanishes or
+belongs to $A_i^D$ with $i\le b\vee c\le a$. A second column belonging
+to the cut maps to zero. Thus $B_a$ sends the new cut into $M_a(K)^D$.
+Composing with the contraction $(k_j)\mapsto(k_0+k_{D-1})/\sqrt2$
+gives \eqref{retract}.
+
+On the orthogonal sum of the slots and the new coordinates take
+\[
+ W^+=W\oplus\bigoplus_{t=(i,b,c)}(Z_i'\oplus Z_i').
+\]
+This is a nilpotent strict contraction at distance at most $\alpha$
+from $W\oplus0_R$. Since $WX_t=X_tZ_i'$, it preserves both columns
+in every row, hence each new colour. Apply Lemma~\ref{splice} on each
+new colour separately. Their inclusions and coordinate projections
+are now fixed bounded maps. By the assembly estimate of
+Proposition~\ref{lift}, with these new maps, the perturbations can be
+made small enough to change the whole operator by less than
+$\min(\alpha,1-\norm{W^+})$. This gives $S'$. The subspaces used in
+\eqref{retract} and \eqref{column} have not moved. Thus
+\[
+ \norm{S'-(W\oplus0_R)}<2\alpha<\xi,\qquad \norm{S'}<1.
+\]
+The finite assembly constant can depend on the fixed graph coordinates;
+the splice perturbations are chosen only after those coordinates are
+fixed, so this dependence does not affect the available strict margin.
+\end{proof}
+
+\section{Detecting an omitted colour}\label{testing}
+The geometry alone cannot exclude extra invariant subspaces. If $N$
+is invariant under $T$ and $v\in N$, $w\in N^\perp$, then
+$\ip{q(T)v}{w}=0$ for every polynomial $q$. To contradict this
+identity for a putative extra $N$, we first look for a positive
+pairing in a finite model. We are free at this point to use different
+polynomials on different colours. The later interpolation steps will
+let us test the pairing using polynomials in the limit operator.
+For a pair put $\norm{(x,y)}_\infty=\max(\norm x,\norm y)$, and write
+\[
+ \sco(U;x,y)=\operatorname{Re}\ip{Ux}{y},\qquad
+ \en(x,y)=\norm x^2+\norm y^2 .
+\]
+Use the maximum norm for distances between pairs. For a cut $a$ define
+the open set in $K\times K$
+\[
+ G_a(K)=\{(z,w): z\notin M_a(K),\
+                    w\notin A_i^\perp\text{ for every }i\not\le a\}.
+\]
+At a test step with old index $k$, the new model is precisely $W$ on
+$K^D$, with no graph coordinates. Call $(x,y)$ there admissible if
+$\norm{(x,y)}_\infty\le k+1$ and for some $a\in L$,
+\begin{equation}\label{safe}
+ \dist_\infty\big((L_-x,L_+y),b\big)\ge1/(k+1)
+ \qquad\text{for every }b\in(K\times K)\setminus G_a(K).
+\end{equation}
+
+\begin{lemma}\label{threshold}
+For the completed test model there is a $\mu_k>0$ such that for each
+admissible pair some $U\in\W(K^D)$ satisfies $\sco(U;x,y)\ge\mu_k$.
+\end{lemma}
+\begin{proof}
+The endpoint pair belongs to $G_a(K)$. In the algebraic decomposition
+of $x$, at least one component $x_i\in A_i^D$ with $i\not\le a$ has
+nonzero first slot. Otherwise $L_-x\in M_a(K)$. For this same $i$
+there exists $h\in A_i$ with $\ip{h}{y_{D-1}}\ne0$.
+Lemma~\ref{cyclic} sends $x_i$ to $[h]_{D-1}$ by a polynomial in
+$W_i$ divisible by $z^B$.
+Set the action on all other colours to zero. The pairing is nonzero;
+rotate its phase and scale the whole operator to have norm at most one.
+This gives a strictly positive real pairing. The first test used
+algebraic coordinates, whereas the second used the actual inner product.
+
+For fixed $a$ condition \eqref{safe} is an intersection of closed
+conditions. Taking the finite union over $a$ and intersecting with the
+bounded closed ball yields a compact set. For each pair the chosen
+operator retains at least half its positive score in a neighbourhood.
+A finite subcover gives a common positive lower bound. For the empty
+set any positive bound works.
+\end{proof}
+
+\section{A single infinite sequence of models}\label{recursion}
+Write $K_k,S_k,A_{i,k},M_{a,k},d_k,\W_k$ for the data at stage $k$,
+and attach the index $k$ to maps from the step $k\to k+1$. Set
+\[
+ t_k=\frac1{k+1},\qquad w_k=2-t_k,\qquad
+ \beta_k=(w_{k+1}-w_k)/2 .
+\]
+Then $1\le w_k<2$ and $w_k(1+\beta_k)\le w_{k+1}$. Two independent
+positive numbers are carried at each stage: $v_k$ bounds the operator
+tail, and $r_k$ is the remaining error for the pairing argument.
+
+Start with $p$ mutually orthogonal copies of $\C^{B+2}$ and let
+$S_0$ act on each as $1/8$ times the forward nilpotent shift. Put
+$d_0=B+2$, $r_0=1$ and choose $0<v_0\le1/2$ with
+$d_0v_0\le t_0^{d_0}$. In particular $\norm{S_0}+v_0<1$.
+For $M_3$ there are four colours, including the top. Thus $d_0=10$,
+$\dim K_0=40$, and $2d_0^2+B=208$ is a lower bound for the first
+new chain length.
+
+Given stage $k$, apply Proposition~\ref{lift} with
+$\gamma=v_k/4$ and $\delta=r_k/2$. Keep the resulting $W,\theta$,
+finite degree set and bound $C_{k+1}$ before choosing the new space.
+\begin{itemize}
+\item If $k$ is even, take the test model $K_{k+1}=K_k^D$ and
+$S_{k+1}=W$. The retraction in \eqref{retract} is the uncorrected
+average of the two ends. Obtain $\mu_k$ by Lemma~\ref{threshold} and put
+\begin{equation}\label{reserve}
+ r_{k+1}=\min\{r_k/2,\ \mu_k/(4(k+1))\}.
+\end{equation}
+\item If $k$ is odd, take the graph model of Proposition~\ref{graph}
+with $\xi=\min(\theta,v_k/4)$, $\beta=\beta_k$ and $\lambda=t_k$.
+Put $r_{k+1}=r_k/2$.
+\end{itemize}
+In both cases $J_k A_{i,k}\subseteq A_{i,k+1}$ and
+$d_{k+1}\ge d_k D>d_k$. Only now choose $v_{k+1}>0$ so that
+\begin{equation}\label{tail}
+\begin{split}
+ v_{k+1}&\le\min(v_k/2,t_{k+1}),\\
+ d_{k+1}v_{k+1}&\le t_{k+1}^{d_{k+1}},\qquad
+ C_{k+1}v_{k+1}\le t_{k+1}.
+\end{split}
+\end{equation}
+These are finitely many upper bounds with positive right sides.
+The construction can therefore be iterated indefinitely. No later
+model enters the choice of $\mu_k$, and no new coordinate projection
+enters $C_{k+1}$.
+
+The two operator perturbations in this step give
+\begin{equation}\label{step}
+ \norm{S_{k+1}-\rho_k(S_k)}\le v_k/2\le v_k-v_{k+1}.
+\end{equation}
+For each $U,V\in\W_k$ there is a polynomial $q\in z^B\C[z]$ with
+\begin{equation}\label{split}
+\begin{split}
+ A=q(S_{k+1})\in\W_{k+1},\qquad &\cst(q)\le C_{k+1},\\
+ \norm{A-\Delta_k(U,V)}&<r_k/2\le r_k-r_{k+1}.
+\end{split}
+\end{equation}
+These follow from \eqref{fit} for the same $S_{k+1}$ on which the
+geometric or testing assertion was established.
+
+\section{The limit on complex \texorpdfstring{$\ell^2$}{l2}}\label{limit}
+Fix a Hilbert basis of $H$ indexed by $\N$. Embed $K_0$ isometrically
+onto the span of its first $\dim K_0$ vectors. Inductively embed
+$K_{k+1}$ onto the corresponding longer initial span by extending the
+already specified isometry on $J_k K_k$ using orthonormal bases of
+the two complements. The embeddings $e_k$ satisfy $e_{k+1}J_k=e_k$.
+Since dimensions increase strictly, the images have dense union.
+Identify the spaces and their subspaces with these images. Each
+$L_{k,\pm}$ now fixes $K_k$; if needed on $H$, first project
+orthogonally onto $K_{k+1}$.
+
+For $U\in\B(K_k)$ define $\widehat U$ on $K_m$, $m\ge k$, by the
+successive replications $\rho_{m-1}\cdots\rho_k(U)$, using $U$ itself
+for $m=k$. These prescriptions agree on the overlaps because
+$\rho_j(V)J_j=J_jV$. Their norms equal $\norm U$, so the map on the
+dense union extends uniquely to $H$ with this same norm. Linearity,
+multiplicativity and $\widehat{\rho_k(U)}=\widehat U$ follow by checking
+on sufficiently late spaces. There is no need for unitality:
+$\widehat{q(U)}=q(\widehat U)$ whenever $q(0)=0$.
+
+By \eqref{step} and completeness of $\B(H)$,
+\begin{equation}\label{limitbound}
+ T=\lim_{k\to\infty}\widehat S_k,\qquad
+ \norm{T-\widehat S_k}\le v_k,\qquad
+ \norm T\le\norm{S_0}+v_0<1.
+\end{equation}
+Since $\widehat S_k^{\,d_k}=0$, telescoping yields
+$\norm{T^{d_k}}\le d_k v_k\le t_k^{d_k}$. Every spectral value
+$\zeta$ therefore satisfies $|\zeta|\le t_k$ for all $k$, by spectral
+mapping for powers. Thus $r(T)=0$. Norm convergence of nilpotents
+alone would not justify this step. For the actual output $A$ in
+\eqref{split}, \eqref{price} and \eqref{tail} also give
+\begin{equation}\label{cert}
+ \norm{\widehat A-q(T)}
+ =\norm{q(\widehat S_{k+1})-q(T)}
+ \le C_{k+1}v_{k+1}\le t_{k+1}.
+\end{equation}
+
+\begin{proposition}\label{diagram}
+Put $M_a=\cl{\bigcup_k M_{a,k}}$. Then $M_a\in\Lat T$ and
+\begin{align}
+ M_a\cap K_k&=M_{a,k},\qquad
+ M_a\subseteq M_b\ \Longleftrightarrow\ a\le b,\label{faith}\\
+ M_{b\vee c}&=\cl{M_b+M_c},\qquad
+ M_i=\cl{\bigcup_k A_{i,k}}\quad(i\in I).\label{join}
+\end{align}
+Moreover $\dim(M_b/M_a)=\infty$ whenever $a<b$.
+\end{proposition}
+\begin{proof}
+The unions are increasing. For $x\in M_{a,k}$ and $m\ge k$ we have
+$\widehat S_m x=S_m x\in M_{a,m}$. Pass to the limit and then use
+continuity to obtain invariance. Clearly $M_0=0$ and $M_1=H$.
+
+For fixed $a$ compose the retractions \eqref{retract} from $K_m$ down
+to $K_k$. The composition fixes $K_k$, sends $M_{a,m}$ into $M_{a,k}$
+and has norm at most $w_m/w_k\le2/w_k$. Thus for $x\in K_k$,
+\[
+ \dist(x,M_{a,m})\ \ge\ (w_k/2)\dist(x,M_{a,k})\qquad(m\ge k).
+\]
+The same inequality holds for $M_a$ on the left, proving the first
+equality of \eqref{faith}. If $i\not\le a$, the finite direct sum
+now gives $A_{i,k}\cap M_a=0$. This proves order reflection, and
+order preservation is immediate. For $a<b$ the quotient map
+$M_b\to M_b/M_a$ is injective on $A_{b,k}$ for every $k$. The
+dimensions $d_k$ tend to infinity.
+
+Suppose $b,c\ne0$ and $i\le b\vee c$. Given $x\in A_{i,k}$, take any
+odd $m\ge k$ and view $J_m x$ in $A_{i,m}^D$ at that step. Formula
+\eqref{column} places $x$ within $t_m\norm x$ of
+$A_{b,m+1}+A_{c,m+1}$. Taking $m$ arbitrarily large, summing over $i$
+and closing proves the first part of \eqref{join}, since the opposite
+inclusion follows from order. A zero argument is immediate. With
+$b=c$ both columns lie in the same colour. Applying this to every
+$i\le b$ gives $M_b\subseteq\cl{\bigcup_m A_{b,m}}$, and the reverse
+inclusion holds by definition.
+\end{proof}
+
+\section{Exclusion of further invariant subspaces}\label{exclusion}
+Proposition~\ref{diagram} has given the prescribed subspaces, their
+order and their joins. It is tempting to read off intersections from
+the finite direct sums, but closure need not commute with intersection.
+We prove exhaustiveness first. Once every invariant subspace has a
+label, the meet identity follows from the order alone.
+
+Let $N\in\Lat T$. The finite nonempty set $\{b:M_b\subseteq N\}$
+has a greatest element $a$: take its join and use \eqref{join} and
+closedness of $N$. Suppose for a contradiction that $v\in N\setminus M_a$.
+For every $i\not\le a$ we have $M_i\not\subseteq N$, so $N^\perp$
+is not contained in $M_i^\perp$ by the double orthogonal complement
+identity. We can consequently choose
+\begin{equation}\label{witness}
+ w\in N^\perp,\qquad w\notin M_i^\perp\quad(i\not\le a).
+\end{equation}
+Indeed a finite union of proper linear subspaces cannot cover a complex
+vector space: if a vector avoids the first several subspaces, move
+along a line in a direction outside the next one. Each of the listed
+subspaces excludes at most one parameter on this line.
+
+\subsection{A lower bound at one test step}
+By \eqref{join} and \eqref{witness}, each omitted colour has a vector
+at some finite stage pairing nontrivially with $w$. Fix a common such
+stage $m_0$ by finiteness and monotonicity. Since $M_a$ is closed,
+there exists $h>0$ so that for every $k\ge m_0$, every pair $(z,z')$
+within $4h$ of $(v,w)$ in the maximum norm satisfies
+\[
+ z\notin M_a,\qquad z'\notin A_{i,k}^{\perp}\quad(i\not\le a).
+\]
+For this, first take an open neighbourhood at $m_0$; the orthogonal
+complements only decrease thereafter. If $z,z'\in K_k$, such a pair
+belongs to $G_a(K_k)$.
+
+Choose an even $k\ge m_0$ large enough that $t_k\le h$ and
+\[
+ \max\{\en(v,w),\norm v+2h,\norm w+2h\}\le k+1,
+ \qquad \norm{p_0-v},\norm{q_0-w}<h/4
+\]
+for some $p_0,q_0\in K_k$, using density. Set $s=k+1$,
+$\mu=\mu_k$ and $D_0=\mu/h^2$. For every $x,y\in K_s$ there is
+$A\in\W_s$ with
+\begin{equation}\label{seed}
+ \mu\le\sco(A;x,y)+D_0\en(x-p_0,y-q_0).
+\end{equation}
+Indeed if the energy on the right is at least $h^2$, choose $A=0$.
+Otherwise $\norm{x-p_0},\norm{y-q_0}<h$, so the norm condition in
+Section~\ref{testing} holds. The endpoints fix $p_0,q_0$ and have
+norm at most $\sqrt2$ by \eqref{energy}. Consequently
+$(L_{k,-}x,L_{k,+}y)$ is within $3h$ of $(v,w)$. Every pair in
+$K_k^2$ at distance less than $t_k$ from these endpoints is in
+$G_a(K_k)$. This is \eqref{safe}, so Lemma~\ref{threshold} applies.
+The choices and \eqref{reserve} give the strict margin
+\begin{equation}\label{margin}
+ D_0\en(v-p_0,w-q_0)+r_s\en(v,w)
+ <\mu/8+\mu/4<\mu .
+\end{equation}
+
+\subsection{Propagation and contradiction}
+The two readings of a later pair need not both be close to
+$(p_0,q_0)$. This is why \eqref{seed} is stated for \emph{every}
+pair, with a quadratic penalty even where the score gives no
+information. The penalty behaves well under averaging by
+\eqref{energy}, and \eqref{margin} ensures that it cannot account
+for the whole lower bound at the pair $(v,w)$.
+
+We claim that for every $n\ge s$ and $x,y\in K_n$ some $A\in\W_n$
+satisfies
+\begin{equation}\label{prop}
+ \mu\le\sco(A;x,y)+D_0\en(x-p_0,y-q_0)+(r_s-r_n)\en(x,y).
+\end{equation}
+When $n>s$ we can in addition require
+$\norm{\widehat A-q(T)}\le t_n$ for some polynomial $q$.
+The base case is \eqref{seed}. At step $n\to n+1$ apply the claim to
+the two pairs $(L_{n,\pm}x,L_{n,\pm}y)$, obtaining $U,V$ respectively.
+Average the inequalities. By \eqref{energy} the average of the two
+energies is at most $\en(x,y)$; the average of the shifted energies
+is at most $\en(x-p_0,y-q_0)$ because both maps fix $K_s$.
+The average score is exactly $\sco(\Delta_n(U,V);x,y)$ by
+\eqref{average}. Replacing this operator by $A$ from \eqref{split}
+costs at most
+\[
+ (r_n-r_{n+1})\norm x\norm y
+ \le (r_n-r_{n+1})\en(x,y).
+\]
+Adding the previous error gives \eqref{prop} for $n+1$. The extra
+assertion follows at that step from \eqref{cert}. Only the last
+replacement needs to approximate a polynomial in $T$.
+
+Finally choose $x_n,y_n\in K_n$ tending to $v,w$ respectively and
+apply the claim for $n>s$. Let $A_n$ and $q_n$ be the resulting choices.
+Since $N$ is invariant for $T$, it is invariant for every polynomial
+in $T$, whence $\ip{q_n(T)v}{w}=0$. Using $\norm{\widehat A_n}\le1$,
+we obtain
+\[
+ \sco(A_n;x_n,y_n)\le
+ \norm{x_n-v}\norm{y_n}+\norm v\norm{y_n-w}
+           +t_n\norm v\norm w .
+\]
+The right side tends to zero, so
+$\limsup_n\sco(A_n;x_n,y_n)\le0$. Also $r_n\to0$ by construction.
+Replace $r_s-r_n$ by the larger $r_s$ in \eqref{prop} and pass to the
+limit. We get
+$\mu\le D_0\en(v-p_0,w-q_0)+r_s\en(v,w)$, contrary to \eqref{margin}.
+Thus $N=M_a$. Proposition~\ref{diagram} gives the asserted order
+isomorphism and the quotient dimensions, completing the proof of
+Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Meets.}
+In particular $M_a\cap M_b=M_{a\wedge b}$: the intersection is closed
+and invariant, and the classification identifies its label as the
+greatest lower bound. At no point is closure assumed to commute with
+intersection.
+
+\section{Formal statement and reproducibility}\label{formal}
+The source \texttt{JoinTheorem.lean} contains the following entry points
+in the namespace \texttt{JoinTheorem}. The declaration \texttt{explicit}
+spells out the bounded complex-linear map on $\ell^2(\N;\C)$ and the
+order isomorphism onto the subtype of closed complex submodules $N$
+such that $Tx\in N$ for every $x\in N$. For $a<b$ the submodule by
+which $M_b$ is quotiented is the inverse image of $M_a$ under the
+inclusion $M_b\hookrightarrow H$. The declaration \texttt{five} lists
+the five members and their pairwise relations. The declaration
+\texttt{exact\_scope} gives the equivalence with nontriviality for a
+finite lattice. The reflexivity observation after
+Corollary~\ref{diamond} is a mathematical consequence, not a separate
+checked declaration.
+
+The construction enters through \texttt{JoinAdvance.path}, which
+iterates the finite extension, and \texttt{JoinRealize.assemble}, which
+builds the data on $H$. The latter uses the compatible embeddings of
+\texttt{JoinEmbed}, the operator extension of \texttt{JoinGlobal}, and
+the geometric and analytic data supplied by \texttt{JoinSpatial},
+\texttt{JoinStages} and \texttt{JoinFrame}. The conditional implication
+\texttt{JoinLimit.local\_reduction} is applied to those data in the
+final module. No sequence of models is an input to Theorem~\ref{main}.
+
+The recorded build uses Lean 4.22.0 and a clean, built Mathlib checkout
+at revision \texttt{79e94a093aff4a60fb1b1f92d9681e407124c2ca}.
+With \texttt{lake} on the path, run from the repository root, replacing
+the final argument by the checkout path:
+\begin{center}\small
+\verb|python -B -X utf8 operator-powers/verify_join_limit.py --cycle /path/to/mathlib|
+\end{center}
+The local project modules are rebuilt in a fresh object directory,
+with warnings treated as errors. The record
+\texttt{operator-powers/join-cycle-lean.json} lists the source digests,
+commands, exit codes and axiom reports. It covers 50 modules, including
+one separate first-step example, and 285 public theorems. The dependency
+reports for the final results list only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\paragraph{Scope and disclosure.}
+The construction is existential. It does not prescribe the dimensions
+of general finite gaps or classify lattices on other spaces. The formal check applies to the encoded statements. This draft
+has not undergone external peer review and makes no priority claim.
+
+\paragraph{Data and methods.}
+The \href{https://github.com/liushanshan999/invariant-subspace-lattices/tree/3e18114d8d5091d58bd8a8c5a93e1d38b5d295ae}{archived project revision (3e18114)} contains the original preprints
+and formal proofs.
+
+\par\smallskip\noindent\textbf{AI use declaration.}
+This research used the generative AI tool OpenAI Codex to assist in
+analyzing mathematical problems, exploring proof strategies, developing
+mathematical constructions and proofs, carrying out formal verification
+in Lean, searching the literature, and drafting and revising the manuscript.
+The formal proofs and verification scripts are provided as supplementary
+materials to facilitate independent verification and reproduction.
+
+\smallskip\noindent\textbf{Author responsibility.}
+The authors assume full academic responsibility for the final content of
+this manuscript, including its mathematical conclusions, proofs, references,
+and related disclosures.
+\newpage
+\begin{thebibliography}{9}
+\bibitem{orbit} H. Liu, \emph{Orbit closures and closed invariant sets for one matrix on sequence spaces}, companion manuscript, 2026.
+\bibitem{badea} C. Badea, \emph{Quasinilpotent and quasidiagonal operators without invariant subspaces on real and complex Hilbert spaces}, arXiv:2612.11974.
+\bibitem{bracic}
+J. Bra\v{c}i\v{c}, \emph{Reflexive subspace lattices in Banach spaces},
+2024, \href{https://arxiv.org/abs/2402.08279v2}{arXiv:2402.08279v2}.
+\bibitem{claude}
+Claude (Anthropic), \emph{A counterexample to the invariant subspace
+problem on $\ell^2$}, 2026,
+\href{https://hexagonmath.org/2612.00240v1}{Hexagon 2612.00240v1}.
+See also the
+\href{https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex}{manuscript in \texttt{anthropics/formal-math}, revision \texttt{6bb031d7}}.
+\bibitem{froelich}
+J. Froelich, \href{https://jot.theta.ro/jot/archive/1992-028-001/1992-028-001-008.pdf}{\emph{Attainable distributive subspace lattices}},
+J. Operator Theory \textbf{28} (1992), 121--125.
+\bibitem{tomar}
+T. S. Tomar, \emph{Finite attainable lattices after a counterexample
+to the invariant subspace problem}, 2026,
+\href{https://aixiv.online/abs/2612.04107}{aiXiv 2612.04107v1},
+\href{https://doi.org/10.5281/zenodo.25136334}{doi:10.5281/zenodo.25136334}.
+See \href{https://aixiv.online/pdf/2612.04107\#page=17}{Question 8.4, p.~17}.
+\end{thebibliography}
+\end{document}

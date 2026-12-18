@@ -1,0 +1,654 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,65,75}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Nilpotent approximation and quasinilpotent lifting in C*-algebras}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Nil}{\operatorname{Nil}}\newcommand{\dist}{\operatorname{dist}}\newcommand{\id}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\color{ink}Nilpotent approximation and quasinilpotent lifting in $C^*$-algebras}
+\numberwithin{equation}{section}\hypersetup{pdfauthor={Hantao Liu; Qing Guo}}\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Nilpotent approximation and quasinilpotent lifting\\[3pt] in $C^*$-algebras\par}
+\vspace{9pt}
+% AUTHOR DETAILS BEGIN
+{\large Hantao Liu\textsuperscript{1,*}\quad Qing Guo\textsuperscript{2,*}\par}
+{\small\textsuperscript{1} CNPC Chuanqing Drilling Engineering Company Limited, China\par}
+{\small\textsuperscript{2} College of Energy Engineering, Zhejiang University, Hangzhou, China\par}
+{\small Hantao Liu: \href{mailto:lshanht@foxmail.com}{\texttt{lshanht@foxmail.com}}\quad Qing Guo: \href{mailto:12627079@zju.edu.cn}{\texttt{12627079@zju.edu.cn}}\par}
+{\small *These authors contributed equally and share first authorship.\par}
+% AUTHOR DETAILS END
+\vspace{4pt}
+{\small Manuscript for review \quad$\cdot$\quad 17 December 2026}
+\end{center}
+\begin{abstract}
+For every element of a complex $C^*$-algebra, the distance to the
+nilpotents is at most the spectral radius. Every quasinilpotent in a
+quotient has a quasinilpotent lift of the same norm. Neither assertion
+requires a unit or separability. A triangular cutoff from a positive
+weight gives the sharp distance bound. Its continuity and compatibility
+with quotient maps give a path of quasinilpotents back to the prescribed
+quotient value, staying close to that value throughout. We transfer
+finitely many strict power bounds between endpoint lifts and iterate
+with summable displacements.
+\end{abstract}
+\noindent\textbf{Keywords:} spectral radius; nilpotent approximation; quotient maps.
+\section{The distance problem}
+Let $A$ be a complex $C^*$-algebra, possibly without identity. Write
+$\Nil(A)=\{b\in A:b^m=0\text{ for some }m\ge1\}$ and denote by $r(a)$
+the spectral radius in the unitization. Adjoining a new identity to an
+already unital algebra may add zero to the spectrum and leaves the radius
+unchanged.
+
+\begin{theorem}\label{distance}
+For every $a\in A$,
+\[
+              \dist(a,\Nil(A))\le r(a).
+\]
+The constant one is optimal, even for $A=\C$.
+\end{theorem}
+
+\begin{corollary}\label{closure}
+If $r(a)=0$, then for every $\varepsilon>0$ there is a nilpotent $b\in A$
+with $\norm{a-b}<\varepsilon$.
+\end{corollary}
+
+Theorem~\ref{distance} answers the distance question in Apostol and Salinas
+\cite[Problem 2, p.~334]{AS} for all $C^*$-algebras.
+Corollary~\ref{closure} gives an affirmative answer to Marcoux
+\cite[Problem 1.1]{M}. These statements do not characterize the entire
+closure of the nilpotents or specify a rate of approximation in terms of
+the nilpotency order.
+
+\section{The lifting question}
+Write $r(x)$ for spectral radius, computed after adjoining an identity
+when necessary. An element is quasinilpotent if $r(x)=0$.
+
+\begin{theorem}\label{main}
+Let $\pi:A\to B$ be a surjective $*$-homomorphism of complex
+$C^*$-algebras. For every $b\in B$ with $r(b)=0$ there is $a\in A$ with
+\[
+                  \pi a=b,\qquad r(a)=0,\qquad \norm a=\norm b .
+\]
+Neither algebra need be unital or separable.
+\end{theorem}
+
+Murphy, Smyth and West \cite[p.~41, last question]{MSW} asked whether
+each $x\in A$ admits a perturbation $y$ in a given closed two-sided
+ideal $I$ with $r(x+y)=r(x+I)$. They traced the case $r(x+I)>0$
+to Akemann and Pedersen \cite[Theorem~3.8]{AP} and singled out the
+case $r(x+I)=0$. This last case is precisely the existence question
+asked again by Somerset \cite{S}: a lift of $x+I$ differs from $x$
+by an element of $I$. Theorem~\ref{main} also attains the quotient norm.
+
+Legg \cite{Legg} proved a related decomposition theorem in an arbitrary
+$C^*$-algebra: if an element is quasinilpotent modulo a two-sided ideal
+of algebraic elements, then it is the sum of a quasinilpotent element
+and an element of that ideal. Thus the existence part is known for that
+class of ideals. Theorem~\ref{main} treats arbitrary closed kernels and
+additionally attains the quotient norm.
+
+Loring and
+Shulman \cite[Theorem 2.2]{LS} proved that any prescribed finite initial
+list of power norms can be attained by a lift. In particular, a prescribed
+nilpotency order can be preserved. For a quasinilpotent element that is
+not nilpotent, lifts chosen separately for longer lists need not converge.
+Nor would convergence of nilpotents by itself force spectral radius zero.
+
+\paragraph{Why the two questions belong together.}
+Suppose that $b$ is quasinilpotent but not nilpotent. No nilpotent in
+$A$ can map to $b$. Yet the elements that will converge to our lift
+are nilpotents. At each step we allow a small error in the quotient
+and keep a path along which we can correct it. The path matters:
+two nearby quasinilpotents need not be joined by a line segment of
+quasinilpotents. For example, the midpoint of the two matrix units
+$e_{12}$ and $e_{21}$ in $M_2(\C)$ has eigenvalues $\pm1/2$.
+Scaling both units makes the endpoints arbitrarily close.
+
+Start with a quasinilpotent $x$ and a path $q$ of quasinilpotents
+from $\pi x$ to $b$. One step has the following form:
+\[
+\begin{array}{ccccc}
+ x & \xrightarrow{\ \text{transfer}\ } & y
+       & \xrightarrow{\ \text{cutoff}\ } & x'\\[-1pt]
+ \pi\downarrow &&\pi\downarrow &&\pi\downarrow\\[-1pt]
+ \pi x & \xrightarrow{\qquad q\qquad} & b
+       & \xleftarrow{\qquad q'\qquad} & \pi x'.
+\end{array}
+\]
+The upper arrows denote choices of elements, not paths in $A$.
+The middle element $y$ lifts $b$ exactly but is only required to
+pass finitely many strict tests on its powers. The cutoff makes $x'$
+nilpotent. Its formula, rather than the distance estimate alone,
+gives the new path $q'$ back to $b$: it depends continuously on a
+positive weight and commutes with the quotient map.
+
+Sections~\ref{sec:weight}--\ref{sec:distance} construct the cutoff
+and prove the sharp distance bound. Sections~\ref{sec:stable}
+and~\ref{sec:transfer} give the transfer along $q$.
+Sections~\ref{sec:return} and~\ref{sec:iteration} combine the two
+operations, keeping each earlier test while adding a new one.
+We arrange summable displacements in $A$; norm attainment comes only
+after passage to the limit, by a similarity as in \cite[Theorem 1]{O}.
+
+\section{A finite positive weight}\label{sec:weight}
+First work in a unital $C^*$-algebra. We use the following elementary form
+of the similarity estimate. The finite sum will allow the rest of the
+proof to take place in the continuous functional calculus of one element.
+
+\begin{lemma}\label{weight}
+For $s>r(a)$ there is $y\ge 1$ such that $a^*ya\le s^2y$.
+\end{lemma}
+\begin{proof}
+Set $b=a/s$. By the spectral radius formula there is $k\ge1$ with
+$\norm{b^k}\le1$. Put $y=\sum_{j=0}^{k-1}(b^j)^*b^j$. The first term is
+$1$, and $b^*yb=y-1+(b^k)^*b^k\le y$.
+\end{proof}
+
+
+\section{A triangular sum of continuous functions}
+For a related triangular elimination argument see \cite[Lemma 2.1]{LS}.
+The weight in Lemma~\ref{weight} makes $y^{1/2}ay^{-1/2}$ small,
+but undoing the similarity can cost a factor depending on $\norm y$.
+We instead split $a$ into a nilpotent part and an error. The error
+will factor through the small conjugate, with a loss depending only
+on the mesh size $d$. We can then let $d$ decrease even if the
+weights become large.
+\begin{lemma}\label{mesh}
+Suppose $y\ge 1$, $s\ge0$ and $a^*ya\le s^2y$. For $d>0$ and an integer
+$n\ge1$ with $nd\ge\norm y$, there is $N$ in the two-sided ideal generated
+by $a$ such that
+\[
+                  N^{n+1}=0,\qquad \norm{a-N}\le\sqrt{1+d}\,s.
+\]
+\end{lemma}
+\begin{proof}
+For $t\in[1,nd]$ put $r_{-1}(t)=d$ and, for $j\ge0$, set
+\[
+ r_j(t)=\min\{d,\max\{0,t-jd\}\},\qquad
+ f_j(t)=r_{j-1}(t)/d,\qquad g_j(t)=r_j(t)/t.
+\]
+The number $r_j(t)$ is the length of $[0,t]\cap[jd,(j+1)d]$.
+Thus $\sum_{j=0}^{n-1}g_j=1$. Also, for $j\le i$,
+\[
+                g_i(1-f_j)=0:
+\]
+indeed $r_i(t)>0$ implies $t>id\ge jd$, hence $r_{j-1}(t)=d$.
+This includes the constant $r_{-1}$ when $j=0$.
+
+Since $\sigma(y)\subseteq[1,nd]$, we may evaluate all these functions
+at $y$ and suppress the argument. Define
+\[
+           N=\sum_{j=0}^{n-1}(1-f_j)\,a\,g_j . \tag{1}
+\]
+In the expansion of a power, a nonzero word must have strictly increasing
+indices from left to right: adjacent indices $i,j$ with $i\ge j$ give the
+zero middle factor $g_i(1-f_j)$. This proves $N^{n+1}=0$.
+
+To estimate the error, set $H=(y/d)^{1/2}$, $K=H^{-1}$, $S=HaK$.
+Then $S^*S=K a^*ya K/d\le s^2 1$. With $L_j=f_j K$ and $R_j=H g_j$,
+\[
+               a-N=\sum_j f_j a g_j=\sum_j L_j S R_j. \tag{2}
+\]
+All functions of $y$ here are self-adjoint. Pointwise on $\sigma(y)$,
+\begin{align*}
+ \sum_{j=0}^{n-1} R_j(t)^2
+    &=\frac{\sum_{j=0}^{n-1}r_j(t)^2}{dt}\le 1,\\
+ \sum_{j=0}^{n-1} L_j(t)^2
+    &=\frac{d^2+\sum_{j=0}^{n-2}r_j(t)^2}{dt}\le 1+d/t\le 1+d,
+\end{align*}
+since $0\le r_j\le d$ and $\sum_jr_j=t$. By continuous functional calculus,
+$\norm{\sum_j L_jL_j^*}\le1+d$ and $\norm{\sum_j R_j^*R_j}\le1$.
+The row, diagonal and column in (2) therefore give
+\[
+ \norm{a-N}\le\norm{\sum_j L_jL_j^*}^{1/2}\norm S
+                 \norm{\sum_j R_j^*R_j}^{1/2}\le \sqrt{1+d}\,s.
+\]
+Here the first inequality is just submultiplicativity in the matrix algebra
+and the $C^*$-identity for the row and column, padded with zeros.
+\end{proof}
+
+\section{Proof of the distance estimate}\label{sec:distance}
+\begin{proof}[Proof of Theorem~\ref{distance}]
+Work in the forced unitization $A^+$, where $A$ is an isometrically
+embedded ideal. Given $R>r(a)$, choose $r(a)<s<R$. Take the weight $y$
+from Lemma~\ref{weight}, put $d=R/s-1$ and choose $n$ so that $nd\ge\norm y$.
+Lemma~\ref{mesh} gives a nilpotent $N$ with
+\[
+                \norm{a-N}\le\sqrt{1+d}\,s=\sqrt{Rs}<R.
+\]
+Formula (1) shows directly that $N\in A$. Equivalently, every nilpotent
+of $A^+$ belongs to $A$, since its image under the scalar quotient
+$A^+\to\C$ is nilpotent and hence zero. Taking the infimum and letting
+$R$ decrease to $r(a)$ proves the assertion. For a scalar $a$, the only
+nilpotent is zero, giving equality.
+\end{proof}
+
+\paragraph{Order and dependence on the weight.}
+One may take $n=\lceil\norm y/d\rceil$. The size of the weight can be large:
+the proof makes no uniform claim about the order for a fixed approximation
+error across elements of a norm ball. For fixed $d$, increasing an admissible
+$n$ does not change (1), since the added terms have $g_j=0$ on the spectrum.
+On a norm-bounded family of weights $y\ge1$ one can therefore fix a common
+$n$. The formula then depends continuously on $a$ and $y$ by continuity
+of the functional calculus on a common compact interval.
+
+\section{A uniform estimate near a strict constraint}\label{sec:stable}
+
+From now until Section~\ref{normsec} both algebras are nonzero and unital, and $\pi$
+is unital. Put $J=\ker\pi$. By the open mapping theorem fix $K>0$ such
+that each $v\in B$ has a preimage of norm at most $K\norm v$.
+
+Suppose a lift satisfies a strict inequality $\norm H<1$. Ordinary
+norm continuity allows a perturbation of size $1-\norm H$, which
+could shrink at every step along a path. The quotient, by contrast,
+will have a fixed margin. We need a way to use that margin upstairs.
+The next lemma does this for perturbations whose effect on each
+fixed element of the kernel tends to zero on the indicated side.
+
+For a net $(V_i)$ in $A$ and $H\in A$, write $V_i\to_J H$ if
+$\norm{j(V_i-H)}\to0$ for all $j\in J$. This is a one-sided condition.
+On bounded nets it is preserved by sums and products: for the latter use
+\[
+ j(V_iW_i-HG)=j(V_i-H)W_i+(jH)(W_i-G)
+\]
+and $jH\in J$. We will impose the condition separately on adjoints.
+
+\begin{lemma}\label{stable}
+Suppose $\norm H<1$, $\norm{\pi H}<D<1$, the $V_i$ are self-adjoint,
+$V_i\to_J H$, and eventually
+\[
+                 \norm{V_i-H}<\frac{1-D}{4K}.
+\]
+Then eventually $\norm{V_i}<1$. The permitted perturbation size does
+not depend on $1-\norm H$.
+\end{lemma}
+\begin{proof}
+For each $k\ge0$ choose $a_k$ lifting $\pi(H^k)$ with
+$\norm{a_k}\le K D^k$. Since $H^k-a_k\in J$, eventually
+\begin{equation}\label{power}
+ \norm{H^k(V_i-H)}
+ \le \norm{(H^k-a_k)(V_i-H)}+\norm{a_k}\norm{V_i-H}
+ \le \tfrac12(1-D)D^k .
+\end{equation}
+Only finitely many such estimates will be used at a time. Choose
+$p=2^m$ so large that $\norm H^p<1/2$. Take $i$ late enough that
+\eqref{power} holds for $0\le k<p$. Write $V=V_i$ and $M=\norm V$.
+If $M\ge1$, then
+\begin{align*}
+ \norm{V^p-H^p}
+ &=\left\|\sum_{k=0}^{p-1} H^k(V-H)V^{p-1-k}\right\|\\
+ &\le \tfrac12(1-D)\sum_{k=0}^{p-1}D^k M^{p-1-k}
+ \le \tfrac12(1-D^p)M^p .
+\end{align*}
+Successive applications of the $C^*$-identity give
+$\norm{V^p}=M^p$ because $V$ is self-adjoint and $p$ is a power of two.
+Thus $M^p<1/2+M^p/2$, contradicting $M\ge1$.
+\end{proof}
+
+The integer $p$ and the point in the net after which the estimates
+hold may depend on the lift. The upper bound $(1-D)/(4K)$ is uniform
+as long as the quotient inequality holds. This distinction permits us
+to pass from a single displacement to a path.
+
+
+\section{Transfer between endpoint lifts}\label{sec:transfer}
+We use the same device for proximity and for powers. A test with
+$k=1$ keeps the new lift near a prescribed centre $c$; a test with
+$c=0$ bounds a power. Only the endpoint of the path has to be lifted
+subject to all the tests. We do not construct a continuous choice of
+lifts along the path.
+\begin{proposition}\label{walk}
+Let $q:[0,1]\to B$ be continuous with $q(0)=\pi x_0$. Fix finitely
+many triples $(k,c,r)$ with $k\ge1$, $c\in A$ and $r>0$. Suppose that
+for each triple
+\[
+ \norm{x_0^k-c}<r,\qquad \norm{q(t)^k-\pi c}<r\quad(0\le t\le1).
+\]
+Then there is $y\in A$ such that $\pi y=q(1)$ and
+$\norm{y^k-c}<r$ for all the triples.
+\end{proposition}
+\begin{proof}
+If the list is empty, any lift of $q(1)$ proves the assertion. Otherwise,
+for each listed triple let
+\[
+ \mu_{k,c,r}=r-\max_{0\le t\le1}\norm{q(t)^k-\pi c}>0,
+ \qquad \mu=\min_{(k,c,r)}\mu_{k,c,r}>0.
+\]
+Put $Q=\max_t\norm{q(t)}$ and $M=\max(1,Q)$. By uniform continuity,
+choose a partition $0=t_0<\cdots<t_N=1$ fine enough that the
+piecewise-linear interpolation $p$ through the values $q(t_i)$ satisfies
+\[
+ \sup_t\norm{p(t)-q(t)}<
+ \min_{(k,c,r)}\frac{\mu}{2kM^{k-1}}.
+\]
+Indeed, on each subinterval $p(t)$ is a convex combination of its
+endpoint values, so its distance from $q(t)$ is bounded by the
+oscillation of $q$ there. Also $\norm{p(t)}\le Q$, and telescoping
+powers shows that
+\[
+ \norm{p(t)^k-\pi c}<r-\mu/2
+ \quad\text{for every listed triple and every }t.
+\]
+The path $p$ has finite length
+$V=\sum_{i=0}^{N-1}\norm{q(t_{i+1})-q(t_i)}$.
+Further subdivision along its linear segments preserves this length.
+
+Choose
+\[
+ L>\max\{\norm{x_0}+4KV,\ \max_t\norm{p(t)}\}.
+\]
+The order of these choices is essential. The original continuous
+path need not have finite length. We first replace it by a polygon
+that stays inside the tests, fix its length $V$ and hence the bound
+$L$, and only then refine the polygon. Thus making the steps smaller
+will not enlarge the ball on which we estimate the power maps.
+Call a lift satisfying all the strict power inequalities and $\norm x<L$
+admissible.
+For a fixed test put
+\[
+ F(x)=(x^k-c)/r,\qquad H(x)=F(x)^*F(x).
+\]
+Then $\norm{H(x)}<1$ is the test. On the quotient path $p$, compactness
+and the retained strict margin give $D<1$ with $\norm{\pi H(x)}<D$
+for every $x$ mapping to any point of $p$. Indeed
+$\pi F(x)=(p(t)^k-\pi c)/r$ if $\pi x=p(t)$.
+
+On the ball of
+radius $L+1$, $H$ is uniformly continuous. More explicitly, if $x$ is
+admissible, $\norm{y-x}<1$, and
+$w=k(L+1)^{k-1}\norm{y-x}/r$, then both $x,y$ lie in that ball and
+telescoping the difference of powers gives
+\[
+ \norm{F(y)-F(x)}\le w,\qquad \norm{H(y)-H(x)}\le w(2+w).
+\]
+Choose $0<\eta\le1$ so that $\norm{y-x}<\eta$ implies the smallness
+condition of Lemma~\ref{stable} for every test, using its own $D$.
+
+Subdivide each linear segment of $p$ further so that consecutive values
+$p(s_i)$ and $p(s_{i+1})$ satisfy
+$\norm{p(s_{i+1})-p(s_i)}<\eta/(4K)$, including all original vertices.
+Suppose $\pi x=p(s_i)$ and $x$ is admissible. Choose $d$ lifting
+$p(s_{i+1})-p(s_i)$ with
+$\norm d\le K\norm{p(s_{i+1})-p(s_i)}$. Let $(e_\lambda)$ be a positive
+contractive approximate unit of $J$. Put $u_\lambda=1-e_\lambda$ and
+\[
+                      y_\lambda=x+u_\lambda d u_\lambda .
+\]
+Then $\pi y_\lambda=p(s_{i+1})$ and
+$\norm{y_\lambda-x}\le4\norm d<\eta$. For every
+$j\in J$, $ju_\lambda\to0$. Thus $y_\lambda\to_J x$ and
+$y_\lambda^*\to_J x^*$, since $u_\lambda^*=u_\lambda$. The product rule
+gives $H(y_\lambda)\to_J H(x)$ for every test. Lemma~\ref{stable} makes
+$y_\lambda$ satisfy all the power tests for sufficiently late
+approximate-unit indices. The norm clause in admissibility is checked
+separately by the cumulative length bound below, so choose one such lift
+as the next endpoint. At each step its norm increases by at most
+$4K\norm{p(s_{i+1})-p(s_i)}$. The total length of the refined polygon
+is still $V$, hence every selected lift has norm at most
+$\norm{x_0}+4KV<L$. Induction reaches an admissible lift over $p(1)=q(1)$.
+\end{proof}
+
+
+\section{A cutoff with a prescribed return path}\label{sec:return}
+In the preceding argument the polygon only had to satisfy finitely
+many inequalities. Here we need a path on which \emph{every} point
+is quasinilpotent, so that we can choose the next power test after
+the path is known. We interpolate between positive weights rather
+than between the elements they produce.
+Write $N(a,v)$ for (1) with $y=v$ and $d=1$. Lemma~\ref{mesh} gives,
+for $v\ge1$, $a^*va\le s^2v$ and any integer $n\ge\norm v$,
+\begin{equation}\label{cut}
+ N(a,v)^{n+1}=0,\qquad \norm{N(a,v)-a}\le\sqrt2\,s.
+\end{equation}
+The same $n$ works for $\pi v$, so functional calculus gives
+$\pi N(a,v)=N(\pi a,\pi v)$. Local boundedness of the weights suffices
+for continuity at every positive parameter.
+\begin{lemma}\label{return}
+If $r(b)=0$, $s>0$, $\pi y=b$ and $\norm{y^d}<s^d$ for some $d\ge1$,
+there is a nilpotent $x'$ with $\norm{x'-y}\le\sqrt2\,s$. Its image
+can be joined to $b$ by a path of quasinilpotents within $2\sqrt2\,s$ of $b$.
+\end{lemma}
+\begin{proof}
+Put $z=y/s$, $v=\sum_{i=0}^{d-1}(z^i)^*z^i$. Then $v\ge1$ and
+$z^*vz=v-1+(z^d)^*z^d\le v$. Take $x'=N(y,v)$. For $t>0$ consider
+the convex sets
+\[
+            W_t=\{w\ge1:b^*wb\le t^2 w\}.
+\]
+Each is nonempty by the same finite sum applied to $b/t$, using the
+spectral radius formula. At any $t>0$, a member of $W_{t/2}$ works
+throughout a neighborhood. On a neighborhood of $2s$ contained in
+$(s,\infty)$ use the constant weight $\pi v\in W_s$. Cover the
+remaining points of $(0,2s]$ by neighborhoods omitting $2s$, each
+with its own feasible constant weight. Take a locally finite partition
+of unity subordinate to this cover. The weighted average $w(t)$ is
+continuous and belongs to $W_t$ by convexity. At $2s$ only the weight
+$\pi v$ contributes, so $N(b,w(2s))=N(\pi y,\pi v)=\pi x'$.
+Follow $N(b,w(t))$ from $2s$ down to zero and set the last value
+equal to $b$. Formula \eqref{cut} proves continuity at zero and the
+distance estimate, even if the weights diverge at zero. The first value is exactly $\pi x'$.
+\end{proof}
+
+
+\section{Constructing a single quasinilpotent lift}\label{sec:iteration}
+\begin{proposition}\label{existence}
+Let $\pi:A\to B$ be a surjective unital $*$-homomorphism between nonzero
+unital complex $C^*$-algebras, and let $b\in B$ satisfy $r(b)=0$.
+There is $a\in A$ such that $\pi a=b$ and $r(a)=0$.
+\end{proposition}
+\begin{proof}
+Fix $b$ as in the proposition. A stage consists of a quasinilpotent
+$x\in A$ and a continuous path $q$ of quasinilpotents from $\pi x$ to $b$.
+Its radius is $\Delta=\max_t\norm{q(t)-b}$. A test $(k,C)$, $k\ge1$,
+is valid at the stage if
+\[
+            \max\{\norm{x^k},\max_t\norm{q(t)^k}\}<C.
+\]
+For every $s>0$ there is $d\ge1$ such that $(d,s^d)$ is valid.
+Indeed, at each point of the path some power has norm strictly below
+the corresponding power of $s$. The inequality holds in a neighborhood.
+Choose a finite subcover and take a common multiple of the exponents,
+including one for $x$. Submultiplicativity and compactness give the claim.
+
+\begin{lemma}\label{step}
+Given a stage, a finite list of valid tests and $\varepsilon>0$, there
+is a new stage $(x',q')$ of radius at most $\varepsilon$, retaining
+all the tests, with $\norm{x'-x}\le2\Delta+\varepsilon$.
+\end{lemma}
+\begin{proof}
+For each test choose a smaller $C'$ for which it is still valid.
+Put $R=\norm x+2\Delta+\varepsilon$. Choose $\eta>0$ so that for every
+listed test, elements $z,y$ of norm at most $R$ with
+$\norm{z-y}<\eta$ and $\norm{y^k}<C'$ satisfy $\norm{z^k}<C$.
+This follows from $\norm{z^k-y^k}\le kR^{k-1}\norm{z-y}$. Also
+require every point of the $\eta$-ball about $b$ to satisfy the original
+tests, since $b=q(1)$.
+
+Choose $s>0$ with $2\sqrt2\,s<\min(\eta,\varepsilon/2)$ and take
+$d$ as above. Apply Proposition~\ref{walk} to $q$, starting at $x$,
+with the tightened tests, the additional test $(d,s^d)$ and the
+distance test $\norm{y-x}<2\Delta+\varepsilon/2$. The latter is valid
+because $\norm{q(t)-\pi x}\le2\Delta$. The resulting $y$ maps to $b$.
+Lemma~\ref{return} gives $x'$ and $q'$. Both $x'$ and $y$ have norm
+at most $R$; the choice of $\eta$ gives the tests on both $x'$ and $q'$.
+\end{proof}
+
+\noindent\emph{Iteration.}
+There are two kinds of power tests in this argument. The test
+$(d,s^d)$ in the proof of Lemma~\ref{step} is temporary: we need it
+on the exact lift $y$ to perform the cutoff. The tests we now add
+to the list are permanent. Each controls one fixed power at every
+later stage, so that we can pass it to a norm limit.
+
+Start at $x=0$, $q(t)=tb$. One application with an empty list gives
+a stage $(x_0,q_0)$ of radius at most one, regardless of $\norm b$.
+At stage $j\ge0$ of radius at most $2^{-j}$ add a valid test
+$(d_j,2^{-jd_j})$.
+Apply Lemma~\ref{step} with $\varepsilon=2^{-j-1}$ and the entire list.
+Since $\norm{x_{j+1}-x_j}\le3\cdot2^{-j}$ and $A$ is complete,
+the sequence has a limit $a$.
+The radii give $\norm{\pi x_j-b}\le2^{-j}$, so $\pi a=b$.
+For each fixed $j$, $\norm{a^{d_j}}\le2^{-jd_j}$
+by continuity. Hence $r(a)\le2^{-j}$ for every $j$, as required.
+\end{proof}
+
+
+\section{Norm attainment and removal of units}\label{normsec}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+If $b=0$ take zero. Otherwise form the forced unitizations and the
+unital surjection
+\[
+\pi^+:A^+\to B^+,\qquad \pi^+(\lambda,x)=(\lambda,\pi x).
+\]
+Apply Proposition~\ref{existence} to $\pi^+$ and $(0,b)$. It gives
+$\widetilde a\in A^+$ with $\pi^+\widetilde a=(0,b)$ and
+$r(\widetilde a)=0$. Its scalar coordinate is zero, so identify it with
+$a\in A$ satisfying $\pi a=b$ and $r(a)=0$. Put
+$J=\ker\pi^+=\{0\}\oplus\ker\pi$, $s=\norm b$ and $x=a/s$.
+Write
+\[
+  e=(x^*x-1)_+,\qquad z=\sum_{n=0}^{\infty}(x^n)^*e x^n,
+  \qquad y=1+z .
+\]
+Functional calculus gives $\pi^+ e=0$ since $\norm{\pi^+ x}=1$.
+The series converges absolutely: $\norm{x^n}\le2^{-n}$ for all
+sufficiently large $n$ by the spectral radius formula. Thus $z\ge0$,
+$z\in J$, and $z=e+x^*zx$. As $x^*x\le 1+e$,
+\[
+                 x^*yx=x^*x+x^*zx\le1+z=y.
+\]
+Let $u=y^{1/2}$. It is invertible and $\pi^+ u=1$. Consequently
+$a'=uau^{-1}$ belongs to the ideal $A$ of $A^+$, still lifts $b$
+and has the same spectrum as $a$ in $A^+$.
+Conjugating $a^*ya\le s^2y$ by $u^{-1}$ gives
+$(a')^*a'\le s^2 1$, so $\norm{a'}\le s$. Contractivity gives equality.
+\end{proof}
+
+\begin{corollary}\label{perturb}
+Let $\pi:A\to B$ be as in Theorem~\ref{main} and $x\in A$ with
+$r(\pi x)=0$. There is a single $y\in\ker\pi$ such that
+\[
+       r(x+y)=r(\pi x), \qquad \norm{x+y}=\norm{\pi x}.
+\]
+For every $\varepsilon>0$ there is a nilpotent $n\in A$ with
+\[
+  \norm{\pi x-\pi n}\le \norm{x+y-n}<\varepsilon .
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} to $\pi x$ and put $y=a-x$. The distance
+estimate in Theorem~\ref{distance} gives a nilpotent $n$ within $\varepsilon$ of
+$a$. Apply contractivity to $a-n$.
+\end{proof}
+
+In particular the choice of $y$ precedes that of $\varepsilon$.
+Only the limit is required to lift $\pi x$ exactly: if $\pi x$ is
+not nilpotent, no nilpotent $n$ can have $\pi n=\pi x$.
+
+
+\begin{corollary}
+Let $\pi:A\to B$ be as in Theorem~\ref{main} and let $b\in B$ satisfy
+$r(b)=0$. For each fixed $m\ge1$ there is a quasinilpotent lift $a$ of $b$
+with $\norm{a^j}=\norm{b^j}$ for $1\le j\le m$.
+\end{corollary}
+\begin{proof}
+Identify $B^+$ isometrically with $A^+/\ker\pi^+$. If $b^d=0$, apply
+\cite[Theorem 2.2]{LS} to a lift of $(0,b)$ under $\pi^+$ through order
+$\max(d,m)$. The resulting lift $a$ has scalar coordinate zero, hence lies in
+$A$, and $\norm{a^d}=\norm{b^d}=0$.
+Otherwise take a quasinilpotent lift $a_0$ from Theorem~\ref{main}.
+In $A^+$ the commuting family $a_0,\ldots,a_0^m$ satisfies
+$r(a_0^j)=0<\norm{b^j}$ for each $1\le j\le m$. By \cite[Theorem 1]{O}
+there is one invertible $u\in 1+\ker\pi^+$ with
+$\norm{u a_0^j u^{-1}}=\norm{b^j}$ for all these $j$.
+Then $a=u a_0u^{-1}$ belongs to the ideal $A$, maps to $b$ and has
+spectral radius zero. The choice of $a$ may depend on $m$.
+\end{proof}
+\section{Formal statements}
+In \texttt{CStarApprox.lean}, the theorems
+\texttt{distance\_nilpotents} and
+\texttt{quasinilpotent\_closure} quantify over an arbitrary
+\texttt{NonUnitalCStarAlgebra}. The function \texttt{positivePower b n}
+is the product of $n+1$ copies of $b$; the proof checks its compatibility
+with powers in the unitization. The spectral radius is computed there,
+and distance is Mathlib's \texttt{Metric.infDist} in $A$.
+The supporting modules are \texttt{CStarWeight}, \texttt{CStarRamp},
+\texttt{CStarRow}, \texttt{CStarCut} and \texttt{CStarUnit}.
+The remarks on continuity and sharpness are separate from the two formal
+statements. The final finite-list corollary is a paper deduction, not part of the Lean statements.
+
+\paragraph{Scope and verification.}
+The formal lifting theorem concerns the norm of the lift itself. No assertion that
+one lift preserves all power norms is made. The Lean 4.22.0 declaration
+\texttt{Recut.quasinilpotent\_lift} in \texttt{CStarLift.lean}
+uses Mathlib at
+\href{https://github.com/leanprover-community/mathlib4/tree/79e94a093aff4a60fb1b1f92d9681e407124c2ca}{revision \texttt{79e94a093aff}}.
+The distance constraint and the finite power tests are combined in
+\texttt{Recut.ordinary}.
+
+The declaration \texttt{Recut.kernel\_perturbation} in
+\texttt{CStarPerturbation.lean} verifies the kernel formulation
+and both strict approximation bounds. The sources include a clean-build
+script and axiom reports.
+
+\newpage
+\paragraph{Data and methods.}
+The \href{https://github.com/liushanshan999/invariant-subspace-lattices/tree/3e18114d8d5091d58bd8a8c5a93e1d38b5d295ae}{archived project revision (3e18114)} contains the original preprints
+and formal proofs.
+
+\par\smallskip\noindent\textbf{AI use declaration.}
+This research used the generative AI tool OpenAI Codex to assist in
+analyzing mathematical problems, exploring proof strategies, developing
+mathematical constructions and proofs, carrying out formal verification
+in Lean, searching the literature, and drafting and revising the manuscript.
+The formal proofs and verification scripts are provided as supplementary
+materials to facilitate independent verification and reproduction.
+
+\smallskip\noindent\textbf{Author responsibility.}
+The authors assume full academic responsibility for the final content of
+this manuscript, including its mathematical conclusions, proofs, references,
+and related disclosures.
+\begin{thebibliography}{9}
+\bibitem{AS} C. Apostol and N. Salinas,
+Nilpotent approximations and quasinilpotent operators,
+\emph{Pacific J. Math.} \textbf{61} (1975), 327--337.
+\href{https://doi.org/10.2140/pjm.1975.61.327}{doi:10.2140/pjm.1975.61.327}.
+\bibitem{M} L. W. Marcoux,
+Five Hilbert space problems in operator algebras,
+\emph{Complex Anal. Oper. Theory} \textbf{16} (2022), article 116.
+\href{https://doi.org/10.1007/s11785-022-01296-7}{doi:10.1007/s11785-022-01296-7}.
+\bibitem{AP} C.~A. Akemann and G.~K. Pedersen,
+Ideal perturbations of elements in $C^*$-algebras,
+\emph{Math. Scand.} \textbf{41} (1977), 117--139.
+\bibitem{LS} T.~A. Loring and T. Shulman,
+\href{https://nyjm.albany.edu/j/2012/18-20.html}{Noncommutative semialgebraic sets in nilpotent variables},
+\emph{New York J. Math.} \textbf{18} (2012), 361--372.
+\bibitem{MSW} G.~J. Murphy, M.~R.~F. Smyth and T.~T. West,
+\href{https://www.mathnet.ru/eng/znsl2996}{2.2. The spectral radius formula in quotient algebras},
+\emph{Zap. Nauchn. Sem. LOMI} \textbf{81} (1978), 41;
+\emph{J. Soviet Math.} \textbf{26} (1984), 2113.
+\bibitem{O} T.~A. Loring and T. Shulman,
+\href{https://arxiv.org/abs/1007.4655}{A generalized spectral radius formula and Olsen's question},
+arXiv:1007.4655.
+\bibitem{S} D. Somerset, \href{https://mathoverflow.net/q/419802}{Lifting quasi-nilpotent elements in $C^*$-algebras},
+MathOverflow, question 419802 (2022).
+\bibitem{Legg} D. Legg,
+A note on Riesz elements in $C^*$-algebras,
+\emph{International Journal of Mathematics and Mathematical Sciences}
+\textbf{1} (1978), 93--96.
+\href{https://doi.org/10.1155/S0161171278000125}{doi:10.1155/S0161171278000125}.
+\end{thebibliography}
+\end{document}

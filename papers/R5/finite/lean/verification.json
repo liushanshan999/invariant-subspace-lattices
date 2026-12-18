@@ -1,0 +1,1740 @@
+{
+  "check": "R3: source hashes matched to the successful build recorded here. Lean was not rerun for the editorial revision.",
+  "version": "Lean (version 4.22.0, x86_64-w64-windows-gnu, commit ba2cbbf09d4978f416e0ebd1fceeebc2c4138c05, Release)",
+  "mathlibRevision": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "exitCode": 0,
+  "moduleCount": 50,
+  "publicDeclarations": 285,
+  "modules": {
+    "JoinAdvance": {
+      "sourceSHA256": "fd1f11cd146ac07b01b4f284c54a62976f3da4001c81946fcdbc5c1f1c082908",
+      "exitCode": 0,
+      "axioms": {
+        "JoinAdvance.advance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinAdvance.path": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinBudget": {
+      "sourceSHA256": "789f02118dc8bf631a72e51963f34064936a0d3f29e177d25f5202144ae0c785",
+      "exitCode": 0,
+      "axioms": {
+        "JoinBudget.tol_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinBudget.tol_anti": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinBudget.tol_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinBudget.w_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinBudget.w_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinBudget.beta_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinBudget.step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinBudget.shrink": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinColourLift": {
+      "sourceSHA256": "edd8da36997abc820c34c2c9243698ee5893c5c56f0eb70f8f94d7f93ad89268",
+      "exitCode": 0,
+      "axioms": {
+        "JoinColourLift.node_facts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinColourLift.common": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinCopies": {
+      "sourceSHA256": "1a6eb99a13dc0dcf0e7ec5bb86f42558811c89f4d19dfa79ad7187b12950eeae",
+      "exitCode": 0,
+      "axioms": {
+        "JoinCopies.make": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCopies.covered": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCopies.pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCopies.block_nil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinCycle": {
+      "sourceSHA256": "6ba97ed17b2a239e0e142875fbf72412a24c8d98d8f64020bf3f871147e3721b",
+      "exitCode": 0,
+      "axioms": {
+        "JoinCycle.prefix_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCycle.clear_slots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCycle.y_nil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCycle.slots_dim": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCycle.reach_last": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCycle.endpoints": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCycle.exists_block": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinCycle.simultaneous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinDetect": {
+      "sourceSHA256": "fa7df61bddffb49e26b99c6fa98599fd221f6011cf35afd5790d0c6e39edea42",
+      "exitCode": 0,
+      "axioms": {
+        "JoinDetect.expand": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinDetect.isolate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinDetect.reach": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinDiamondStep": {
+      "sourceSHA256": "15a9d8dbcef5571d5e646a8b3a006fd4697ccef95a5d39f8664dc0e220158fc4",
+      "exitCode": 0,
+      "axioms": {
+        "JoinDiamondStep.sizes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinDiamondStep.first_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinEmbed": {
+      "sourceSHA256": "c3a5e6ddcc536c62a70d2b91459ec09230440380ea34d569457e65a9fbc24c39",
+      "exitCode": 0,
+      "axioms": {
+        "JoinEmbed.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinEnds": {
+      "sourceSHA256": "e4929889b5c89cac4f276ed85682eb11d97067ffe23f291533806363110238cb",
+      "exitCode": 0,
+      "axioms": {
+        "JoinEnds.delta_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinEnds.delta_ball": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinEnds.delta_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinEven": {
+      "sourceSHA256": "b9d3883b2ea2006837cc51fe80b2477a3158b34f144ab9be21aaa02a59538424",
+      "exitCode": 0,
+      "axioms": {
+        "JoinEven.preserve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinEven.pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinEven.choose": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinExtension": {
+      "sourceSHA256": "a20d0124221718f712059028bac28b1cd3f88d682c3a8f21c655b661be783bd0",
+      "exitCode": 0,
+      "axioms": {
+        "JoinExtension.Rect.translate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.outside": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.along": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.wrap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.cycle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.rounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.nil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.orbit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.long": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.close": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.generated": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinExtension.Rect.line": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinFrame": {
+      "sourceSHA256": "776c490f0838d98a58ff5f8cccec0822e89c0e53cdbc75443d3bf17c81808d0c",
+      "exitCode": 0,
+      "axioms": {
+        "JoinFrame.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinGeometry": {
+      "sourceSHA256": "8cb224efcb4189d4915e0bde2c6b8ac3c909dd86571c8687b615718ef6ed1953",
+      "exitCode": 0,
+      "axioms": {
+        "JoinGeometry.corrected": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGeometry.columns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGeometry.chain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinGlobal": {
+      "sourceSHA256": "ecc44aa9f7f91e913c2a3af3d8f776cb33e458540a3dcbd59d5b716100c53046",
+      "exitCode": 0,
+      "axioms": {
+        "JoinGlobal.ext_of_late": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlobal.extend": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinGlue": {
+      "sourceSHA256": "23a485ece6143672d02b6924fbe987257ad64b2fb8241e65a49cefea2c555445",
+      "exitCode": 0,
+      "axioms": {
+        "JoinGlue.rep_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.norm_rep": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.factor_nonneg": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.glue_dist": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.glue_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.rep_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.glue_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.glue_X": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.glue_inc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.glue_pow_inc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.glue_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGlue.glue_poly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinGraph": {
+      "sourceSHA256": "2acd25ec14f9601939029e98c661113e68ec92a95c1d4eebb2b88800447c0dcb",
+      "exitCode": 0,
+      "axioms": {
+        "JoinGraph.recover_build": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.build_recover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.G_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.G_symm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.first_column": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.second_column": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.residual": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.residual_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.approximate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.copies_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.copies_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.block_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.block_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.commute": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.block_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.norm_block_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.zeroExtend_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraph.block_close": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinGraphCut": {
+      "sourceSHA256": "3804f72e85a5805bdd038c36ecd019505eb5af63fb5b34ab4a767df6a60d39f0",
+      "exitCode": 0,
+      "axioms": {
+        "JoinGraphCut.apply_D": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraphCut.fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraphCut.back": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGraphCut.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinGrouping": {
+      "sourceSHA256": "70bbc219db6e8c0d7898924b155a20e3972d842f557dc7d3fe347447cd1d082c",
+      "exitCode": 0,
+      "axioms": {
+        "JoinGrouping.dim": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGrouping.stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGrouping.range_inc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGrouping.old_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGrouping.u_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinGrouping.v_mem": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinHomogeneous": {
+      "sourceSHA256": "9d896a3023e8b9724aeaecf5620e5a5f1853e9f45a270b34d614eddf7207d8a0",
+      "exitCode": 0,
+      "axioms": {
+        "JoinHomogeneous.retain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinHomogeneous.shift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinHomogeneous.step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinHomogeneous.expansion": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinHomogeneous.nilpotent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinInitial": {
+      "sourceSHA256": "8dca67d1deb00d3511213272682132d43bfbb41c8575eff7e5b2e9d6eecb2b36",
+      "exitCode": 0,
+      "axioms": {
+        "JoinInitial.start_nil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInitial.start_long": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInitial.start_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInitial.whole_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInitial.initial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInitial.diamond": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinInterpolation": {
+      "sourceSHA256": "f0455694901ad20efcd19d85e145f374dbaa6a05e9bf5365cd2594b339b46eb0",
+      "exitCode": 0,
+      "axioms": {
+        "JoinInterpolation.degree_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.cardinal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.slot_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.basis_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.interpolate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.weight_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.remove_pole": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.lift_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.ideal_slot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.zero_slot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.eight": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinInterpolation.lift_error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinLayer": {
+      "sourceSHA256": "8ebbcae52f072f0d745fbfc54002ab9e115c134a00f76e517532cef2c05dcf51",
+      "exitCode": 0,
+      "axioms": {
+        "JoinLayer.Layer.restrict_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLayer.Layer.family_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLayer.Layer.glue_ends": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinLimit": {
+      "sourceSHA256": "aceda4628f7c9c60ec9c0d54c55491138e9fc11a69e935e3fb1ab13aab454b24",
+      "exitCode": 0,
+      "axioms": {
+        "JoinLimit.diamond_five": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.diamond_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.poly_invariant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.common_detector": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Tower.score_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Tower.propagate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Tower.exclude": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.classify": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.exact_lattice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.positive_minimum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Layers.detects": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.realization_of_layers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.diamond_of_layers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Stages.power_error": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Stages.tails": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Stages.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Stages.converges": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Stages.limit_properties": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Stages.exists_limit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Colours.inside": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Colours.zero_space": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Colours.closed_join": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Colours.reflects": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Colours.limit_stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.priced_certified": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.from_stages": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.diamond_from_stages": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.infinite_gap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.reduce": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.reduce_diamond": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Cut.pull": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Cut.apart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.columns_join": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.repaired_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.LocalGeometry.distance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.LocalGeometry.add": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.LocalGeometry.large": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.local_reduction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Chain.terminal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.Chain.reach": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.trial_hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.test_compact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.local_threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.checks_of_schedule": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.splits_of_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.recipe_suffices": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLimit.diamond_recipe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinLink": {
+      "sourceSHA256": "7647ab6e1de41d09cb531ee5c6ddcfb7c8aa17e19382245bfd1e644947405e1c",
+      "exitCode": 0,
+      "axioms": {
+        "JoinLink.iterate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinMultipliers": {
+      "sourceSHA256": "b81cf3060dd34d5288e486d279b7f6cc6e801062f309344a037a761714ca7011",
+      "exitCode": 0,
+      "axioms": {
+        "JoinMultipliers.block": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinMultipliers.pivot": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinMultipliers.correct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinMultipliers.cancel_below": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinMultipliers.exists_multipliers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinNode": {
+      "sourceSHA256": "7d5e6bb2d86f9336e916f1d18b9f1e185548d9fc9c3fec8e6f841f22c3469687",
+      "exitCode": 0,
+      "axioms": {
+        "JoinNode.replicate_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinNode.replicate_act": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinNormalize": {
+      "sourceSHA256": "3a99de2ee91e93538552cb18d21b4bfb5b04f006bb06af83b68cbb57a276ef61",
+      "exitCode": 0,
+      "axioms": {
+        "JoinNormalize.normalize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinObserve": {
+      "sourceSHA256": "7c7e7297db8d09d58cee4939ee5e5b32b6d794c2bc87626320a36b513231f411",
+      "exitCode": 0,
+      "axioms": {
+        "JoinObserve.checks": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinObserve.pull": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinObserve.transfer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinOldBound": {
+      "sourceSHA256": "a4dd654c66b39d74d0d3d885f88330a28dc7b740e561649c2918dd8001e63dce",
+      "exitCode": 0,
+      "axioms": {
+        "JoinOldBound.orbit_independent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinOldBound.uniform": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinPad": {
+      "sourceSHA256": "5f18bc8cd13aa624a0017d51ce0978a70a61037221c75cadaa117d1031b4a80c",
+      "exitCode": 0,
+      "axioms": {
+        "JoinPad.extend": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinPairTest": {
+      "sourceSHA256": "5f668c7e0f95e026cd0ff3edc7d2d85ab93b4b96882da5234408ba53a45dbe71",
+      "exitCode": 0,
+      "axioms": {
+        "JoinPairTest.last_pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinPairTest.missing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinPairTest.positive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinPrice": {
+      "sourceSHA256": "a937f541d0316d5472320d180a2e060a3eadc1b890f2071ae25666f2f372c118",
+      "exitCode": 0,
+      "axioms": {
+        "JoinPrice.degree_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinPrice.evaluate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinPrice.price_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinRead": {
+      "sourceSHA256": "4bb0361a901388d6d240b3ebcd5a3b44cb607b81d3adda0e3f30acc89572fb95",
+      "exitCode": 0,
+      "axioms": {
+        "JoinRead.fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinRead.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinRead.send_act": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinRead.send_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinRealize": {
+      "sourceSHA256": "48be29298a029a59c01b26c9b6d87e7e4b12585e548ed9f21da0a948df5ce5ae",
+      "exitCode": 0,
+      "axioms": {
+        "JoinRealize.assemble": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinRechain": {
+      "sourceSHA256": "e65f41f7a8e4668a73438a788229294bc1b8828723a23ea3355fb0906dba8850",
+      "exitCode": 0,
+      "axioms": {
+        "JoinRechain.Decomp.on_colour": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinRechain.Decomp.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinRechain.Decomp.perturb": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinRechain.Decomp.rechain": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinRepeat": {
+      "sourceSHA256": "8700d7201c1b4317ac63c4be47a2a0ca46eb39fbaa70ad3d3f4942c26f05a46a",
+      "exitCode": 0,
+      "axioms": {
+        "JoinLayer.Layer.powers_inc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLayer.Layer.nilpotent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLayer.Layer.polynomial": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLayer.Layer.Lifted.reuse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinSlotBack": {
+      "sourceSHA256": "6b5e2d2ecc169a51a6d4957b028e32eeed0deaafb32508f80ac9505a97ebf9dd",
+      "exitCode": 0,
+      "axioms": {
+        "JoinSlotBack.bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotBack.fixed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotBack.grow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotBack.back_colour": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotBack.back_cut": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinSlotFrame": {
+      "sourceSHA256": "dff2c2121fcabfb4d8da76edb3586cb0acba289c87edee7902c75c6c0fab3696",
+      "exitCode": 0,
+      "axioms": {
+        "JoinSlotFrame.embed_norm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotFrame.left_embed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotFrame.right_embed": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotFrame.energy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotFrame.pairing": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinSlotLift": {
+      "sourceSHA256": "d0b714f124b90cd321880522059a9b59a0adb42f7c3dcf8781ba424c7dc78563",
+      "exitCode": 0,
+      "axioms": {
+        "JoinSlotLift.diag_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotLift.ideal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlotLift.multi": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinSlots": {
+      "sourceSHA256": "6271f8e3aeb9983eb9a01e0d853e544121cf3c03767d63f297bbc50df2b2d548",
+      "exitCode": 0,
+      "axioms": {
+        "JoinSlots.diag_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.x_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.shift_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.shift_succ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.y_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.y_succ": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.x_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.x_nil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.commute": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.first_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.y_first": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.y_last_step": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.last_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.y_last": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.triangular": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.leading": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.corner": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.norm_diag": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.norm_x": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.norm_shift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.norm_y": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSlots.norm_y_sub": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinSmallCopy": {
+      "sourceSHA256": "da38d1c4b8c5faaa4d4ad0720a49ed81d73cb6f5a7d9b3b33428e97983148057",
+      "exitCode": 0,
+      "axioms": {
+        "JoinSmallCopy.weighted": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSmallCopy.small_copy": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinSpatial": {
+      "sourceSHA256": "abf47e9b657c1ed83a23470a867ce387ff0592b5db3cc28d32e0e930a919a00d",
+      "exitCode": 0,
+      "axioms": {
+        "JoinSpatial.retract": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinSpatialAux": {
+      "sourceSHA256": "4a000f209e7148d231f53eed8abbc99c1e553e52e3032daa9f1051ad3b1046ca",
+      "exitCode": 0,
+      "axioms": {
+        "JoinSpatial.image": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.bottom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.inside": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.direct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.size": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.inc": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.increase": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.advance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSpatial.columns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinSplice": {
+      "sourceSHA256": "5480d5de5131aacedb6ea42b29dea540855fcc02eabe66a0a30eb58dd00b1d10",
+      "exitCode": 0,
+      "axioms": {
+        "JoinSplice.spare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSplice.lengthen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinSplice.splice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinStable": {
+      "sourceSHA256": "279e7b4c5d9f546b5c0d09fd7bb06bdcdd34e960f1b132e8d17d7cc1f32fbf9e",
+      "exitCode": 0,
+      "axioms": {
+        "JoinStable.transport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinStable.drift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinStable.stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinStable.reuse": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinStages": {
+      "sourceSHA256": "cb58536df3e00ddd4073c6fcfcbb355aaf6ab3a5251e5bc39bdeaa54bd4ac8f5",
+      "exitCode": 0,
+      "axioms": {
+        "JoinStages.realize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinStep": {
+      "sourceSHA256": "0e5e934ee023958a51714b47f16cba117c568fd6888a87f43e985ff74569b271",
+      "exitCode": 0,
+      "axioms": {
+        "JoinLayer.small_parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinLayer.Layer.extend": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinTheorem": {
+      "sourceSHA256": "a1a14055508fcd0fffdc03d7d592ccf8c9b5d2a2bee32f7239219e84e287d7d8",
+      "exitCode": 0,
+      "axioms": {
+        "JoinTheorem.data": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinTheorem.diamond": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinTheorem.finite_lattice": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinTheorem.explicit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinTheorem.five": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinTheorem.necessary": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinTheorem.exact_scope": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinWindow": {
+      "sourceSHA256": "90208e778354899aa0580bb74d04ffc28eada9845f156333b7326da421482afa",
+      "exitCode": 0,
+      "axioms": {
+        "JoinWindow.compact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinWindow.hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinWindow.threshold": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinWindow.reserve": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinWindow.scheduled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "JoinZero": {
+      "sourceSHA256": "6c5ab64d53bab63f767e1058a91d3e2c12d6d9feb4eed6bd94b83946dfec3f18",
+      "exitCode": 0,
+      "axioms": {
+        "JoinZero.block_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinZero.norm_block": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinZero.extend_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinZero.extend_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinZero.perturbation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinZero.strict": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinZero.block_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "JoinZero.nil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  }
+}

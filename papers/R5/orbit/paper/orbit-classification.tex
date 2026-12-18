@@ -1,0 +1,481 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=27mm,top=25mm,bottom=27mm]{geometry}
+\usepackage{enumitem,xcolor,microtype}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{18,65,75}
+\numberwithin{equation}{section}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\usepackage[colorlinks=true,citecolor=teal!65!black,linkcolor=teal!65!black,urlcolor=teal!65!black]{hyperref}
+\hypersetup{pdftitle={Orbit closures and closed invariant sets for one matrix on sequence spaces},
+ pdfauthor={Hantao Liu; Qing Guo},pdfsubject={Invariant subspaces and linear dynamics}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathfrak I}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Id}{\operatorname{Id}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small Orbit closures and closed invariant sets}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Orbit closures and closed invariant sets
+for one matrix on sequence spaces\par}
+\vspace{7pt}
+% AUTHOR DETAILS BEGIN
+{\large Hantao Liu\textsuperscript{1,*}\quad Qing Guo\textsuperscript{2,*}\par}
+{\small\textsuperscript{1} CNPC Chuanqing Drilling Engineering Company Limited, China\par}
+{\small\textsuperscript{2} College of Energy Engineering, Zhejiang University, Hangzhou, China\par}
+{\small Hantao Liu: \href{mailto:lshanht@foxmail.com}{\texttt{lshanht@foxmail.com}}\quad Qing Guo: \href{mailto:12627079@zju.edu.cn}{\texttt{12627079@zju.edu.cn}}\par}
+{\small *These authors contributed equally and share first authorship.\par}
+% AUTHOR DETAILS END
+\vspace{4pt}
+{\small 17 December 2026}
+\end{center}
+
+\begin{abstract}
+Let \(P\) be a finite or countably infinite join-semilattice with a
+least element and at least one other element.
+We construct a single matrix acting on every complex \(\ell^p\),
+\(1\le p<\infty\), and on \(c_0\). On each space the orbit closures
+are exactly the closed invariant subspaces, ordered by inclusion as the
+ideals of \(P\). The closed forward-invariant sets are precisely the
+unions of these subspaces indexed by closed lower families of ideals
+in the product topology. The indexing family is unique. Both
+classifications hold for every positive power. In fact, for each such
+power, suitable iterates converge strongly to any prescribed polynomial
+in the operator, with the same exponents on all the spaces. The absolute
+row and column sums have a common bound below \(1+\varepsilon\) for any
+prescribed \(\varepsilon>0\).
+An algebraic lattice with at least two elements and no antichain of
+cardinality \(2^{\aleph_0}\) occurs as the full invariant-subspace
+lattice of a bounded operator on a separable complex Banach space if
+and only if it has at most countably many compact elements. For the lattice of all
+lower sets of a nonempty poset, the criterion is countability of the
+poset, with no restriction on antichains.
+\end{abstract}
+
+\noindent\textbf{Keywords:} invariant subspaces; invariant subsets; orbit
+closures; sequence spaces; algebraic lattices.
+
+\noindent\textbf{2020 Mathematics Subject Classification:}
+Primary 47A15; Secondary 47A16.
+
+\section{Introduction}
+
+How much of the dynamics of a bounded linear operator can one prescribe
+by specifying an ordered set? Even if every orbit closure is a linear
+subspace, it is not clear which subspaces occur, how they intersect, or
+which unions of them are closed. Our starting point is a countable
+join-semilattice $P$ with a least element and at least two elements.
+We construct an operator whose orbit closures, ordered by inclusion,
+form a lattice isomorphic to the ideal lattice of $P$.
+Every closed invariant subspace occurs in this way. A second application
+of the lower-set construction, now with a topological condition on the
+family of ideals, describes all closed forward-invariant sets.
+
+Consider the five-element diamond $M_3$. Its ideals are principal,
+so we can draw the order of the orbit closures in five vertices.
+Fix one of the sequence spaces $X$ and denote the middle subspaces
+by $A,B,C$.
+
+\begin{center}
+\begin{minipage}{.32\linewidth}\centering
+\begin{tikzpicture}[x=1.50cm,y=1.02cm, every node/.style={inner sep=4pt}]
+\draw[thick,ink] (0,1)--(-1,0)--(0,-1)--(1,0)--cycle (0,1)--(0,-1);
+\foreach \xx/\yy/\pos/\lab in {0/1/above/X,-1/0/left/A,0/0/right/B,1/0/right/C,0/-1/below/0}{
+  \fill[ink] (\xx,\yy) circle (2.2pt) node[\pos,black] {$\lab$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.64\linewidth}
+The smallest closed invariant \emph{set} containing
+$A$ and $B$ is $A\cup B$. The smallest closed invariant
+\emph{subspace} containing them is
+$\overline{A+B}=X$. For $u\in A\setminus B$ and
+$v\in B\setminus A$, the vector $u+v$ belongs to the
+second of these sets but not to the first.
+\end{minipage}
+\end{center}
+
+The diagram lists five orbit closures, but there are ten closed
+forward-invariant sets. An invariant set that contains a vector
+and is closed must contain its entire orbit closure. Thus the
+subspaces it contains form a lower family; they need not be closed
+under joins. For an infinite diagram there is a further issue:
+even an increasing union of closed subspaces need not be closed.
+The product topology on ideals detects exactly which lower families
+give closed unions.
+
+The same matrix works on every complex $\ell^p$, $1\le p<\infty$, and
+on $c_0$. In particular, taking $p=2$ and using the fact that every ideal
+of a finite lattice is principal answers Tomar's Question~8.4
+\cite{Tomar} for all nontrivial finite lattices. We also obtain the
+existence assertion in Question~8.5, for the chain $\omega+1$ with
+infinite-dimensional gaps. We construct new operators; the tensor
+sum in the second part of Question~8.5 and the extensions of particular
+constructions in Question~8.7 are separate matters.
+
+\subsection{Relation to earlier constructions}
+
+A vector is hypercyclic if its orbit is dense. Read constructed an
+operator on $\ell^1$ for which every nonzero vector is hypercyclic
+\cite{Read}. See also Grivaux and Roginskaya \cite{GrivauxRoginskaya}
+for $\ell^1$ and $c_0$. On Hilbert space, Grivaux and Roginskaya
+\cite[Theorems~1.1 and~1.3]{GRHilbert} obtained operators with linear
+orbit closures and an example in which the orbit closures are totally
+ordered. Their proof of Theorem~1.1 already uses approximation of
+polynomials by powers. Our problem is to prescribe the whole order,
+including incomparable elements and their joins.
+
+The case where $P$ has two elements is the case of dense orbits for
+all nonzero vectors. For $\ell^2$ see the formal construction of
+Reis \cite{Reis}. On each fixed sequence space considered here, Lin
+\cite{CoolRmal} constructs a quasinilpotent $Q$ for which every nonzero
+vector is hypercyclic for $\exp(iQ)$. On $\ell^2$, Badea, Calderaro,
+Noor and Reis \cite[Theorem~A]{BCNR} obtain this density for both an
+operator $S$ and its adjoint. They approximate every $A$ in the
+norm-closed unital algebra generated by $S$ by powers of $S$ in the
+strong-$*$ topology, with norms tending to $\max(1,\norm A)$. Here we
+ask for strong convergence to polynomials, with one sequence of times
+for all the spaces and with the prescribed lattice. We do not obtain
+the adjoint or optimal norm conclusions of their theorem. Their work
+on closed convex hulls of orbits \cite{BCNRconvex} concerns a different
+class of invariant sets.
+
+There is a useful distinction between powers and common approximation
+times. If all orbit closures of $S$ are linear, then each nonzero $x$
+is hypercyclic for the restriction of $S$ to its orbit closure.
+By Ansari's theorem \cite{Ansari} the same holds for every positive
+power of this restriction. Deleting a finite initial segment does not
+affect density in a nonzero normed space. Thus all positive powers
+already have the same orbit closures and hence the same closed
+forward-invariant sets. The approximation in Theorem~\ref{thm:main}(i)
+gives this conclusion directly and specifies times independent of
+both the vector and the exponent of the sequence space.
+
+For finite lattices, both the invariant \emph{subspaces} and the
+infinite-dimensional strict gaps also occur in \cite{finite}. Both constructions use
+interpolation on long chains and relations between their labels.
+The operators in \cite{finite} are quasinilpotent strict contractions,
+so all their orbits tend to zero. Here the constant polynomial $1$
+gives strong returns to the identity.
+
+\subsection{Notation and statement}
+
+Throughout, ``countable'' includes finite sets and $\N$ starts at zero.
+We write $\operatorname{Lat}S$ for the lattice of norm-closed linear
+subspaces $M$ with $S(M)\subseteq M$. Let \(P\) be a countable
+join-semilattice with least element
+\(\bot\) (also denoted by \(0\)) and at least two elements.
+An \emph{ideal} is a subset \(I\subseteq P\)
+that contains \(\bot\), is downward closed, and is closed under finite
+joins. Write \(\F(P)\) for the set of ideals, identified with their
+characteristic functions in \(\{0,1\}^P\) and given the subspace topology.
+The ideal space is compact and metrizable. Write \(I\leq_{\F}J\) when
+\(I\subseteq J\). A subset \(\mathcal D\subseteq\F(P)\) is a lower set if
+\(J\in\mathcal D\) and \(I\subseteq J\) imply \(I\in\mathcal D\).
+
+For \(1\le p<\infty\) let \(X_p=\ell^p(\N;\C)\), and let
+\(X_\infty=c_0(\N;\C)\). A single matrix \(B=(b_{rc})_{r,c\ge0}\) will
+define \(T_p\) on each \(X_p\). For each ideal \(I\), the construction gives
+a common set \(D_I\subset c_{00}\) of finitely supported vectors.
+We set
+\[
+     M_{I,p}=\cl{D_I}^{\,X_p}.
+ \]
+The closure is taken in the indicated norm.
+
+\begin{theorem}\label{thm:main}
+For every countable nontrivial join-semilattice \(P\) with least element
+and every \(\varepsilon>0\), there exist \(K<1+\varepsilon\), a complex
+matrix \(B=(b_{rc})_{r,c\ge0}\), sets \(D_I\subset c_{00}\) of finitely supported sequences
+for \(I\in\F(P)\), and operators \(T_p\in\cB(X_p)\), \(1\le p\le\infty\),
+with the following properties. In (ii)--(v) fix any $p\in[1,\infty]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*]
+\item For every row \(r\) and column \(c\),
+ \[
+ \sum_{c\ge0}|b_{rc}|\le K,\qquad
+ \sum_{r\ge0}|b_{rc}|\le K,\qquad
+ \norm{T_p}\le K.
+ \]
+ The action is the actual matrix action
+ \[
+ (T_px)_r=\sum_{c\ge0}b_{rc}x_c
+ \quad(x\in X_p),
+ \]
+ where the series converges absolutely for each \(r\).
+ For every positive integer \(q\) and \(h\in\C[z]\), there are an integer \(k\ge1\)
+ and a sequence \(n_j\in\N\) tending to infinity, both independent of
+ \(p\) and \(x\), such that
+ \[
+   \sup_{p,j}\|(T_p^q)^{n_j}\|\le 21^k,\qquad
+   (T_p^q)^{n_j}x\longrightarrow h(T_p)x\quad(x\in X_p).
+ \]
+\item For every \(p\in[1,\infty]\) and every \(I\in\F(P)\), \(M_{I,p}\)
+ is closed and \(T_p\)-invariant. Moreover
+ \[
+ M_{I,p}\subseteq M_{J,p}\quad\Longleftrightarrow\quad I\subseteq J.
+ \]
+ More generally, if \(U\subsetneq V\) are linear subspaces invariant
+ under the same \(T_p^q\), \(q\ge1\), and \(U\) is closed, then
+ \(V/U\) is infinite-dimensional.
+\item For every positive integer \(q\), the closed \(T_p^q\)-invariant
+ linear subspaces are exactly the \(M_{I,p}\). For every \(x\in X_p\)
+ there is a unique ideal \(I_x\) such that, simultaneously for all
+ \(q\ge1\) and \(N\ge0\),
+ \[
+ \cl{\{(T_p^q)^n x:n\ge N\}}=\cl{\{h(T_p)x:h\in\C[z]\}}=M_{I_x,p}.
+ \]
+ In particular the orbit closure is itself a linear subspace and is the
+ smallest closed \(T_p\)-invariant linear subspace containing \(x\).
+\item For every \(I\), there is a dense \(G_\delta\) subset
+ \(G_{I,p}\subseteq M_{I,p}\) in the relative norm topology such that for each \(q\ge1\) and \(x\in M_{I,p}\),
+ \[
+ x\in G_{I,p}
+ \quad\Longleftrightarrow\quad
+ \cl{\{(T_p^q)^n x:n\ge0\}}=M_{I,p}.
+ \]
+\item For every \(q\ge1\), all norm-closed forward-invariant sets for
+ \(T_p^q\), including the empty set, are exactly
+ \[
+ \left\{\ \bigcup_{I\in\mathcal D}M_{I,p}:
+       \mathcal D\subseteq\F(P)\text{ is closed and lower}\ \right\}.
+ \]
+ This representation is unique. Its inverse sends \(C\) to
+ \(\{I\in\F(P):M_{I,p}\subseteq C\}\).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Outline of the proof}
+
+The proof has two tasks. First, powers must approximate polynomials
+on the whole space. Second, the polynomial orbit of a vector must
+recover precisely the part of the lattice forced by that vector.
+The first task alone would give linear orbit closures but would tell
+us little about their order.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+ box/.style={draw=ink!70,rounded corners=2pt,align=center,
+ text width=5.65cm,inner sep=5pt,font=\small},
+ stem/.style={box,text width=10.6cm,fill=ink!5},
+ link/.style={->,ink,thick}]
+\node[stem] (stages) at (0,0) {Finite chains and successive extensions
+  (\S\S\ref{sec:finite}--\ref{sec:infinite})};
+\node[box] (powers) at (-3.35,-1.45)
+ {Affine returns and products (\S\ref{sec:powers})\\
+ Orbit tails have the same closure\\as the polynomial orbit.};
+\node[box] (ideal) at (3.35,-1.45)
+ {Detection and writing (\S\S\ref{sec:traces}--\ref{sec:write})\\
+ If $x\notin M_{I,p}$, its closed polynomial\\orbit contains some $M_{\downarrow i,p}$, $i\notin I$.};
+\node[stem] (finish) at (0,-3.0)
+ {Classification (\S\ref{sec:classification}): ideals index the orbit closures;
+ \\closed lower families index the closed forward-invariant sets.};
+\foreach \branch in {powers,ideal}{
+  \draw[link] (stages.south -| \branch.north) -- (\branch.north);
+  \draw[link] (\branch.south) -- (finish.north -| \branch.south);}
+\end{tikzpicture}
+\end{center}
+
+We start with finite systems of cyclic nilpotent blocks, following
+\cite{Anthropic}. Each chain carries a label in $P$. At a finite stage
+the chains are independent, so a prescribed relation $i\leq\bigvee S$
+with $i\notin S$ cannot be imposed by putting the $i$-chain inside the span of the
+$S$-chains. Instead, successive extensions make this inclusion hold
+in the limit. Retractions respecting every ideal prevent any additional
+inclusions. Sections~\ref{sec:finite} and~\ref{sec:infinite} combine
+this construction with the interpolation and auxiliary norms of
+\cite{CoolRmal,Komorebi} and the row constructions of
+\cite{Reis,BCNR}. All choices are made in finite dimensions, using
+absolute row and column sums to control the full range of norms.
+
+Section~\ref{sec:powers} passes from large powers approximating affine
+functions to products of such functions, with common times on all
+spaces. The second task occupies Sections~\ref{sec:traces}
+and~\ref{sec:write}. If a vector lies outside $M_{I,p}$, finite
+coordinates detect a label $i\notin I$. Repeated extensions then put
+every vector of $M_{\downarrow i,p}$ in its closed polynomial orbit.
+In Section~\ref{sec:classification} this forces the linear classification.
+To pass to arbitrary closed invariant sets we will need two more facts.
+Closedness of the incidence relation $x\in M_{I,p}$ makes each allowed
+union closed. A generator for each $M_{I,p}$ lets us recover the
+indexing family from the union. Section~\ref{sec:thin} then turns to
+the converse question for operators on arbitrary separable spaces.
+
+\input{orbit-finite}
+
+\input{orbit-infinite}
+
+\input{orbit-thin}
+
+\section{Formalization in Lean}\label{sec:formal}
+
+The supplementary files contain a Lean~4 formalization. The statement
+\texttt{OrbitSeq.explicit} takes as inputs only the semilattice in
+Theorem~\ref{thm:main} and a positive tolerance. The finite extensions,
+the schedule, the sequence of operators and its limit are constructed
+in the proof. The common model for $X_p$ is the subspace of $\ell^p$
+whose coordinates tend to zero. For $p<\infty$ this is all of $\ell^p$;
+for $p=\infty$ it is $c_0$. The corollary
+\texttt{OrbitStatementCheck.all\_sets} makes absolute convergence of
+the matrix action and the equivalence for arbitrary subsets explicit.
+
+The statements \texttt{Thin.dichotomy}, \texttt{Thin.classification},
+\texttt{Thin.countable\_chain} and \texttt{Thin.lower\_classification}
+cover the order-theoretic results. The proof of the dichotomy uses
+the direct argument in Section~\ref{sec:thin}. For the positive
+direction, \texttt{ThinPositive.Universal} records the common matrix,
+the orbit tails, the existence of common generators and the two
+classifications. The stronger approximation, dense $G_\delta$ and
+quotient assertions are obtained by applying
+\texttt{OrbitSeq.explicit} to $K(L)$ and relabelling the ideals via
+\texttt{ThinPositive.idealEquiv}; they are not separate clauses of
+\texttt{Universal}.
+
+The formal proofs use Lean~4.22.0 and Mathlib revision
+\texttt{79e94a093aff}. The supplement includes instructions for rebuilding
+from source and checking dependencies on axioms. Intermediate estimates
+may use different normalizations in the formal proof. The examples and
+historical comparisons are not part of the formal statements. An earlier
+version of the paper and its formalization are available in
+\cite{earlier}; the present Section~\ref{sec:thin} is absent there.
+
+\par\smallskip\noindent\textbf{AI use declaration.}
+This research used the generative AI tool OpenAI Codex to assist in
+analyzing mathematical problems, exploring proof strategies, developing
+mathematical constructions and proofs, carrying out formal verification
+in Lean, searching the literature, and drafting and revising the manuscript.
+The formal proofs and verification scripts are provided as supplementary
+materials to facilitate independent verification and reproduction.
+
+\smallskip\noindent\textbf{Author responsibility.}
+The authors assume full academic responsibility for the final content of
+this manuscript, including its mathematical conclusions, proofs, references,
+and related disclosures.
+
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{Ansari}
+S. I. Ansari, \emph{Hypercyclic and cyclic vectors}, J. Funct. Anal.
+\textbf{128} (1995), no.~2, 374--383.
+\href{https://doi.org/10.1006/jfan.1995.1036}{doi:10.1006/jfan.1995.1036}.
+
+\bibitem{Arveson}
+W. Arveson, \emph{Operator algebras and invariant subspaces},
+Ann. of Math. (2) \textbf{100} (1974), 433--532.
+\href{https://doi.org/10.2307/1970956}{doi:10.2307/1970956}.
+
+\bibitem{BCNR}
+C. Badea, F. Calderaro, W. Noor and L. V. Reis,
+\emph{A Hilbert space counterexample to the invariant subset problem},
+preprint, 2026. \href{https://arxiv.org/abs/2612.17942v1}{arXiv:2612.17942v1}.
+
+\bibitem{BCNRconvex}
+C. Badea, F. Calderaro, W. Noor and L. V. Reis,
+\emph{Invariant convex sets for operators without non-trivial invariant subspaces},
+preprint, 2026. \href{https://arxiv.org/abs/2612.15738v1}{arXiv:2612.15738v1}.
+
+\bibitem{BD}
+J. Barr\'{\i}a and K. R. Davidson, \emph{Unicellular operators},
+Trans. Amer. Math. Soc. \textbf{284} (1984), no.~1, 229--246.
+\href{https://doi.org/10.1090/S0002-9947-1984-0742423-2}{doi:10.1090/S0002-9947-1984-0742423-2}.
+
+\bibitem{BS}
+S. Burris and H. P. Sankappanavar,
+\emph{A Course in Universal Algebra},
+\href{https://www.math.uwaterloo.ca/~snburris/htdocs/UALG/univ-algebra.pdf}{Millennium Edition},
+Chapter~I, \S4, p.~20.
+
+\bibitem{Anthropic}
+Claude (Anthropic), \emph{A counterexample to the invariant subspace
+problem on \(\ell^2\)}, preprint, 2026,
+\href{https://github.com/anthropics/formal-math/blob/6bb031d7ecd6f25331359cd20e5d4333f389da9b/isp-hilbert-spaces/paper.tex}{formal-math, revision 6bb031d}.
+
+\bibitem{Froelich}
+J. Froelich, \emph{Attainable distributive subspace lattices},
+J. Operator Theory \textbf{28} (1992), no.~1, 121--125.
+\href{https://jot.theta.ro/jot/archive/1992-028-001/1992-028-001-008.pdf}{Journal scan}.
+
+\bibitem{GRHilbert}
+S. Grivaux and M. Roginskaya,
+\emph{On Read's type operators on Hilbert spaces},
+Int. Math. Res. Not. IMRN (2008), Art.~ID rnn083, 42~pp.
+\href{https://doi.org/10.1093/imrn/rnn083}{doi:10.1093/imrn/rnn083}.
+
+\bibitem{GrivauxRoginskaya}
+S. Grivaux and M. Roginskaya,
+\emph{A general approach to Read's type constructions of operators
+without non-trivial invariant closed subspaces},
+Proc. London Math. Soc. (3) \textbf{109} (2014), no.~3, 596--652.
+\href{https://doi.org/10.1112/plms/pdu012}{doi:10.1112/plms/pdu012};
+arXiv:1301.6143.
+
+\bibitem{HMS}
+L. A. Harrington, D. Marker and S. Shelah, \emph{Borel orderings},
+Trans. Amer. Math. Soc. \textbf{310} (1988), no.~1, 293--302.
+\href{https://doi.org/10.1090/S0002-9947-1988-0965754-3}{doi:10.1090/S0002-9947-1988-0965754-3}.
+
+\bibitem{Kanovei}
+V. Kanovei, \emph{Bounding and decomposing thin analytic partial orderings},
+Fund. Math. \textbf{235} (2016), no.~1, 13--36.
+\href{https://doi.org/10.4064/fm977-10-2015}{doi:10.4064/fm977-10-2015};
+\href{https://arxiv.org/abs/1407.0929v2}{arXiv:1407.0929v2}.
+
+\bibitem{Komorebi}
+Komorebi P., \emph{Counterexamples to the invariant subspace problem
+on $\ell^p$, $c_0$, $L^p(0,1)$, and $L^p(0,\infty)$: all finite
+exponents over both scalar fields, with weak-star endpoints},
+preprint, 2026,
+\href{https://github.com/KomorebiP/Komorebi-Invariant-Subspaces/blob/6ca2fd64d19f9ea38201be93db2a2b0adf555c44/manuscript/Komorebi_Invariant_Subspaces_Complete.tex}{sequence-space construction, revision 6ca2fd6}.
+
+\bibitem{CoolRmal}
+Y. Lin (CoolRmal), \emph{Transitive operators on classical Banach
+spaces: prescribed spectra, inversion, dense orbits and norm closure},
+Lean development, 2026,
+\href{https://github.com/CoolRmal/transitive-operators/tree/370686330be62860af62527c9f4aa1683fb56afe/TransitiveOperators/SeqSpace}{sequence-space modules, revision 3706863}.
+
+\bibitem{finite}
+H. Liu, \emph{Finite lattices of invariant subspaces of a single
+quasinilpotent operator}, companion manuscript, 2026.
+\href{https://github.com/liushanshan999/invariant-subspace-lattices/blob/3e18114d8d5091d58bd8a8c5a93e1d38b5d295ae/output/pdf/finite-lattice-realization.pdf}{Preprint}.
+
+\bibitem{earlier}
+H. Liu, \emph{Orbit closures and closed invariant sets for one matrix
+on sequence spaces}, earlier version, 2026.
+\href{https://github.com/liushanshan999/invariant-subspace-lattices/blob/3e18114d8d5091d58bd8a8c5a93e1d38b5d295ae/output/pdf/orbit-realization.pdf}{Revision 3e18114}.
+
+\bibitem{Read}
+C. J. Read, \emph{The invariant subspace problem for a class of Banach
+spaces, 2: Hypercyclic operators}, Israel J. Math. \textbf{63} (1988),
+no.~1, 1--40.
+\href{https://doi.org/10.1007/BF02765019}{doi:10.1007/BF02765019}.
+
+\bibitem{Reis}
+L. V. Reis, \emph{A bounded operator on \(\ell^2\) with no non-trivial closed
+invariant subset}, Lean development, 2026,
+\href{https://github.com/lua-vr/invariant-subsets/tree/54766ebf8904ebf1fa25c4604edca0488a7c9313/lean}{revision 54766eb},
+especially \texttt{Statement.lean} and \texttt{Hyp/Main.lean}.
+
+\bibitem{Tomar}
+T. S. Tomar, \emph{Finite attainable lattices after a counterexample to
+the invariant subspace problem}, preprint,
+\href{https://hexagonmath.org/2612.01490v1}{Hexagon 2612.01490v1}, 2026.
+\end{thebibliography}
+\end{document}

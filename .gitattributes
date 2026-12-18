@@ -5,3 +5,4 @@ papers/R3/** -text
 papers/R4/** -text
 papers/*.zip binary
 *.zip binary
+papers/R5/** -text

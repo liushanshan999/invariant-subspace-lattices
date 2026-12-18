@@ -1,19 +1,23 @@
 # Invariant-subspace and nilpotent-approximation preprints
 
-**Hantao Liu and Qing Guo · 17 December 2026 · R4**
+**Hantao Liu and Qing Guo · 17 December 2026 · R5**
 
-[Download the four author-approved papers with LaTeX and Lean supplements](papers/Hantao-Liu-Qing-Guo-Four-Papers-Author-R4.zip) · [SHA-256](papers/Hantao-Liu-Qing-Guo-Four-Papers-Author-R4.zip.sha256) · [Reproduction guide](papers/R4/README.md)
+**C*-algebras:** [arXiv:2612.28857](https://arxiv.org/abs/2612.28857) (math.OA) · [v1 PDF](https://arxiv.org/pdf/2612.28857v1) · [BibTeX](papers/2612.28857.bib)
+
+[Download the four author-approved papers with LaTeX and Lean supplements](papers/Hantao-Liu-Qing-Guo-Four-Papers-Author-R5.zip) · [SHA-256](papers/Hantao-Liu-Qing-Guo-Four-Papers-Author-R5.zip.sha256) · [Reproduction guide](papers/R5/README.md)
 
 Both authors contributed equally and share first authorship on all four manuscripts.
 
 | Preprint | Pages | PDF | LaTeX and Lean sources |
 |---|---:|---|---|
-| Orbit closures and closed invariant sets for one matrix on sequence spaces | 30 | [PDF](papers/R4/orbit/paper/orbit-classification.pdf) | [sources](papers/R4/orbit) |
-| Finite lattices of invariant subspaces of a single quasinilpotent operator | 12 | [PDF](papers/R4/finite/paper/finite.pdf) | [sources](papers/R4/finite) |
-| Nilpotent approximation and quasinilpotent lifting in C*-algebras | 9 | [PDF](papers/R4/cstar/paper/cstar-merged.pdf) | [sources](papers/R4/cstar) · [arXiv upload ZIP](papers/R4/arXiv-cstar-upload.zip) · [arXiv preview](papers/R4/arXiv-cstar-preview.pdf) |
-| Nilpotent approximation of a compact weighted shift | 3 | [PDF](papers/R4/shift/paper/shift.pdf) | [sources](papers/R4/shift) |
+| Orbit closures and closed invariant sets for one matrix on sequence spaces | 30 | [PDF](papers/R5/orbit/paper/orbit-classification.pdf) | [sources](papers/R5/orbit) |
+| Finite lattices of invariant subspaces of a single quasinilpotent operator | 12 | [PDF](papers/R5/finite/paper/finite.pdf) | [sources](papers/R5/finite) |
+| Nilpotent approximation and quasinilpotent lifting in C*-algebras | 9 | [PDF](papers/R5/cstar/paper/cstar-merged.pdf) | [sources](papers/R5/cstar) · [arXiv upload ZIP](papers/R5/arXiv-cstar-upload.zip) · [arXiv:2612.28857](https://arxiv.org/abs/2612.28857) |
+| Nilpotent approximation of a compact weighted shift | 3 | [PDF](papers/R5/shift/paper/shift.pdf) | [sources](papers/R5/shift) |
 
-R4 updates the author list and first-authorship note. The mathematical statements and AI-use disclosures are unchanged from R3. Lean source hashes and prior build records are included; the formal projects were not rerun for this authorship-only revision.
+R5 adds the second author’s email and labels both addresses. The [C*-algebra source archive](papers/R5/arXiv-cstar-upload.zip) matches all 41 author-supplied files in [arXiv v1](https://arxiv.org/src/2612.28857v1) byte for byte. The arXiv archive also includes its generated 00README.json. The identifier applies only to the C*-algebra paper. [Previous version: R4](papers/R4).
+
+The Lean sources are unchanged; verification records are from the original builds.
 
 These are AI-assisted preprints. Formal verification applies to the recorded Lean statements; it does not establish publication priority or external peer review. See the [previous R3 version](https://github.com/liushanshan999/invariant-subspace-lattices/tree/00f4fceee76e05bce6d76c043e1057c9dbe4d5f8/papers/R3).
 
